@@ -1,0 +1,80 @@
+
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Epic Doctor Chamber Poster Maker</title>
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            font-family: Arial, sans-serif;
+            background: #f3f6fb;
+            color: #1e293b;
+        }
+        header {
+            background: #123b67;
+            color: white;
+            padding: 22px 30px;
+        }
+        header h1 { margin: 0; font-size: 23px; }
+        header p { margin: 7px 0 0; color: #dbeafe; }
+        main { max-width: 1100px; margin: 30px auto; padding: 0 18px; }
+        .welcome {
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+            margin-bottom: 22px;
+        }
+        .welcome h2 { margin-top: 0; }
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+            gap: 18px;
+        }
+        .card {
+            background: white;
+            padding: 24px;
+            border-radius: 12px;
+            border: 1px solid #e2e8f0;
+        }
+        .card h3 { margin-top: 0; color: #123b67; }
+        .card p { color: #64748b; line-height: 1.6; }
+        .status { color: #15803d; font-weight: bold; }
+    </style>
+</head>
+<body>
+    <header>
+        <h1>Epic Doctor Chamber Poster Maker</h1>
+        <p>Doctor Chamber Schedule & Poster Management</p>
+    </header>
+
+    <main>
+        <section class="welcome">
+            <h2>স্বাগতম!</h2>
+            <p>ডাক্তারদের তথ্য সংরক্ষণ করুন এবং সুন্দর চেম্বার পোস্টার তৈরি করুন।</p>
+            <p class="status">Application is running successfully.</p>
+        </section>
+
+        <section class="grid">
+            <div class="card">
+                <h3>Doctor Master</h3>
+                <p>ডাক্তারের নাম, ডিগ্রি, বিভাগ, হাসপাতাল ও যোগাযোগের তথ্য পরিচালনা করুন।</p>
+            </div>
+            <div class="card">
+                <h3>Department Management</h3>
+                <p>বিভাগ তৈরি করুন এবং বিভাগ অনুযায়ী ডাক্তার সাজান।</p>
+            </div>
+            <div class="card">
+                <h3>Branch Management</h3>
+                <p>প্রতিষ্ঠানের বিভিন্ন শাখার তথ্য পরিচালনা করুন।</p>
+            </div>
+            <div class="card">
+                <h3>Poster Designer</h3>
+                <p>ড্র্যাগ ও ড্রপের মাধ্যমে 4:5 অনুপাতের পোস্টার তৈরি করুন।</p>
+            </div>
+        </section>
+    </main>
+</body>
+</html>
