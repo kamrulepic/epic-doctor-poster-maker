@@ -2,6 +2,7 @@
 import os
 from flask import Flask, render_template
 from flask_sqlalchemy import SQLAlchemy
+from sqlalchemy import text
 
 db = SQLAlchemy()
 
@@ -28,7 +29,9 @@ def create_app():
     app.config["SQLALCHEMY_DATABASE_URI"] = (
         database_url or "sqlite:///epic_poster.db"
     )
+
     app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
+
     app.config["SECRET_KEY"] = os.environ.get(
         "SECRET_KEY",
         "change-this-secret-key"
@@ -43,6 +46,25 @@ def create_app():
     @app.route("/health")
     def health():
         return {"status": "healthy"}
+
+    @app.route("/db-check")
+    def db_check():
+        try:
+            with db.engine.connect() as connection:
+                connection.execute(text("SELECT 1"))
+
+            return {
+                "status": "success",
+                "database": "connected"
+            }
+
+        except Exception:
+            app.logger.exception("Database connection failed")
+
+            return {
+                "status": "error",
+                "message": "Database connection failed. Check server logs."
+            }, 500
 
     return app
 
