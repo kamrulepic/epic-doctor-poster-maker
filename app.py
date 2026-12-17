@@ -32,6 +32,29 @@ class Doctor(db.Model):
     )
 
 
+# DEPARTMENT DATABASE MODEL
+class Department(db.Model):
+    id = db.Column(db.Integer, primary_key=True)
+
+    department_name = db.Column(
+        db.String(200),
+        unique=True,
+        nullable=False
+    )
+
+    description = db.Column(db.Text)
+
+    is_active = db.Column(
+        db.Boolean,
+        default=True
+    )
+
+    created_at = db.Column(
+        db.DateTime,
+        server_default=db.func.now()
+    )
+
+
 def create_app():
     app = Flask(__name__)
 
