@@ -1,0 +1,112 @@
+
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Branch Management</title>
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            padding: 25px 15px;
+            font-family: Arial, sans-serif;
+            background: #f3f6fb;
+            color: #1e293b;
+        }
+        .container {
+            max-width: 1100px;
+            margin: 20px auto;
+            background: white;
+            padding: 25px;
+            border-radius: 12px;
+        }
+        h2 { color: #123b67; }
+        .top {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            flex-wrap: wrap;
+        }
+        .btn {
+            display: inline-block;
+            padding: 11px 17px;
+            background: #123b67;
+            color: white;
+            text-decoration: none;
+            border-radius: 7px;
+        }
+        .back { background: #64748b; }
+        .table-wrap { overflow-x: auto; margin-top: 20px; }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            min-width: 700px;
+        }
+        th, td {
+            padding: 12px;
+            border-bottom: 1px solid #e2e8f0;
+            text-align: left;
+        }
+        th { background: #eff6ff; color: #123b67; }
+        .empty { text-align: center; color: #64748b; padding: 25px; }
+        .status { color: #15803d; font-weight: bold; }
+        @media(max-width: 600px) {
+            .container { padding: 17px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <div class="top">
+            <h2>Branch Management</h2>
+            <div>
+                <a href="/branches/add" class="btn">+ Add New Branch</a>
+                <a href="/" class="btn back">Dashboard</a>
+            </div>
+        </div>
+
+        <div class="table-wrap">
+            <table>
+                <thead>
+                    <tr>
+                        <th>SL</th>
+                        <th>Branch Name</th>
+                        <th>Branch Code</th>
+                        <th>Address</th>
+                        <th>Mobile</th>
+                        <th>Email</th>
+                        <th>Status</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    {% for branch in branches %}
+                    <tr>
+                        <td>{{ loop.index }}</td>
+                        <td>{{ branch.branch_name }}</td>
+                        <td>{{ branch.branch_code or '-' }}</td>
+                        <td>{{ branch.address or '-' }}</td>
+                        <td>{{ branch.mobile or '-' }}</td>
+                        <td>{{ branch.email or '-' }}</td>
+                        <td>
+                            {% if branch.is_active %}
+                                <span class="status">Active</span>
+                            {% else %}
+                                Inactive
+                            {% endif %}
+                        </td>
+                    </tr>
+                    {% else %}
+                    <tr>
+                        <td colspan="7" class="empty">
+                            No branch found. Please add a new branch.
+                        </td>
+                    </tr>
+                    {% endfor %}
+                </tbody>
+            </table>
+        </div>
+    </div>
+</body>
+</html>
