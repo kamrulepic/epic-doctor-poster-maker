@@ -1,0 +1,80 @@
+
+{% extends "base.html" %}
+{% block content %}
+
+<div class="container" style="max-width:750px; margin:30px auto;">
+
+    <h2>Edit Doctor Information</h2>
+
+    <form method="POST">
+
+        <label>Doctor Name *</label>
+        <input type="text" name="doctor_name"
+               value="{{ doctor.doctor_name or '' }}"
+               required class="form-control">
+
+        <br>
+
+        <label>Degree</label>
+        <input type="text" name="degree"
+               value="{{ doctor.degree or '' }}"
+               class="form-control">
+
+        <br>
+
+        <label>Specialist Department</label>
+        <input type="text" name="specialist"
+               value="{{ doctor.specialist or '' }}"
+               class="form-control">
+
+        <br>
+
+        <label>Designation</label>
+        <input type="text" name="designation"
+               value="{{ doctor.designation or '' }}"
+               class="form-control">
+
+        <br>
+
+        <label>Hospital Name</label>
+        <input type="text" name="hospital_name"
+               value="{{ doctor.hospital_name or '' }}"
+               class="form-control">
+
+        <br>
+
+        <label>Chamber Address</label>
+        <textarea name="chamber_address"
+                  class="form-control"
+                  rows="3">{{ doctor.chamber_address or '' }}</textarea>
+
+        <br>
+
+        <label>Mobile</label>
+        <input type="text" name="mobile"
+               value="{{ doctor.mobile or '' }}"
+               class="form-control">
+
+        <br>
+
+        <label>Email</label>
+        <input type="email" name="email"
+               value="{{ doctor.email or '' }}"
+               class="form-control">
+
+        <br>
+
+        <button type="submit" class="btn btn-primary">
+            Update Doctor
+        </button>
+
+        <a href="{{ url_for('doctor_list') }}"
+           class="btn btn-secondary">
+            Cancel
+        </a>
+
+    </form>
+
+</div>
+
+{% endblock %}
