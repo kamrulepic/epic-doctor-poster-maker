@@ -54,6 +54,36 @@ class Department(db.Model):
         server_default=db.func.now()
     )
 
+# BRANCH DATABASE MODEL
+class Branch(db.Model):
+    id = db.Column(db.Integer, primary_key=True)
+
+    branch_name = db.Column(
+        db.String(200),
+        unique=True,
+        nullable=False
+    )
+
+    branch_code = db.Column(
+        db.String(50),
+        unique=True
+    )
+
+    address = db.Column(db.Text)
+
+    mobile = db.Column(db.String(30))
+
+    email = db.Column(db.String(150))
+
+    is_active = db.Column(
+        db.Boolean,
+        default=True
+    )
+
+    created_at = db.Column(
+        db.DateTime,
+        server_default=db.func.now()
+    )
 
 def create_app():
     app = Flask(__name__)
