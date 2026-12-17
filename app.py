@@ -7,6 +7,7 @@ from sqlalchemy import text
 db = SQLAlchemy()
 
 
+# DOCTOR DATABASE MODEL
 class Doctor(db.Model):
     id = db.Column(db.Integer, primary_key=True)
 
@@ -63,8 +64,9 @@ def create_app():
 
     db.init_app(app)
 
+    # CREATE DATABASE TABLES
     with app.app_context():
-    db.create_all()
+        db.create_all()
 
     @app.route("/")
     def home():
@@ -73,32 +75,6 @@ def create_app():
     @app.route("/health")
     def health():
         return {"status": "healthy"}
-
-    
-    @app.route("/doctors/add", methods=["GET", "POST"])
-    def add_doctor():
-        if request.method == "POST":
-            doctor = Doctor(
-                doctor_name=request.form.get("doctor_name", "").strip(),
-                degree=request.form.get("degree", "").strip(),
-                specialist=request.form.get("specialist", "").strip(),
-                designation=request.form.get("designation", "").strip(),
-                hospital_name=request.form.get("hospital_name", "").strip(),
-                chamber_address=request.form.get("chamber_address", "").strip(),
-                mobile=request.form.get("mobile", "").strip(),
-                email=request.form.get("email", "").strip()
-            )
-
-            if not doctor.doctor_name:
-                return "Doctor name is required", 400
-
-            db.session.add(doctor)
-            db.session.commit()
-
-            return "Doctor saved successfully!"
-
-        return render_template("doctor_add.html")
-
 
     @app.route("/db-check")
     def db_check():
@@ -118,6 +94,41 @@ def create_app():
                 "status": "error",
                 "message": "Database connection failed. Check server logs."
             }, 500
+
+    @app.route("/doctors/add", methods=["GET", "POST"])
+    def add_doctor():
+        if request.method == "POST":
+            doctor = Doctor(
+                doctor_name=request.form.get(
+                    "doctor_name", ""
+                ).strip(),
+                degree=request.form.get("degree", "").strip(),
+                specialist=request.form.get("specialist", "").strip(),
+                designation=request.form.get("designation", "").strip(),
+                hospital_name=request.form.get(
+                    "hospital_name", ""
+                ).strip(),
+                chamber_address=request.form.get(
+                    "chamber_address", ""
+                ).strip(),
+                mobile=request.form.get("mobile", "").strip(),
+                email=request.form.get("email", "").strip()
+            )
+
+            if not doctor.doctor_name:
+                return "Doctor name is required", 400
+
+            try:
+                db.session.add(doctor)
+                db.session.commit()
+                return "Doctor saved successfully!"
+
+            except Exception:
+                db.session.rollback()
+                app.logger.exception("Doctor save failed")
+                return "Could not save doctor. Please check server logs.", 500
+
+        return render_template("doctor_add.html")
 
     return app
 
