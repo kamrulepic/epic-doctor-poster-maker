@@ -292,6 +292,81 @@ def create_app():
 
         return render_template("department_add.html")
 
+        # BRANCH LIST
+    @app.route("/branches")
+    def branch_list():
+        branches = Branch.query.order_by(
+            Branch.branch_name.asc()
+        ).all()
+
+        return render_template(
+            "branch_list.html",
+            branches=branches
+        )
+
+    # ADD BRANCH
+    @app.route("/branches/add", methods=["GET", "POST"])
+    def add_branch():
+        if request.method == "POST":
+            branch_name = request.form.get(
+                "branch_name", ""
+            ).strip()
+
+            branch_code = request.form.get(
+                "branch_code", ""
+            ).strip()
+
+            address = request.form.get(
+                "address", ""
+            ).strip()
+
+            mobile = request.form.get(
+                "mobile", ""
+            ).strip()
+
+            email = request.form.get(
+                "email", ""
+            ).strip()
+
+            if not branch_name:
+                return "Branch name is required", 400
+
+            existing = Branch.query.filter_by(
+                branch_name=branch_name
+            ).first()
+
+            if existing:
+                return "This branch already exists.", 400
+
+            if branch_code:
+                existing_code = Branch.query.filter_by(
+                    branch_code=branch_code
+                ).first()
+
+                if existing_code:
+                    return "This branch code already exists.", 400
+
+            try:
+                branch = Branch(
+                    branch_name=branch_name,
+                    branch_code=branch_code or None,
+                    address=address,
+                    mobile=mobile,
+                    email=email
+                )
+
+                db.session.add(branch)
+                db.session.commit()
+
+                return redirect(url_for("branch_list"))
+
+            except Exception:
+                db.session.rollback()
+                app.logger.exception("Branch save failed")
+                return "Could not save branch. Please check server logs.", 500
+
+        return render_template("branch_add.html")
+    
     return app
 
 
