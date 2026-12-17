@@ -1,75 +1,137 @@
 
-{% extends "base.html" %}
-{% block content %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Edit Doctor | Epic Doctor Poster Maker</title>
 
-<div class="container" style="max-width:750px; margin:30px auto;">
+    <style>
+        * {
+            box-sizing: border-box;
+        }
 
-    <h2>Edit Doctor Information</h2>
+        body {
+            margin: 0;
+            padding: 25px 15px;
+            background: #f1f5f9;
+            font-family: Arial, sans-serif;
+            color: #1e293b;
+        }
+
+        .container {
+            max-width: 750px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 5px 25px rgba(0,0,0,.06);
+        }
+
+        h1 {
+            color: #123b68;
+            margin-top: 0;
+        }
+
+        label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 7px;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 7px;
+            font-size: 15px;
+        }
+
+        .field {
+            margin-bottom: 18px;
+        }
+
+        button, .cancel {
+            display: inline-block;
+            padding: 12px 18px;
+            border: none;
+            border-radius: 7px;
+            text-decoration: none;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        button {
+            background: #123b68;
+            color: white;
+        }
+
+        .cancel {
+            background: #e2e8f0;
+            color: #1e293b;
+            margin-left: 8px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Edit Doctor Information</h1>
 
     <form method="POST">
 
-        <label>Doctor Name *</label>
-        <input type="text" name="doctor_name"
-               value="{{ doctor.doctor_name or '' }}"
-               required class="form-control">
+        <div class="field">
+            <label>Doctor Name *</label>
+            <input type="text" name="doctor_name"
+                   value="{{ doctor.doctor_name or '' }}" required>
+        </div>
 
-        <br>
+        <div class="field">
+            <label>Degree</label>
+            <input type="text" name="degree"
+                   value="{{ doctor.degree or '' }}">
+        </div>
 
-        <label>Degree</label>
-        <input type="text" name="degree"
-               value="{{ doctor.degree or '' }}"
-               class="form-control">
+        <div class="field">
+            <label>Specialist Department</label>
+            <input type="text" name="specialist"
+                   value="{{ doctor.specialist or '' }}">
+        </div>
 
-        <br>
+        <div class="field">
+            <label>Designation</label>
+            <input type="text" name="designation"
+                   value="{{ doctor.designation or '' }}">
+        </div>
 
-        <label>Specialist Department</label>
-        <input type="text" name="specialist"
-               value="{{ doctor.specialist or '' }}"
-               class="form-control">
+        <div class="field">
+            <label>Hospital Name</label>
+            <input type="text" name="hospital_name"
+                   value="{{ doctor.hospital_name or '' }}">
+        </div>
 
-        <br>
+        <div class="field">
+            <label>Chamber Address</label>
+            <textarea name="chamber_address" rows="3">{{ doctor.chamber_address or '' }}</textarea>
+        </div>
 
-        <label>Designation</label>
-        <input type="text" name="designation"
-               value="{{ doctor.designation or '' }}"
-               class="form-control">
+        <div class="field">
+            <label>Mobile</label>
+            <input type="text" name="mobile"
+                   value="{{ doctor.mobile or '' }}">
+        </div>
 
-        <br>
+        <div class="field">
+            <label>Email</label>
+            <input type="email" name="email"
+                   value="{{ doctor.email or '' }}">
+        </div>
 
-        <label>Hospital Name</label>
-        <input type="text" name="hospital_name"
-               value="{{ doctor.hospital_name or '' }}"
-               class="form-control">
+        <button type="submit">Update Doctor</button>
 
-        <br>
-
-        <label>Chamber Address</label>
-        <textarea name="chamber_address"
-                  class="form-control"
-                  rows="3">{{ doctor.chamber_address or '' }}</textarea>
-
-        <br>
-
-        <label>Mobile</label>
-        <input type="text" name="mobile"
-               value="{{ doctor.mobile or '' }}"
-               class="form-control">
-
-        <br>
-
-        <label>Email</label>
-        <input type="email" name="email"
-               value="{{ doctor.email or '' }}"
-               class="form-control">
-
-        <br>
-
-        <button type="submit" class="btn btn-primary">
-            Update Doctor
-        </button>
-
-        <a href="{{ url_for('doctor_list') }}"
-           class="btn btn-secondary">
+        <a href="{{ url_for('doctor_list') }}" class="cancel">
             Cancel
         </a>
 
@@ -77,4 +139,5 @@
 
 </div>
 
-{% endblock %}
+</body>
+</html>
