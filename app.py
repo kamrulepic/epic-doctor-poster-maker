@@ -130,8 +130,7 @@ def create_app():
 
         return render_template("doctor_add.html")
 
-    return app
-    
+    # DOCTOR LIST
     @app.route("/doctors")
     def doctor_list():
         doctors = Doctor.query.order_by(
@@ -142,6 +141,9 @@ def create_app():
             "doctor_list.html",
             doctors=doctors
         )
+
+    return app
+
 
 app = create_app()
 
