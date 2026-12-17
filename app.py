@@ -7,6 +7,30 @@ from sqlalchemy import text
 db = SQLAlchemy()
 
 
+class Doctor(db.Model):
+    id = db.Column(db.Integer, primary_key=True)
+
+    doctor_name = db.Column(db.String(200), nullable=False)
+    degree = db.Column(db.String(300))
+    specialist = db.Column(db.String(200))
+    designation = db.Column(db.String(200))
+
+    hospital_name = db.Column(db.String(250))
+    chamber_address = db.Column(db.Text)
+
+    mobile = db.Column(db.String(30))
+    email = db.Column(db.String(150))
+
+    profile_image = db.Column(db.String(500))
+
+    is_active = db.Column(db.Boolean, default=True)
+
+    created_at = db.Column(
+        db.DateTime,
+        server_default=db.func.now()
+    )
+
+
 def create_app():
     app = Flask(__name__)
 
