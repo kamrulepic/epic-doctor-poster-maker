@@ -1,6 +1,6 @@
 
 import os
-from flask import Flask, render_template
+from flask import Flask, render_template, request
 from flask_sqlalchemy import SQLAlchemy
 from sqlalchemy import text
 
@@ -63,6 +63,9 @@ def create_app():
 
     db.init_app(app)
 
+    with app.app_context():
+    db.create_all()
+
     @app.route("/")
     def home():
         return render_template("index.html")
@@ -70,6 +73,32 @@ def create_app():
     @app.route("/health")
     def health():
         return {"status": "healthy"}
+
+    
+    @app.route("/doctors/add", methods=["GET", "POST"])
+    def add_doctor():
+        if request.method == "POST":
+            doctor = Doctor(
+                doctor_name=request.form.get("doctor_name", "").strip(),
+                degree=request.form.get("degree", "").strip(),
+                specialist=request.form.get("specialist", "").strip(),
+                designation=request.form.get("designation", "").strip(),
+                hospital_name=request.form.get("hospital_name", "").strip(),
+                chamber_address=request.form.get("chamber_address", "").strip(),
+                mobile=request.form.get("mobile", "").strip(),
+                email=request.form.get("email", "").strip()
+            )
+
+            if not doctor.doctor_name:
+                return "Doctor name is required", 400
+
+            db.session.add(doctor)
+            db.session.commit()
+
+            return "Doctor saved successfully!"
+
+        return render_template("doctor_add.html")
+
 
     @app.route("/db-check")
     def db_check():
