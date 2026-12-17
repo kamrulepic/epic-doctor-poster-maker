@@ -128,7 +128,7 @@ def create_app():
                 app.logger.exception("Doctor save failed")
                 return "Could not save doctor. Please check server logs.", 500
 
-        return render_template("doctors/add/doctor_add.html")
+        return render_template("doctor_add.html")
 
     return app
 
