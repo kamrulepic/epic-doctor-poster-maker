@@ -1,0 +1,79 @@
+
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Branch - Epic Doctor Poster Maker</title>
+    <style>
+        * { box-sizing: border-box; }
+        body {
+            margin: 0;
+            padding: 25px 15px;
+            font-family: Arial, sans-serif;
+            background: #f3f6fb;
+            color: #1e293b;
+        }
+        .container {
+            max-width: 650px;
+            margin: 20px auto;
+            background: white;
+            padding: 28px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,.06);
+        }
+        h2 { color: #123b67; margin-top: 0; }
+        label {
+            display: block;
+            margin: 17px 0 7px;
+            font-weight: bold;
+        }
+        input, textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 7px;
+            font-size: 15px;
+        }
+        textarea { min-height: 90px; resize: vertical; }
+        button, .back {
+            display: inline-block;
+            margin-top: 22px;
+            padding: 12px 20px;
+            border: 0;
+            border-radius: 7px;
+            background: #123b67;
+            color: white;
+            text-decoration: none;
+            cursor: pointer;
+            font-size: 15px;
+        }
+        .back { background: #64748b; margin-left: 8px; }
+    </style>
+</head>
+<body>
+    <div class="container">
+        <h2>Add New Branch</h2>
+
+        <form method="POST">
+            <label>Branch Name *</label>
+            <input type="text" name="branch_name" required>
+
+            <label>Branch Code</label>
+            <input type="text" name="branch_code">
+
+            <label>Address</label>
+            <textarea name="address"></textarea>
+
+            <label>Mobile Number</label>
+            <input type="text" name="mobile">
+
+            <label>Email</label>
+            <input type="email" name="email">
+
+            <button type="submit">Save Branch</button>
+            <a href="/branches" class="back">Cancel</a>
+        </form>
+    </div>
+</body>
+</html>
