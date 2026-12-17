@@ -210,6 +210,58 @@ def create_app():
             return "Could not delete doctor. Please check server logs.", 500
 
     
+    # DEPARTMENT LIST
+    @app.route("/departments")
+    def department_list():
+        departments = Department.query.order_by(
+            Department.department_name.asc()
+        ).all()
+
+        return render_template(
+            "department_list.html",
+            departments=departments
+        )
+
+    # ADD DEPARTMENT
+    @app.route("/departments/add", methods=["GET", "POST"])
+    def add_department():
+        if request.method == "POST":
+            department_name = request.form.get(
+                "department_name", ""
+            ).strip()
+
+            description = request.form.get(
+                "description", ""
+            ).strip()
+
+            if not department_name:
+                return "Department name is required", 400
+
+            existing = Department.query.filter_by(
+                department_name=department_name
+            ).first()
+
+            if existing:
+                return "This department already exists.", 400
+
+            try:
+                department = Department(
+                    department_name=department_name,
+                    description=description
+                )
+
+                db.session.add(department)
+                db.session.commit()
+
+                return redirect(url_for("department_list"))
+
+            except Exception:
+                db.session.rollback()
+                app.logger.exception("Department save failed")
+                return "Could not save department. Please check server logs.", 500
+
+        return render_template("department_add.html")
+
     return app
 
 
