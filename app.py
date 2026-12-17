@@ -1,6 +1,6 @@
 
 import os
-from flask import Flask, render_template, request
+from flask import Flask, render_template, request, redirect, url_for
 from flask_sqlalchemy import SQLAlchemy
 from sqlalchemy import text
 
@@ -142,6 +142,51 @@ def create_app():
             doctors=doctors
         )
 
+    
+    # EDIT DOCTOR
+    @app.route("/doctors/<int:doctor_id>/edit", methods=["GET", "POST"])
+    def edit_doctor(doctor_id):
+        doctor = db.get_or_404(Doctor, doctor_id)
+
+        if request.method == "POST":
+            doctor.doctor_name = request.form.get("doctor_name", "").strip()
+            doctor.degree = request.form.get("degree", "").strip()
+            doctor.specialist = request.form.get("specialist", "").strip()
+            doctor.designation = request.form.get("designation", "").strip()
+            doctor.hospital_name = request.form.get("hospital_name", "").strip()
+            doctor.chamber_address = request.form.get("chamber_address", "").strip()
+            doctor.mobile = request.form.get("mobile", "").strip()
+            doctor.email = request.form.get("email", "").strip()
+
+            if not doctor.doctor_name:
+                return "Doctor name is required", 400
+
+            try:
+                db.session.commit()
+                return redirect(url_for("doctor_list"))
+            except Exception:
+                db.session.rollback()
+                app.logger.exception("Doctor update failed")
+                return "Could not update doctor. Please check server logs.", 500
+
+        return render_template("doctor_edit.html", doctor=doctor)
+
+
+    # DELETE DOCTOR
+    @app.route("/doctors/<int:doctor_id>/delete", methods=["POST"])
+    def delete_doctor(doctor_id):
+        doctor = db.get_or_404(Doctor, doctor_id)
+
+        try:
+            db.session.delete(doctor)
+            db.session.commit()
+            return redirect(url_for("doctor_list"))
+        except Exception:
+            db.session.rollback()
+            app.logger.exception("Doctor delete failed")
+            return "Could not delete doctor. Please check server logs.", 500
+
+    
     return app
 
 
