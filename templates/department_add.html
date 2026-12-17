@@ -1,0 +1,102 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Add Department | Epic Doctor Poster Maker</title>
+
+    <style>
+        * { box-sizing: border-box; }
+
+        body {
+            margin: 0;
+            padding: 25px 15px;
+            background: #f1f5f9;
+            font-family: Arial, sans-serif;
+            color: #1e293b;
+        }
+
+        .container {
+            max-width: 650px;
+            margin: auto;
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 5px 25px rgba(0,0,0,.06);
+        }
+
+        h1 { color: #123b68; }
+
+        label {
+            display: block;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        input, textarea {
+            width: 100%;
+            padding: 12px;
+            border: 1px solid #cbd5e1;
+            border-radius: 7px;
+            font-size: 15px;
+        }
+
+        .field { margin-bottom: 20px; }
+
+        button, .back {
+            display: inline-block;
+            padding: 12px 18px;
+            border: none;
+            border-radius: 7px;
+            cursor: pointer;
+            text-decoration: none;
+            font-size: 14px;
+        }
+
+        button {
+            background: #123b68;
+            color: white;
+        }
+
+        .back {
+            background: #e2e8f0;
+            color: #1e293b;
+            margin-left: 8px;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <h1>Add New Department</h1>
+
+    <form method="POST">
+
+        <div class="field">
+            <label>Department Name *</label>
+            <input type="text"
+                   name="department_name"
+                   placeholder="e.g. Cardiology"
+                   required>
+        </div>
+
+        <div class="field">
+            <label>Description</label>
+            <textarea name="description"
+                      rows="4"
+                      placeholder="Department description"></textarea>
+        </div>
+
+        <button type="submit">Save Department</button>
+
+        <a href="/departments" class="back">Cancel</a>
+
+    </form>
+
+</div>
+
+</body>
+</html>
