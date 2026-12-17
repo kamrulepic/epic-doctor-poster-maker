@@ -1,6 +1,6 @@
 
 import os
-from flask import Flask
+from flask import Flask, render_template
 from flask_sqlalchemy import SQLAlchemy
 
 db = SQLAlchemy()
@@ -31,10 +31,7 @@ def create_app():
 
     @app.route("/")
     def home():
-        return """
-        <h1>Epic Doctor Chamber Poster Maker</h1>
-        <p>Application is running successfully!</p>
-        """
+        return render_template("index.html")
 
     @app.route("/health")
     def health():
