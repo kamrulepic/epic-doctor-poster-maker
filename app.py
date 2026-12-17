@@ -1,0 +1,50 @@
+
+import os
+from flask import Flask
+from flask_sqlalchemy import SQLAlchemy
+
+db = SQLAlchemy()
+
+
+def create_app():
+    app = Flask(__name__)
+
+    database_url = os.environ.get("DATABASE_URL")
+
+    if database_url and database_url.startswith("postgres://"):
+        database_url = database_url.replace(
+            "postgres://",
+            "postgresql+psycopg://",
+            1
+        )
+
+    app.config["SQLALCHEMY_DATABASE_URI"] = (
+        database_url or "sqlite:///epic_poster.db"
+    )
+    app.config["SQLALCHEMY_TRACK_MODIFICATIONS"] = False
+    app.config["SECRET_KEY"] = os.environ.get(
+        "SECRET_KEY",
+        "change-this-secret-key"
+    )
+
+    db.init_app(app)
+
+    @app.route("/")
+    def home():
+        return """
+        <h1>Epic Doctor Chamber Poster Maker</h1>
+        <p>Application is running successfully!</p>
+        """
+
+    @app.route("/health")
+    def health():
+        return {"status": "healthy"}
+
+    return app
+
+
+app = create_app()
+
+
+if __name__ == "__main__":
+    app.run(host="0.0.0.0", port=5000)
