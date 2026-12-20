@@ -562,6 +562,68 @@ def create_app():
             branches=branches
         )
 
+    
+    # EDIT CHAMBER SCHEDULE
+    @app.route("/schedules/<int:schedule_id>/edit", methods=["GET", "POST"])
+    def edit_schedule(schedule_id):
+        schedule = db.get_or_404(ChamberSchedule, schedule_id)
+
+        doctors = Doctor.query.filter_by(
+            is_active=True
+        ).order_by(Doctor.doctor_name).all()
+
+        branches = Branch.query.filter_by(
+            is_active=True
+        ).order_by(Branch.branch_name).all()
+
+        if request.method == "POST":
+            doctor_id = request.form.get("doctor_id")
+            branch_id = request.form.get("branch_id")
+            chamber_day = request.form.get("chamber_day")
+            start_time = request.form.get("start_time")
+            end_time = request.form.get("end_time")
+
+            if not all([
+                doctor_id,
+                branch_id,
+                chamber_day,
+                start_time,
+                end_time
+            ]):
+                return "সব প্রয়োজনীয় তথ্য পূরণ করুন।"
+
+            schedule.doctor_id = int(doctor_id)
+            schedule.branch_id = int(branch_id)
+            schedule.chamber_day = chamber_day
+            schedule.start_time = start_time
+            schedule.end_time = end_time
+            schedule.appointment_contact = request.form.get(
+                "appointment_contact"
+            )
+            schedule.notes = request.form.get("notes")
+
+            db.session.commit()
+
+            return redirect(url_for("schedule_list"))
+
+        return render_template(
+            "schedule_edit.html",
+            schedule=schedule,
+            doctors=doctors,
+            branches=branches
+        )
+
+    # DELETE CHAMBER SCHEDULE
+    @app.route("/schedules/<int:schedule_id>/delete", methods=["POST"])
+    def delete_schedule(schedule_id):
+        schedule = db.get_or_404(ChamberSchedule, schedule_id)
+
+        db.session.delete(schedule)
+        db.session.commit()
+
+        return redirect(url_for("schedule_list"))
+
+    
     return app
 
 
