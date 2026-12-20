@@ -85,6 +85,51 @@ class Branch(db.Model):
         server_default=db.func.now()
     )
 
+# CHAMBER SCHEDULE DATABASE MODEL
+class ChamberSchedule(db.Model):
+    id = db.Column(db.Integer, primary_key=True)
+
+    doctor_id = db.Column(
+        db.Integer,
+        db.ForeignKey("doctor.id"),
+        nullable=False
+    )
+
+    branch_id = db.Column(
+        db.Integer,
+        db.ForeignKey("branch.id"),
+        nullable=False
+    )
+
+    chamber_day = db.Column(
+        db.String(30),
+        nullable=False
+    )
+
+    start_time = db.Column(
+        db.String(20),
+        nullable=False
+    )
+
+    end_time = db.Column(
+        db.String(20),
+        nullable=False
+    )
+
+    appointment_contact = db.Column(db.String(100))
+
+    notes = db.Column(db.Text)
+
+    is_active = db.Column(
+        db.Boolean,
+        default=True
+    )
+
+    created_at = db.Column(
+        db.DateTime,
+        server_default=db.func.now()
+    )
+
 def create_app():
     app = Flask(__name__)
 
