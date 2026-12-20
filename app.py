@@ -561,21 +561,6 @@ def create_app():
             branches=branches
         )
 
-    
-    # CHAMBER SCHEDULE LIST
-    @app.route("/schedules")
-    def schedule_list():
-        schedules = ChamberSchedule.query.order_by(
-            ChamberSchedule.id.desc()
-        ).all()
-
-        return render_template(
-            "schedule_list.html",
-            schedules=schedules,
-            Doctor=Doctor,
-            Branch=Branch
-        )
-
     # ADD CHAMBER SCHEDULE
     @app.route("/schedules/add", methods=["GET", "POST"])
     def add_schedule():
