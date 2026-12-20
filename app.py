@@ -623,6 +623,10 @@ def create_app():
 
         return redirect(url_for("schedule_list"))
 
+    # POSTER DESIGNER
+    @app.route("/designer")
+    def poster_designer():
+        return render_template("poster_designer.html")
     
     return app
 
