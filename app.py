@@ -562,6 +562,72 @@ def create_app():
         )
 
     
+    # CHAMBER SCHEDULE LIST
+    @app.route("/schedules")
+    def schedule_list():
+        schedules = ChamberSchedule.query.order_by(
+            ChamberSchedule.id.desc()
+        ).all()
+
+        return render_template(
+            "schedule_list.html",
+            schedules=schedules,
+            Doctor=Doctor,
+            Branch=Branch
+        )
+
+    # ADD CHAMBER SCHEDULE
+    @app.route("/schedules/add", methods=["GET", "POST"])
+    def add_schedule():
+        doctors = Doctor.query.filter_by(
+            is_active=True
+        ).order_by(Doctor.doctor_name).all()
+
+        branches = Branch.query.filter_by(
+            is_active=True
+        ).order_by(Branch.branch_name).all()
+
+        if request.method == "POST":
+            doctor_id = request.form.get("doctor_id")
+            branch_id = request.form.get("branch_id")
+            chamber_day = request.form.get("chamber_day")
+            start_time = request.form.get("start_time")
+            end_time = request.form.get("end_time")
+
+            if not all([
+                doctor_id,
+                branch_id,
+                chamber_day,
+                start_time,
+                end_time
+            ]):
+                return "সব প্রয়োজনীয় তথ্য পূরণ করুন।"
+
+            schedule = ChamberSchedule(
+                doctor_id=int(doctor_id),
+                branch_id=int(branch_id),
+                chamber_day=chamber_day,
+                start_time=start_time,
+                end_time=end_time,
+                appointment_contact=request.form.get(
+                    "appointment_contact"
+                ),
+                notes=request.form.get("notes"),
+                is_active=True
+            )
+
+            db.session.add(schedule)
+            db.session.commit()
+
+            return redirect(url_for("schedule_list"))
+
+        return render_template(
+            "schedule_add.html",
+            doctors=doctors,
+            branches=branches
+        )
+
+    
     return app
 
 app = create_app()
