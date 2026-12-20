@@ -366,9 +366,91 @@ def create_app():
                 return "Could not save branch. Please check server logs.", 500
 
         return render_template("branch_add.html")
+
+        # EDIT BRANCH
+    @app.route("/branches/<int:branch_id>/edit", methods=["GET", "POST"])
+    def edit_branch(branch_id):
+        branch = db.get_or_404(Branch, branch_id)
+
+        if request.method == "POST":
+            branch_name = request.form.get(
+                "branch_name", ""
+            ).strip()
+
+            branch_code = request.form.get(
+                "branch_code", ""
+            ).strip()
+
+            address = request.form.get(
+                "address", ""
+            ).strip()
+
+            mobile = request.form.get(
+                "mobile", ""
+            ).strip()
+
+            email = request.form.get(
+                "email", ""
+            ).strip()
+
+            if not branch_name:
+                return "Branch name is required", 400
+
+            existing = Branch.query.filter(
+                Branch.branch_name == branch_name,
+                Branch.id != branch_id
+            ).first()
+
+            if existing:
+                return "This branch already exists.", 400
+
+            if branch_code:
+                existing_code = Branch.query.filter(
+                    Branch.branch_code == branch_code,
+                    Branch.id != branch_id
+                ).first()
+
+                if existing_code:
+                    return "This branch code already exists.", 400
+
+            try:
+                branch.branch_name = branch_name
+                branch.branch_code = branch_code or None
+                branch.address = address
+                branch.mobile = mobile
+                branch.email = email
+
+                db.session.commit()
+
+                return redirect(url_for("branch_list"))
+
+            except Exception:
+                db.session.rollback()
+                app.logger.exception("Branch update failed")
+                return "Could not update branch.", 500
+
+        return render_template(
+            "branch_edit.html",
+            branch=branch
+        )
+
+    # DELETE BRANCH
+    @app.route("/branches/<int:branch_id>/delete", methods=["POST"])
+    def delete_branch(branch_id):
+        branch = db.get_or_404(Branch, branch_id)
+
+        try:
+            db.session.delete(branch)
+            db.session.commit()
+
+            return redirect(url_for("branch_list"))
+
+        except Exception:
+            db.session.rollback()
+            app.logger.exception("Branch delete failed")
+            return "Could not delete branch.", 500
     
     return app
-
 
 app = create_app()
 
