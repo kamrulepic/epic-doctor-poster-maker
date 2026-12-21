@@ -622,11 +622,23 @@ def create_app():
         db.session.commit()
 
         return redirect(url_for("schedule_list"))
-
+    
     # POSTER DESIGNER
     @app.route("/designer")
     def poster_designer():
-        return render_template("poster_designer.html")
+        doctors = Doctor.query.filter_by(
+            is_active=True
+        ).order_by(Doctor.doctor_name).all()
+
+        departments = Department.query.filter_by(
+            is_active=True
+        ).order_by(Department.department_name).all()
+
+        return render_template(
+            "poster_designer.html",
+            doctors=doctors,
+            departments=departments
+        )
     
     return app
 
