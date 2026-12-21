@@ -4,13 +4,28 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Epic Friday Chamber Poster Designer</title>
+<title>Epic Poster Designer</title>
 
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700;800&display=swap" rel="stylesheet">
 
 <style>
+:root{
+    --title-size:30px;
+    --banner-size:24px;
+    --department-size:21px;
+    --doctor-name-size:19px;
+    --doctor-detail-size:12px;
+    --doctor-time-size:13px;
+    --footer-phone-size:25px;
+    --poster-bg:#a9efed;
+    --banner-bg:#087d94;
+    --footer-bg:#ffffff;
+    --text-color:#111111;
+    --teal:#087d83;
+}
+
 *{box-sizing:border-box}
 
 body{
@@ -20,20 +35,23 @@ body{
     color:#263746;
 }
 
-.header{
+.topbar{
     background:#173b70;
     color:white;
-    padding:13px 20px;
+    padding:12px 18px;
     display:flex;
     justify-content:space-between;
     align-items:center;
 }
 
-.header a{color:white;text-decoration:none}
+.topbar a{
+    color:white;
+    text-decoration:none;
+}
 
 .workspace{
     display:grid;
-    grid-template-columns:250px minmax(400px,1fr) 235px;
+    grid-template-columns:245px minmax(400px,1fr) 250px;
     gap:14px;
     padding:14px;
 }
@@ -43,6 +61,7 @@ body{
     border-radius:11px;
     padding:14px;
     box-shadow:0 2px 10px #00000010;
+    min-width:0;
 }
 
 .panel h3{
@@ -51,18 +70,24 @@ body{
 }
 
 input,select,button{
+    font-family:inherit;
+}
+
+.panel input:not([type="range"]):not([type="color"]),
+.panel select{
     width:100%;
     padding:9px;
-    margin:6px 0;
+    margin:5px 0 10px;
     border:1px solid #d4dce5;
     border-radius:6px;
-    font-family:inherit;
 }
 
 button{
     background:#087f83;
     color:white;
     border:0;
+    border-radius:6px;
+    padding:9px 12px;
     cursor:pointer;
     font-weight:600;
 }
@@ -70,7 +95,7 @@ button{
 button:hover{background:#06686d}
 
 .doctor-card{
-    padding:11px;
+    padding:10px;
     margin-top:9px;
     background:#f5fbfa;
     border:1px solid #dce9e7;
@@ -104,8 +129,6 @@ button:hover{background:#06686d}
     margin-bottom:12px;
 }
 
-.toolbar button{width:auto}
-
 #poster{
     width:min(100%,540px);
     aspect-ratio:4/5;
@@ -113,22 +136,23 @@ button:hover{background:#06686d}
     overflow:hidden;
     display:flex;
     flex-direction:column;
-    background:linear-gradient(145deg,#c9f8f7,#68d9d5,#26b9b9);
+    background:var(--poster-bg);
+    color:var(--text-color);
     box-shadow:0 5px 22px #00000025;
-    color:#111;
 }
 
 .poster-header{
     flex-shrink:0;
-    padding:5% 4% 3%;
     text-align:center;
+    padding:4% 4% 3%;
 }
 
 .poster-title{
-    font-size:clamp(17px,3.1vw,30px);
-    line-height:1.35;
+    font-size:var(--title-size);
+    line-height:1.25;
     font-weight:800;
-    color:#171717;
+    color:#151515;
+    overflow-wrap:anywhere;
 }
 
 .poster-title .tomorrow{
@@ -136,70 +160,90 @@ button:hover{background:#06686d}
 }
 
 .poster-banner{
-    background:#087d94;
+    background:var(--banner-bg);
     color:white;
-    padding:7px 10px;
+    padding:7px 9px;
     margin-top:8px;
-    font-size:clamp(13px,2.5vw,25px);
-    line-height:1.3;
+    font-size:var(--banner-size);
+    line-height:1.25;
     font-weight:700;
 }
 
 .poster-body{
     flex:1;
     min-height:0;
-    position:relative;
-    padding:3% 2.7%;
     overflow:hidden;
+    padding:2.5% 2.5%;
 }
 
 .department-grid{
     height:100%;
     display:grid;
-    grid-template-columns:1fr 1fr;
-    gap:3%;
-    align-content:start;
+    grid-template-columns:minmax(0,1fr) 34px minmax(0,1fr);
+    gap:7px;
+    align-items:start;
 }
 
 .department-column{
+    min-width:0;
     display:flex;
     flex-direction:column;
     gap:12px;
-    min-width:0;
+}
+
+.middle-column{
+    height:100%;
+    display:flex;
+    align-items:center;
+    justify-content:center;
+    overflow:visible;
+}
+
+.vertical-label{
+    writing-mode:vertical-rl;
+    transform:rotate(180deg);
+    color:#087d83;
+    opacity:.85;
+    font-size:clamp(25px,4vw,43px);
+    font-weight:800;
+    white-space:nowrap;
 }
 
 .department-card{
-    background:#fff;
-    border-radius:19px;
-    padding:12px 10px;
+    background:white;
+    border-radius:18px;
+    padding:10px 9px;
     box-shadow:0 3px 8px #0000000c;
-    break-inside:avoid;
+    min-width:0;
 }
 
 .department-heading{
     display:flex;
     align-items:center;
-    gap:7px;
+    gap:6px;
     padding-bottom:5px;
     border-bottom:1px solid #238d99;
-    margin-bottom:7px;
-    font-size:clamp(12px,2vw,21px);
+    margin-bottom:5px;
+    font-size:var(--department-size);
     font-weight:700;
     color:#111;
     line-height:1.3;
+    overflow-wrap:anywhere;
 }
 
 .department-icon{
-    font-size:clamp(19px,2.8vw,28px);
+    font-size:1.25em;
     flex-shrink:0;
 }
 
 .doctor-entry{
     display:grid;
     grid-template-columns:minmax(0,1fr) auto;
-    gap:7px;
-    padding:6px 2px;
+    gap:6px;
+    padding:6px 1px;
     border-bottom:1px solid #72aeb0;
+    cursor:pointer;
+    min-width:0;
 }
 
 .doctor-entry:last-child{border-bottom:0}
@@ -208,107 +252,143 @@ button:hover{background:#06686d}
 
 .doctor-name{
     color:#075c6a;
-    font-size:clamp(12px,1.9vw,19px);
+    font-size:var(--doctor-name-size);
     font-weight:700;
     margin-bottom:3px;
-    line-height:1.3;
+    line-height:1.25;
+    overflow-wrap:anywhere;
 }
 
 .doctor-details{
-    font-size:clamp(8px,1.25vw,12px);
-    line-height:1.3;
+    font-size:var(--doctor-detail-size);
+    line-height:1.25;
     overflow-wrap:anywhere;
 }
 
 .doctor-time{
     border-left:1px solid #238d99;
-    padding-left:7px;
+    padding-left:5px;
     display:flex;
     flex-direction:column;
     justify-content:center;
     text-align:center;
-    min-width:68px;
+    min-width:55px;
+    max-width:85px;
     color:#087d94;
-    font-size:clamp(9px,1.3vw,13px);
+    font-size:var(--doctor-time-size);
     font-weight:700;
-    line-height:1.45;
-}
-
-.vertical-label{
-    position:absolute;
-    left:50%;
-    top:50%;
-    transform:translate(-50%,-50%) rotate(90deg);
-    transform-origin:center;
-    color:#087d83;
-    opacity:.8;
-    font-size:clamp(27px,5vw,48px);
-    font-weight:800;
-    white-space:nowrap;
-    pointer-events:none;
-    z-index:0;
+    line-height:1.35;
+    overflow-wrap:anywhere;
 }
 
 .poster-footer{
     flex-shrink:0;
-    min-height:11%;
-    background:white;
+    min-height:10%;
+    background:var(--footer-bg);
     display:flex;
     justify-content:space-between;
     align-items:center;
-    padding:8px 4%;
+    padding:7px 4%;
     gap:8px;
 }
 
 .footer-logo{
     font-family:Arial,sans-serif;
-    font-size:clamp(18px,3vw,33px);
+    font-size:clamp(16px,3vw,31px);
     font-weight:bold;
     color:#333;
+    white-space:nowrap;
 }
 
 .footer-logo span{color:#09804e}
 
 .footer-contact{
     text-align:right;
-    font-size:clamp(8px,1.3vw,13px);
+    font-size:clamp(8px,1.2vw,12px);
     font-weight:600;
 }
 
 .footer-contact strong{
     display:block;
-    font-size:clamp(14px,2.5vw,25px);
+    font-size:var(--footer-phone-size);
+    line-height:1.2;
 }
 
 .property-label{
     display:block;
-    margin-top:12px;
+    margin:11px 0 3px;
     font-size:13px;
     font-weight:700;
+}
+
+.range-row{
+    display:flex;
+    align-items:center;
+    gap:7px;
+}
+
+.range-row input{
+    width:100%;
+    min-width:0;
+    accent-color:#087f83;
+}
+
+.range-value{
+    min-width:37px;
+    font-size:12px;
+    text-align:right;
+    color:#52616d;
+}
+
+.color-control{
+    width:100%;
+    height:35px;
+    margin:4px 0;
+    cursor:pointer;
 }
 
 #selectedInfo{
     font-size:12px;
     color:#687786;
+    margin-top:12px;
 }
 
-@media(max-width:950px){
-    .workspace{grid-template-columns:1fr}
+@media(max-width:1050px){
+    .workspace{
+        grid-template-columns:1fr;
+    }
+
     .canvas-area{order:-1}
+
     #poster{width:min(100%,540px)}
+}
+
+@media print{
+    body{background:white}
+    .topbar,.panel,.toolbar{display:none!important}
+    .workspace{display:block;padding:0}
+    #poster{
+        width:1080px;
+        height:1350px;
+        max-width:none;
+        box-shadow:none;
+        print-color-adjust:exact;
+        -webkit-print-color-adjust:exact;
+    }
 }
 </style>
 </head>
 
 <body>
 
-<div class="header">
+<div class="topbar">
     <strong>EPIC POSTER DESIGNER</strong>
     <a href="/">← Dashboard</a>
 </div>
 
 <div class="workspace">
 
+    <!-- DOCTOR LIBRARY -->
     <div class="panel">
         <h3>Doctor Library</h3>
 
@@ -339,19 +419,20 @@ button:hover{background:#06686d}
                 <small>{{ doctor.specialist or '' }}</small>
                 <small>{{ doctor.degree or '' }}</small>
             </div>
-            {% else %}
-            <p>কোনো Active Doctor পাওয়া যায়নি।</p>
             {% endfor %}
         </div>
     </div>
 
+    <!-- POSTER CANVAS -->
     <div class="canvas-area">
 
         <div class="toolbar">
             <button onclick="changeTitle()">Edit Title</button>
+            <button onclick="changeBanner()">Edit Banner</button>
             <button onclick="addText()">Add Text</button>
             <button onclick="deleteSelected()">Delete Selected</button>
-            <button onclick="clearPoster()">Clear Poster</button>
+            <button onclick="clearPoster()">Clear Doctors</button>
+            <button onclick="window.print()">Print</button>
         </div>
 
         <div id="poster">
@@ -367,15 +448,20 @@ button:hover{background:#06686d}
                 </div>
             </div>
 
-            <div class="poster-body" id="posterBody">
+            <div class="poster-body">
 
-                <div class="vertical-label" id="verticalLabel">
-                    শুক্রবার
-                </div>
+                <div class="department-grid">
 
-                <div class="department-grid" id="departmentGrid">
                     <div class="department-column" id="columnLeft"></div>
+
+                    <div class="middle-column">
+                        <div class="vertical-label" id="verticalLabel">
+                            শুক্রবার
+                        </div>
+                    </div>
+
                     <div class="department-column" id="columnRight"></div>
+
                 </div>
 
             </div>
@@ -396,6 +482,7 @@ button:hover{background:#06686d}
         </div>
     </div>
 
+    <!-- DESIGN PROPERTIES -->
     <div class="panel">
         <h3>Design Properties</h3>
 
@@ -410,46 +497,74 @@ button:hover{background:#06686d}
         <label class="property-label">Vertical Text</label>
         <input id="verticalInput" value="শুক্রবার">
 
-        <label class="property-label">Header Color</label>
-        <input type="color" value="#c9f8f7" id="headerColor">
+        <hr>
+
+        <h3>Font Size Controls</h3>
+
+        <label class="property-label">প্রধান শিরোনাম</label>
+        <div class="range-row">
+            <input type="range" min="12" max="42" value="30"
+                   data-property="--title-size">
+            <span class="range-value">30px</span>
+        </div>
+
+        <label class="property-label">ব্যানার লেখা</label>
+        <div class="range-row">
+            <input type="range" min="10" max="34" value="24"
+                   data-property="--banner-size">
+            <span class="range-value">24px</span>
+        </div>
+
+        <label class="property-label">বিভাগের নাম</label>
+        <div class="range-row">
+            <input type="range" min="10" max="32" value="21"
+                   data-property="--department-size">
+            <span class="range-value">21px</span>
+        </div>
+
+        <label class="property-label">ডাক্তারের নাম</label>
+        <div class="range-row">
+            <input type="range" min="9" max="32" value="19"
+                   data-property="--doctor-name-size">
+            <span class="range-value">19px</span>
+        </div>
+
+        <label class="property-label">ডিগ্রি ও পরিচিতি</label>
+        <div class="range-row">
+            <input type="range" min="7" max="22" value="12"
+                   data-property="--doctor-detail-size">
+            <span class="range-value">12px</span>
+        </div>
+
+        <label class="property-label">চেম্বারের সময়</label>
+        <div class="range-row">
+            <input type="range" min="7" max="24" value="13"
+                   data-property="--doctor-time-size">
+            <span class="range-value">13px</span>
+        </div>
+
+        <label class="property-label">Appointment নম্বর</label>
+        <div class="range-row">
+            <input type="range" min="10" max="38" value="25"
+                   data-property="--footer-phone-size">
+            <span class="range-value">25px</span>
+        </div>
+
+        <hr>
+
+        <h3>Color Settings</h3>
+
+        <label class="property-label">Background Color</label>
+        <input class="color-control" type="color"
+               id="backgroundColor" value="#a9efed">
 
         <label class="property-label">Banner Color</label>
-        <input type="color" value="#087d94" id="bannerColor">
+        <input class="color-control" type="color"
+               id="bannerColor" value="#087d94">
 
-        <label class="property-label">Footer Background</label>
-        <input type="color" value="#ffffff" id="footerColor">
-
-        
-        <hr>
-        <h3>Font Size Controls</h3>
-        
-        <label class="property-label">প্রধান শিরোনাম</label>
-        <input type="range" min="16" max="38" value="30"
-               oninput="setFontSize('--title-size',this.value)">
-        
-        <label class="property-label">বিভাগের নাম</label>
-        <input type="range" min="12" max="28" value="21"
-               oninput="setFontSize('--department-size',this.value)">
-        
-        <label class="property-label">ডাক্তারের নাম</label>
-        <input type="range" min="12" max="26" value="19"
-               oninput="setFontSize('--doctor-name-size',this.value)">
-        
-        <label class="property-label">ডিগ্রি ও পরিচিতি</label>
-        <input type="range" min="8" max="18" value="12"
-               oninput="setFontSize('--doctor-detail-size',this.value)">
-        
-        <label class="property-label">চেম্বারের সময়</label>
-        <input type="range" min="9" max="20" value="13"
-               oninput="setFontSize('--doctor-time-size',this.value)">
-        
-        <label class="property-label">Appointment নম্বর</label>
-        <input type="range" min="14" max="32" value="25"
-               oninput="setFontSize('--footer-phone-size',this.value)">
-
-        
-        <label class="property-label">Poster Size</label>
-        <input value="1080 × 1350 px (4:5)" disabled>
+        <label class="property-label">Footer Color</label>
+        <input class="color-control" type="color"
+               id="footerColor" value="#ffffff">
 
         <p id="selectedInfo">কোনো Doctor Select করা হয়নি।</p>
     </div>
@@ -457,59 +572,62 @@ button:hover{background:#06686d}
 </div>
 
 <script>
-    
-function setFontSize(property, value){
-    document.getElementById("poster").style
-        .setProperty(property, value + "px");
-}
-
 const doctorCards = [...document.querySelectorAll(".doctor-card")];
 
 const leftColumn = document.getElementById("columnLeft");
 const rightColumn = document.getElementById("columnRight");
 
-let selectedElement = null;
-let placedDoctors = new Map();
+const placedDoctors = new Map();
 
-const icons = {
-    "হৃদরোগ":"♡",
-    "কার্ডিও":"♡",
-    "নাক":"♧",
-    "কান":"♧",
-    "গলা":"♧",
-    "অর্থোপেডিক":"♧",
-    "হাড়":"♧",
-    "প্রসূতি":"♙",
-    "স্ত্রী":"♙",
-    "ডায়াবেটিস":"♧",
-    "চর্ম":"♧",
-    "চক্ষু":"◉",
-    "মেডিসিন":"✚",
-    "শিশু":"♧",
-    "সার্জারি":"✚"
-};
+let selectedElement = null;
+
+const departmentIcons = [
+    ["হৃদরোগ","♡"],
+    ["কার্ডিও","♡"],
+    ["নাক","♧"],
+    ["কান","♧"],
+    ["গলা","♧"],
+    ["অর্থোপেডিক","♧"],
+    ["হাড়","♧"],
+    ["প্রসূতি","♙"],
+    ["স্ত্রী","♙"],
+    ["ডায়াবেটিস","♧"],
+    ["চর্ম","♧"],
+    ["চক্ষু","◉"],
+    ["মেডিসিন","✚"],
+    ["শিশু","♧"],
+    ["সার্জারি","✚"]
+];
 
 function getDoctorData(card){
+    let schedule=[];
+
+    try{
+        schedule=JSON.parse(card.dataset.schedule || "[]");
+    }catch(error){
+        schedule=[];
+    }
+
     return {
-        id:card.dataset.id,
+        id:String(card.dataset.id),
         name:card.dataset.name,
         degree:card.dataset.degree,
         specialist:card.dataset.specialist || "অন্যান্য",
         designation:card.dataset.designation,
         hospital:card.dataset.hospital,
-        schedule:JSON.parse(card.dataset.schedule || "[]")
+        schedule:schedule
     };
 }
 
 function departmentIcon(name){
-    const key=Object.keys(icons).find(k=>name.includes(k));
-    return key ? icons[key] : "✚";
+    const found=departmentIcons.find(item=>name.includes(item[0]));
+    return found ? found[1] : "✚";
 }
 
 function createDepartment(name){
+
     const card=document.createElement("div");
     card.className="department-card";
-    card.dataset.department=name;
 
     const heading=document.createElement("div");
     heading.className="department-heading";
@@ -555,13 +673,25 @@ function createDoctorEntry(doctor){
     const time=document.createElement("div");
     time.className="doctor-time";
 
-    if(doctor.schedule.length){
-        doctor.schedule.forEach(s=>{
-            const line=document.createElement("div");
-            line.textContent=
-                s.day+" "+s.start+"–"+s.end;
-            time.appendChild(line);
+    if(doctor.schedule && doctor.schedule.length){
+
+        doctor.schedule.forEach(schedule=>{
+
+            const branch=document.createElement("div");
+            branch.textContent=schedule.branch || "";
+            time.appendChild(branch);
+
+            const day=document.createElement("div");
+            day.textContent=schedule.day || "";
+            time.appendChild(day);
+
+            const hours=document.createElement("div");
+            hours.textContent=
+                (schedule.start || "")+
+                (schedule.end ? "–"+schedule.end : "");
+            time.appendChild(hours);
         });
+
     }else{
         time.textContent="সময় জানতে যোগাযোগ";
     }
@@ -569,9 +699,11 @@ function createDoctorEntry(doctor){
     entry.append(info,time);
 
     entry.addEventListener("click",()=>{
+
         if(selectedElement){
             selectedElement.style.outline="none";
         }
+
         selectedElement=entry;
         entry.style.outline="2px solid #078d91";
 
@@ -590,8 +722,13 @@ function renderDepartments(){
     const groups={};
 
     placedDoctors.forEach(doctor=>{
+
         const department=doctor.specialist || "অন্যান্য";
-        if(!groups[department])groups[department]=[];
+
+        if(!groups[department]){
+            groups[department]=[];
+        }
+
         groups[department].push(doctor);
     });
 
@@ -617,12 +754,12 @@ function renderDepartments(){
 
 function addDoctor(doctor){
 
-    if(placedDoctors.has(String(doctor.id))){
+    if(placedDoctors.has(doctor.id)){
         alert("এই ডাক্তার ইতিমধ্যে পোস্টারে যুক্ত আছেন।");
         return;
     }
 
-    placedDoctors.set(String(doctor.id),doctor);
+    placedDoctors.set(doctor.id,doctor);
     renderDepartments();
 }
 
@@ -631,7 +768,9 @@ function updateFooter(){
     let phone="যোগাযোগ নম্বর";
 
     for(const doctor of placedDoctors.values()){
-        const schedule=doctor.schedule.find(s=>s.contact);
+
+        const schedule=(doctor.schedule || []).find(item=>item.contact);
+
         if(schedule){
             phone=schedule.contact;
             break;
@@ -641,9 +780,11 @@ function updateFooter(){
     document.getElementById("footerPhone").textContent=phone;
 }
 
+/* Drag and Drop */
 doctorCards.forEach(card=>{
 
     card.addEventListener("dragstart",event=>{
+
         event.dataTransfer.setData(
             "doctor",
             JSON.stringify(getDoctorData(card))
@@ -662,14 +803,21 @@ poster.addEventListener("dragover",event=>{
 });
 
 poster.addEventListener("drop",event=>{
+
     event.preventDefault();
 
     const data=event.dataTransfer.getData("doctor");
-    if(data)addDoctor(JSON.parse(data));
+
+    if(data){
+        addDoctor(JSON.parse(data));
+    }
 });
 
+/* Title and Banner */
 function changeTitle(){
+
     const value=prompt("পোস্টারের শিরোনাম লিখুন:");
+
     if(value!==null){
         document.getElementById("titleInput").value=value;
         updateTitle();
@@ -677,40 +825,74 @@ function changeTitle(){
 }
 
 function updateTitle(){
+
     const title=document.getElementById("titleInput").value;
+
     document.getElementById("posterTitle").textContent=title;
 }
 
 document.getElementById("titleInput")
 .addEventListener("input",updateTitle);
 
+function changeBanner(){
+
+    const value=prompt("ব্যানারের লেখা লিখুন:");
+
+    if(value!==null){
+        document.getElementById("bannerInput").value=value;
+        document.getElementById("posterBanner").textContent=value;
+    }
+}
+
 document.getElementById("bannerInput")
-.addEventListener("input",e=>{
-    document.getElementById("posterBanner").textContent=e.target.value;
+.addEventListener("input",event=>{
+    document.getElementById("posterBanner").textContent=event.target.value;
 });
 
 document.getElementById("verticalInput")
-.addEventListener("input",e=>{
-    document.getElementById("verticalLabel").textContent=e.target.value;
+.addEventListener("input",event=>{
+    document.getElementById("verticalLabel").textContent=event.target.value;
 });
 
-document.getElementById("headerColor")
-.addEventListener("input",e=>{
-    document.getElementById("poster").style.background=e.target.value;
+/* Font Size Controls */
+document.querySelectorAll("[data-property]").forEach(slider=>{
+
+    slider.addEventListener("input",()=>{
+
+        const property=slider.dataset.property;
+        const value=slider.value;
+
+        document.getElementById("poster").style
+            .setProperty(property,value+"px");
+
+        slider.nextElementSibling.textContent=value+"px";
+    });
+});
+
+/* Color Controls */
+document.getElementById("backgroundColor")
+.addEventListener("input",event=>{
+    document.getElementById("poster").style
+        .setProperty("--poster-bg",event.target.value);
 });
 
 document.getElementById("bannerColor")
-.addEventListener("input",e=>{
-    document.getElementById("posterBanner").style.background=e.target.value;
+.addEventListener("input",event=>{
+    document.getElementById("poster").style
+        .setProperty("--banner-bg",event.target.value);
 });
 
 document.getElementById("footerColor")
-.addEventListener("input",e=>{
-    document.querySelector(".poster-footer").style.background=e.target.value;
+.addEventListener("input",event=>{
+    document.getElementById("poster").style
+        .setProperty("--footer-bg",event.target.value);
 });
 
+/* Add Text */
 function addText(){
+
     const value=prompt("Text লিখুন:");
+
     if(!value)return;
 
     const text=document.createElement("div");
@@ -719,11 +901,14 @@ function addText(){
     text.style.color="#075c6a";
     text.style.fontWeight="bold";
 
-    document.getElementById("posterBody").appendChild(text);
+    document.querySelector(".poster-body").appendChild(text);
+
     selectedElement=text;
 }
 
+/* Delete Selected */
 function deleteSelected(){
+
     if(!selectedElement)return;
 
     const id=selectedElement.dataset.id;
@@ -736,18 +921,28 @@ function deleteSelected(){
     }
 
     selectedElement=null;
+
     document.getElementById("selectedInfo").textContent=
         "কোনো Doctor Select করা হয়নি।";
 }
 
+/* Clear Doctors */
 function clearPoster(){
-    if(!confirm("সব Doctor মুছে ফেলবেন?"))return;
+
+    if(!confirm("পোস্টার থেকে সব ডাক্তার মুছে ফেলবেন?")){
+        return;
+    }
 
     placedDoctors.clear();
     selectedElement=null;
+
     renderDepartments();
+
+    document.getElementById("selectedInfo").textContent=
+        "কোনো Doctor Select করা হয়নি।";
 }
 
+/* Search and Department Filter */
 document.getElementById("doctorSearch")
 .addEventListener("input",filterDoctors);
 
@@ -768,13 +963,15 @@ function filterDoctors(){
         const specialist=card.dataset.specialist.toLowerCase();
 
         const matchesSearch=
-            name.includes(search)||specialist.includes(search);
+            name.includes(search) ||
+            specialist.includes(search);
 
         const matchesDepartment=
-            !department||specialist.includes(department);
+            !department ||
+            specialist.includes(department);
 
         card.style.display=
-            matchesSearch&&matchesDepartment?"block":"none";
+            matchesSearch && matchesDepartment ? "block" : "none";
     });
 }
 </script>
