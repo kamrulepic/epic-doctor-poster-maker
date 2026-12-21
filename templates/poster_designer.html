@@ -7,179 +7,236 @@
 <title>Epic Poster Designer</title>
 
 <style>
-* { box-sizing: border-box; }
+*{box-sizing:border-box}
 
-body {
-    margin: 0;
-    font-family: Arial, sans-serif;
-    background: #edf1f6;
-    color: #243247;
+body{
+    margin:0;
+    font-family:"Noto Sans Bengali","Hind Siliguri",Arial,sans-serif;
+    background:#edf2f5;
+    color:#243247;
 }
 
-.header {
-    background: #173b70;
-    color: white;
-    padding: 15px 22px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
+.header{
+    background:#173b70;
+    color:white;
+    padding:14px 22px;
+    display:flex;
+    justify-content:space-between;
+    align-items:center;
 }
 
-.header a {
-    color: white;
-    text-decoration: none;
+.header a{color:white;text-decoration:none}
+
+.workspace{
+    display:grid;
+    grid-template-columns:260px minmax(400px,1fr) 245px;
+    gap:15px;
+    padding:15px;
+    min-height:calc(100vh - 55px);
 }
 
-.workspace {
-    display: grid;
-    grid-template-columns: 270px 1fr 250px;
-    gap: 15px;
-    padding: 15px;
-    min-height: calc(100vh - 60px);
+.panel{
+    background:white;
+    border-radius:12px;
+    padding:15px;
+    box-shadow:0 2px 10px #00000010;
 }
 
-.panel {
-    background: white;
-    border-radius: 10px;
-    padding: 15px;
-    box-shadow: 0 2px 8px #00000010;
+.panel h3{
+    margin:0 0 15px;
+    color:#173b70;
 }
 
-.panel h3 {
-    margin-top: 0;
-    color: #173b70;
+input,select,button{
+    width:100%;
+    padding:10px;
+    margin:6px 0;
+    border:1px solid #d4dce5;
+    border-radius:7px;
+    font-family:inherit;
 }
 
-input, select, button {
-    width: 100%;
-    padding: 10px;
-    margin: 7px 0;
-    border: 1px solid #ccd4df;
-    border-radius: 6px;
+button{
+    background:#147e83;
+    color:white;
+    border:0;
+    cursor:pointer;
+    font-weight:600;
 }
 
-button {
-    background: #1769aa;
-    color: white;
-    border: 0;
-    cursor: pointer;
+button:hover{background:#10666b}
+
+.doctor-card{
+    border:1px solid #dce5e8;
+    border-radius:9px;
+    padding:12px;
+    margin-top:10px;
+    cursor:grab;
+    background:#f7fbfb;
 }
 
-.doctor-card {
-    border: 1px solid #dce2eb;
-    border-radius: 7px;
-    padding: 12px;
-    margin-top: 10px;
-    cursor: grab;
-    background: #f8fafc;
+.doctor-card strong{
+    display:block;
+    color:#173b70;
 }
 
-.doctor-card strong {
-    display: block;
-    color: #173b70;
+.doctor-card small{
+    display:block;
+    color:#687786;
+    margin-top:3px;
 }
 
-.doctor-card small {
-    color: #667085;
+.canvas-area{
+    display:flex;
+    flex-direction:column;
+    align-items:center;
+    min-width:0;
+    overflow:auto;
 }
 
-.canvas-area {
-    display: flex;
-    flex-direction: column;
-    align-items: center;
-    overflow: auto;
+.canvas-toolbar{
+    width:100%;
+    display:flex;
+    gap:7px;
+    flex-wrap:wrap;
+    margin-bottom:12px;
 }
 
-.canvas-toolbar {
-    width: 100%;
-    display: flex;
-    gap: 8px;
-    flex-wrap: wrap;
-    margin-bottom: 12px;
+.canvas-toolbar button{width:auto}
+
+#poster{
+    width:min(100%,540px);
+    aspect-ratio:4/5;
+    position:relative;
+    overflow:hidden;
+    background:linear-gradient(145deg,#e8fbf8,#c8eeeb,#e9f8f5);
+    box-shadow:0 5px 22px #00000020;
+    border:1px solid #d5e8e5;
+    display:flex;
+    flex-direction:column;
 }
 
-.canvas-toolbar button {
-    width: auto;
+.poster-header{
+    flex-shrink:0;
+    background:linear-gradient(120deg,#087f83,#16a6a0);
+    color:white;
+    text-align:center;
+    padding:5% 4% 4%;
 }
 
-#poster {
-    width: min(100%, 540px);
-    aspect-ratio: 4 / 5;
-    background: white;
-    position: relative;
-    overflow: hidden;
-    box-shadow: 0 4px 20px #00000025;
-    border: 1px solid #ddd;
+.poster-header .brand{
+    font-size:clamp(9px,1.4vw,15px);
+    font-weight:bold;
+    letter-spacing:1px;
+    margin-bottom:8px;
 }
 
-.poster-header {
-    background: #173b70;
-    color: white;
-    padding: 5%;
-    text-align: center;
+.poster-header h1{
+    font-size:clamp(18px,3.2vw,31px);
+    line-height:1.35;
+    margin:5px 0 10px;
+    font-weight:800;
 }
 
-.poster-header h1 {
-    font-size: clamp(17px, 4vw, 30px);
-    margin: 0;
+.poster-header .subtitle{
+    display:inline-block;
+    background:#ffffff25;
+    border:1px solid #ffffff70;
+    border-radius:30px;
+    padding:5px 18px;
+    font-size:clamp(10px,1.5vw,15px);
 }
 
-.poster-header p {
-    margin: 8px 0 0;
+.poster-content{
+    flex:1;
+    min-height:0;
+    overflow:auto;
+    padding:3.5%;
 }
 
-.poster-content {
-    padding: 4%;
+.section-heading{
+    text-align:center;
+    color:#087f83;
+    font-size:clamp(12px,1.8vw,18px);
+    font-weight:bold;
+    margin:0 0 12px;
+    padding:7px;
+    background:#ffffffb8;
+    border-radius:8px;
 }
 
-.poster-doctor {
-    padding: 12px;
-    margin-bottom: 10px;
-    border: 1px solid #dce2eb;
-    border-left: 5px solid #1769aa;
-    border-radius: 5px;
-    background: #f8fafc;
-    cursor: move;
-    position: relative;
+.doctor-grid{
+    display:grid;
+    grid-template-columns:1fr 1fr;
+    gap:9px;
+    align-content:start;
 }
 
-.poster-doctor strong {
-    color: #173b70;
-    display: block;
+.poster-doctor{
+    position:relative;
+    background:#fff;
+    border:1px solid #d6e8e5;
+    border-radius:9px;
+    padding:10px;
+    border-left:4px solid #119b96;
+    cursor:move;
+    min-width:0;
+    box-shadow:0 2px 5px #0000000c;
+    overflow-wrap:anywhere;
 }
 
-.poster-doctor small {
-    display: block;
-    margin-top: 4px;
+.poster-doctor strong{
+    display:block;
+    color:#17436d;
+    font-size:clamp(10px,1.5vw,15px);
+    margin-bottom:4px;
 }
 
-.poster-doctor.selected {
-    outline: 2px solid #1769aa;
+.poster-doctor small{
+    display:block;
+    color:#4e626e;
+    font-size:clamp(8px,1.15vw,12px);
+    line-height:1.45;
+    margin-top:2px;
 }
 
-.poster-footer {
-    position: absolute;
-    bottom: 0;
-    left: 0;
-    right: 0;
-    background: #173b70;
-    color: white;
-    text-align: center;
-    padding: 12px;
+.poster-doctor.selected{
+    outline:2px solid #078e91;
 }
 
-.property-label {
-    font-size: 13px;
-    font-weight: bold;
-    margin-top: 15px;
-    display: block;
+.poster-footer{
+    flex-shrink:0;
+    background:#087f83;
+    color:white;
+    text-align:center;
+    padding:10px;
+    font-size:clamp(9px,1.4vw,14px);
+    font-weight:bold;
 }
 
-@media(max-width: 900px) {
-    .workspace {
-        grid-template-columns: 1fr;
-    }
-    .canvas-area { order: -1; }
+.property-label{
+    display:block;
+    font-size:13px;
+    font-weight:bold;
+    margin-top:13px;
+    color:#34495e;
+}
+
+#selectedInfo{
+    color:#687786;
+    font-size:12px;
+    overflow-wrap:anywhere;
+}
+
+@media(max-width:950px){
+    .workspace{grid-template-columns:1fr}
+    .canvas-area{order:-1}
+    #poster{width:min(100%,540px)}
+}
+
+@media(max-width:480px){
+    .workspace{padding:8px;gap:9px}
+    .canvas-toolbar button{font-size:11px;padding:8px}
 }
 </style>
 </head>
@@ -210,7 +267,6 @@ button {
         </select>
 
         <div id="doctorLibrary">
-
             {% for doctor in doctors %}
             <div class="doctor-card"
                  draggable="true"
@@ -227,11 +283,10 @@ button {
             {% else %}
             <p>কোনো Active Doctor পাওয়া যায়নি।</p>
             {% endfor %}
-
         </div>
     </div>
 
-    <!-- POSTER CANVAS -->
+    <!-- POSTER DESIGN AREA -->
     <div class="canvas-area">
 
         <div class="canvas-toolbar">
@@ -244,14 +299,29 @@ button {
         <div id="poster">
 
             <div class="poster-header">
-                <h1 id="posterTitle">DOCTOR CHAMBER SCHEDULE</h1>
-                <p>EPIC HEALTH CARE LIMITED</p>
+                <div class="brand">EPIC HEALTH CARE LIMITED</div>
+
+                <h1 id="posterTitle">
+                    শুক্রবারের চেম্বার সূচি
+                </h1>
+
+                <div class="subtitle">
+                    DOCTOR CHAMBER SCHEDULE
+                </div>
             </div>
 
             <div class="poster-content" id="posterContent">
-                <p style="text-align:center;color:#888;">
-                    এখানে Doctor Drag & Drop করুন
-                </p>
+
+                <div class="section-heading">
+                    বিশেষজ্ঞ চিকিৎসকবৃন্দ
+                </div>
+
+                <div class="doctor-grid" id="doctorGrid">
+                    <p style="grid-column:1/-1;text-align:center;color:#82999a;font-size:13px">
+                        এখানে Doctor Drag & Drop করুন
+                    </p>
+                </div>
+
             </div>
 
             <div class="poster-footer">
@@ -261,89 +331,98 @@ button {
         </div>
     </div>
 
-    <!-- PROPERTIES -->
+    <!-- DESIGN PROPERTIES -->
     <div class="panel">
         <h3>Design Properties</h3>
 
         <label class="property-label">Poster Title</label>
         <input id="titleInput"
-               value="DOCTOR CHAMBER SCHEDULE"
+               value="শুক্রবারের চেম্বার সূচি"
                oninput="document.getElementById('posterTitle').textContent=this.value">
 
         <label class="property-label">Header Color</label>
-        <input type="color" value="#173b70"
+        <input type="color" value="#087f83"
                onchange="document.querySelector('.poster-header').style.background=this.value">
 
         <label class="property-label">Footer Color</label>
-        <input type="color" value="#173b70"
+        <input type="color" value="#087f83"
                onchange="document.querySelector('.poster-footer').style.background=this.value">
 
         <label class="property-label">Background Color</label>
-        <input type="color" value="#ffffff"
+        <input type="color" value="#dff5f1"
                onchange="document.getElementById('poster').style.background=this.value">
 
         <label class="property-label">Poster Size</label>
         <input value="1080 × 1350 px (4:5)" disabled>
 
-        <p id="selectedInfo" style="color:#667085;font-size:13px;">
+        <p id="selectedInfo">
             কোনো Element Select করা হয়নি।
         </p>
-
     </div>
 
 </div>
 
 <script>
-const posterContent = document.getElementById("posterContent");
 const poster = document.getElementById("poster");
+const doctorGrid = document.getElementById("doctorGrid");
+
 let selectedElement = null;
 
-document.querySelectorAll(".doctor-card").forEach(card => {
-    card.addEventListener("dragstart", event => {
+function getDoctorData(card){
+    return {
+        name:card.dataset.name,
+        degree:card.dataset.degree,
+        specialist:card.dataset.specialist,
+        designation:card.dataset.designation,
+        hospital:card.dataset.hospital
+    };
+}
+
+document.querySelectorAll(".doctor-card").forEach(card=>{
+
+    card.addEventListener("dragstart",event=>{
         event.dataTransfer.setData(
             "doctor",
-            JSON.stringify({
-                name: card.dataset.name,
-                degree: card.dataset.degree,
-                specialist: card.dataset.specialist,
-                designation: card.dataset.designation,
-                hospital: card.dataset.hospital
-            })
+            JSON.stringify(getDoctorData(card))
         );
     });
 
-    card.addEventListener("click", () => {
-        addDoctor(JSON.stringify({
-            name: card.dataset.name,
-            degree: card.dataset.degree,
-            specialist: card.dataset.specialist,
-            designation: card.dataset.designation,
-            hospital: card.dataset.hospital
-        }));
+    card.addEventListener("click",()=>{
+        addDoctor(JSON.stringify(getDoctorData(card)));
     });
+
 });
 
-poster.addEventListener("dragover", event => {
+poster.addEventListener("dragover",event=>{
     event.preventDefault();
 });
 
-poster.addEventListener("drop", event => {
+poster.addEventListener("drop",event=>{
     event.preventDefault();
 
-    const data = event.dataTransfer.getData("doctor");
+    const data=event.dataTransfer.getData("doctor");
 
-    if (data) addDoctor(data);
+    if(data){
+        addDoctor(data);
+    }
 });
 
-function addDoctor(data) {
-    const doctor = JSON.parse(data);
+function addDoctor(data){
 
-    const card = document.createElement("div");
-    card.className = "poster-doctor";
-    card.draggable = true;
+    const doctor=JSON.parse(data);
 
-    const name = document.createElement("strong");
-    name.textContent = doctor.name;
+    const emptyMessage=doctorGrid.querySelector("p");
+
+    if(emptyMessage){
+        emptyMessage.remove();
+    }
+
+    const card=document.createElement("div");
+    card.className="poster-doctor";
+    card.draggable=true;
+
+    const name=document.createElement("strong");
+    name.textContent=doctor.name;
     card.appendChild(name);
 
     [
@@ -351,111 +430,151 @@ function addDoctor(data) {
         doctor.specialist,
         doctor.designation,
         doctor.hospital
-    ].filter(Boolean).forEach(value => {
-        const small = document.createElement("small");
-        small.textContent = value;
+    ].filter(Boolean).forEach(value=>{
+
+        const small=document.createElement("small");
+        small.textContent=value;
         card.appendChild(small);
+
     });
 
-    card.addEventListener("click", event => {
+    card.addEventListener("click",event=>{
         event.stopPropagation();
         selectElement(card);
     });
 
-    card.addEventListener("dragstart", event => {
-        event.dataTransfer.setData("move-doctor", "yes");
-        selectedElement = card;
+    card.addEventListener("dragstart",event=>{
+        selectedElement=card;
+        event.dataTransfer.setData("move-doctor","yes");
     });
 
-    card.addEventListener("dragover", event => {
+    card.addEventListener("dragover",event=>{
         event.preventDefault();
     });
 
-    card.addEventListener("drop", event => {
+    card.addEventListener("drop",event=>{
         event.preventDefault();
-        if (selectedElement && selectedElement !== card) {
-            posterContent.insertBefore(selectedElement, card);
+        event.stopPropagation();
+
+        if(selectedElement && selectedElement!==card){
+            doctorGrid.insertBefore(selectedElement,card);
         }
     });
 
-    posterContent.appendChild(card);
+    doctorGrid.appendChild(card);
     selectElement(card);
 }
 
-function selectElement(element) {
-    document.querySelectorAll(".poster-doctor").forEach(item => {
-        item.classList.remove("selected");
-    });
+function selectElement(element){
 
-    selectedElement = element;
+    document.querySelectorAll(".poster-doctor")
+        .forEach(item=>item.classList.remove("selected"));
+
+    selectedElement=element;
     element.classList.add("selected");
 
-    document.getElementById("selectedInfo").textContent =
-        "Selected: " + element.querySelector("strong").textContent;
+    const name=element.querySelector("strong");
+
+    document.getElementById("selectedInfo").textContent=
+        "Selected: "+(name ? name.textContent : "Text");
 }
 
-function changeTitle() {
-    const title = prompt("Poster Title লিখুন:");
+function changeTitle(){
 
-    if (title !== null) {
-        document.getElementById("posterTitle").textContent = title;
-        document.getElementById("titleInput").value = title;
+    const title=prompt("পোস্টারের শিরোনাম লিখুন:");
+
+    if(title!==null){
+        document.getElementById("posterTitle").textContent=title;
+        document.getElementById("titleInput").value=title;
     }
 }
 
-function addText() {
-    const value = prompt("Text লিখুন:");
+function addText(){
 
-    if (!value) return;
+    const value=prompt("Text লিখুন:");
 
-    const text = document.createElement("div");
-    text.textContent = value;
-    text.style.padding = "12px";
-    text.style.cursor = "pointer";
+    if(!value)return;
 
-    text.addEventListener("click", event => {
+    const text=document.createElement("div");
+    text.textContent=value;
+    text.style.padding="8px";
+    text.style.color="#17436d";
+    text.style.cursor="pointer";
+
+    text.addEventListener("click",event=>{
         event.stopPropagation();
-        selectedElement = text;
-        document.getElementById("selectedInfo").textContent =
-            "Text selected: " + value;
+
+        if(selectedElement){
+            selectedElement.classList.remove("selected");
+        }
+
+        selectedElement=text;
+
+        document.getElementById("selectedInfo").textContent=
+            "Text selected: "+value;
     });
 
-    posterContent.appendChild(text);
-    selectedElement = text;
+    doctorGrid.appendChild(text);
+    selectedElement=text;
 }
 
-function deleteSelected() {
-    if (!selectedElement) return;
+function deleteSelected(){
+
+    if(!selectedElement)return;
 
     selectedElement.remove();
-    selectedElement = null;
+    selectedElement=null;
 
-    document.getElementById("selectedInfo").textContent =
+    document.getElementById("selectedInfo").textContent=
+        "কোনো Element Select করা হয়নি।";
+
+    if(doctorGrid.children.length===0){
+        doctorGrid.innerHTML=
+        '<p style="grid-column:1/-1;text-align:center;color:#82999a">এখানে Doctor Drag & Drop করুন</p>';
+    }
+}
+
+function clearPoster(){
+
+    if(!confirm("Poster থেকে সব Doctor ও Text মুছে ফেলবেন?")){
+        return;
+    }
+
+    doctorGrid.innerHTML=
+    '<p style="grid-column:1/-1;text-align:center;color:#82999a">এখানে Doctor Drag & Drop করুন</p>';
+
+    selectedElement=null;
+
+    document.getElementById("selectedInfo").textContent=
         "কোনো Element Select করা হয়নি।";
 }
 
-function clearPoster() {
-    if (!confirm("Poster থেকে সব Doctor ও Text মুছে ফেলবেন?")) return;
+document.getElementById("doctorSearch")
+    .addEventListener("input",filterDoctors);
 
-    posterContent.innerHTML = "";
-    selectedElement = null;
-}
+document.getElementById("departmentFilter")
+    .addEventListener("change",filterDoctors);
 
-document.getElementById("doctorSearch").addEventListener("input", filterDoctors);
-document.getElementById("departmentFilter").addEventListener("change", filterDoctors);
+function filterDoctors(){
 
-function filterDoctors() {
-    const search = document.getElementById("doctorSearch").value.toLowerCase();
-    const department = document.getElementById("departmentFilter").value;
+    const search=document.getElementById("doctorSearch")
+        .value.toLowerCase();
 
-    document.querySelectorAll(".doctor-card").forEach(card => {
-        const name = card.dataset.name.toLowerCase();
-        const specialist = card.dataset.specialist.toLowerCase();
+    const department=document.getElementById("departmentFilter")
+        .value;
 
-        const matchesSearch = name.includes(search) || specialist.includes(search);
-        const matchesDepartment = !department || specialist.includes(department);
+    document.querySelectorAll(".doctor-card").forEach(card=>{
 
-        card.style.display =
+        const name=card.dataset.name.toLowerCase();
+        const specialist=card.dataset.specialist.toLowerCase();
+
+        const matchesSearch=
+            name.includes(search) || specialist.includes(search);
+
+        const matchesDepartment=
+            !department || specialist.includes(department);
+
+        card.style.display=
             matchesSearch && matchesDepartment ? "block" : "none";
     });
 }
