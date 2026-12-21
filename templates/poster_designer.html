@@ -440,6 +440,25 @@ function addDoctor(data){
 
     });
 
+    doctor.schedule.forEach(item=>{
+
+    const small=document.createElement("small");
+
+    small.textContent =
+        "📍 " + item.branch +
+        " | " + item.day +
+        " | " + item.start + " - " + item.end;
+
+    card.appendChild(small);
+
+    if(item.contact){
+        const contact=document.createElement("small");
+        contact.textContent="Appointment: "+item.contact;
+        card.appendChild(contact);
+    }
+
+});
+
     card.addEventListener("click",event=>{
         event.stopPropagation();
         selectElement(card);
