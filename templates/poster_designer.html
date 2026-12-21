@@ -155,7 +155,7 @@ const placedDoctors=new Map();let selectedElement=null;const departmentMap={};
 const departmentIcons=[["হৃদরোগ","♡"],["কার্ডিও","♡"],["নাক","♧"],["কান","♧"],["গলা","♧"],["অর্থোপেডিক","♧"],["হাড়","♧"],["প্রসূতি","♙"],["স্ত্রী","♙"],["ডায়াবেটিস","♧"],["চর্ম","♧"],["চক্ষু","◉"],["মেডিসিন","✚"],["শিশু","♧"],["সার্জারি","✚"]];
 function getDoctorData(card){let schedule=[];try{schedule=JSON.parse(card.dataset.schedule||"[]")}catch(e){}return{id:String(card.dataset.id),name:card.dataset.name,degree:card.dataset.degree,specialist:card.dataset.specialist||"অন্যান্য",designation:card.dataset.designation,hospital:card.dataset.hospital,schedule};}
 function departmentIcon(name){const found=departmentIcons.find(item=>name.includes(item[0]));return found?found[1]:"✚";}
-function createDepartment(name){const display=departmentMap[name]||{};const shownName=display.name||name;const card=document.createElement("div");card.className="department-card";const heading=document.createElement("div");heading.className="department-heading";const icon=document.createElement("span");icon.className="department-icon";icon.textContent=display.icon||departmentIcon(name);const title=document.createElement("span");title.textContent=shownName;heading.append(icon,title);card.appendChild(heading);return card;}
+function createDepartment(name){const display=getDepartmentDisplay(name);const shownName=display.name||name;const card=document.createElement("div");card.className="department-card";const heading=document.createElement("div");heading.className="department-heading";const icon=document.createElement("span");icon.className="department-icon";icon.textContent=display.icon||departmentIcon(name);const title=document.createElement("span");title.textContent=shownName;heading.append(icon,title);card.appendChild(heading);return card;}
 function formatBanglaTime(value){
  if(!value)return "";
  const m=String(value).match(/^(\d{1,2}):(\d{2})$/);if(!m)return value;
@@ -218,7 +218,20 @@ function changeBanner(){const value=prompt("ব্যানারের লে�
 document.getElementById("titleInput").addEventListener("input",updateTitle);
 document.getElementById("bannerInput").addEventListener("input",e=>document.getElementById("posterBanner").textContent=e.target.value);
 document.getElementById("verticalInput").addEventListener("input",e=>document.getElementById("verticalLabel").textContent=e.target.value);
-document.querySelectorAll("[data-property]").forEach(slider=>slider.addEventListener("input",()=>{poster.style.setProperty(slider.dataset.property,slider.value+"px");slider.nextElementSibling.textContent=slider.value+"px";}));
+document.querySelectorAll("[data-property]").forEach(slider=>slider.addEventListener("input",()=>{
+  const value = slider.value + "px";
+  poster.style.setProperty(slider.dataset.property, value);
+  slider.nextElementSibling.textContent = value;
+  if(slider.dataset.property === "--banner-pad-x"){
+    const banner = document.getElementById("posterBanner");
+    banner.style.paddingLeft = value;
+    banner.style.paddingRight = value;
+  }
+  if(slider.dataset.property === "--footer-caption-size"){
+    document.getElementById("footerCaption").style.fontSize = value;
+    document.getElementById("appointmentIcon").style.fontSize = `calc(${value} * 1.2)`;
+  }
+}));
 document.getElementById("backgroundColor").addEventListener("input",e=>poster.style.setProperty("--poster-bg",e.target.value));
 document.getElementById("bannerColor").addEventListener("input",e=>poster.style.setProperty("--banner-bg",e.target.value));
 document.getElementById("footerColor").addEventListener("input",e=>poster.style.setProperty("--footer-bg",e.target.value));
@@ -233,18 +246,46 @@ document.getElementById("footerCaptionInput").addEventListener("input",e=>docume
 document.getElementById("footerPhoneInput").addEventListener("input",e=>{manualPhone=true;document.getElementById("footerPhone").textContent=e.target.value;});
 document.getElementById("footerLogoUpload").addEventListener("change",e=>{const file=e.target.files&&e.target.files[0];if(!file)return;const reader=new FileReader();reader.onload=()=>{const logo=document.getElementById("footerLogoText");logo.innerHTML="";const img=document.createElement("img");img.src=reader.result;img.alt="Footer Logo";logo.appendChild(img);};reader.readAsDataURL(file);});
 document.getElementById("verticalColor").addEventListener("input",e=>poster.style.setProperty("--vertical-color",e.target.value));
+function normalizeDepartmentKey(value){
+  return String(value || "").trim().toLocaleLowerCase();
+}
+function getDepartmentDisplay(name){
+  const wanted = normalizeDepartmentKey(name);
+  if(departmentMap[name]) return departmentMap[name];
+  const foundKey = Object.keys(departmentMap).find(k => normalizeDepartmentKey(k) === wanted);
+  return foundKey ? departmentMap[foundKey] : {};
+}
 function loadDepartmentMappings(){
- try{Object.assign(departmentMap,JSON.parse(localStorage.getItem("epicPosterDepartmentMap")||"{}"));}catch(e){}
- document.getElementById("departmentMappings").value=Object.entries(departmentMap).map(([k,v])=>`${k} | ${v.name||k} | ${v.icon||""}`).join("\n");
+  try{
+    const stored = JSON.parse(localStorage.getItem("epicPosterDepartmentMap") || "{}");
+    Object.assign(departmentMap, stored);
+  }catch(e){ console.warn("Department mapping could not be loaded", e); }
+  const names = [...new Set(doctorCards.map(card => (card.dataset.specialist || "অন্যান্য").trim()).filter(Boolean))];
+  const lines = names.map(name => {
+    const value = getDepartmentDisplay(name);
+    return `${name} | ${value.name || name} | ${value.icon || departmentIcon(name)}`;
+  });
+  document.getElementById("departmentMappings").value = lines.join("\n");
 }
 document.getElementById("applyDepartmentMappings").addEventListener("click",()=>{
- const next={};
- document.getElementById("departmentMappings").value.split(/\r?\n/).forEach(line=>{
-  const parts=line.split("|").map(x=>x.trim());if(parts[0])next[parts[0]]={name:parts[1]||parts[0],icon:parts[2]||""};
- });
- Object.keys(departmentMap).forEach(k=>delete departmentMap[k]);Object.assign(departmentMap,next);
- try{localStorage.setItem("epicPosterDepartmentMap",JSON.stringify(departmentMap));}catch(e){}
- renderDepartments();alert("বিভাগের নাম ও Icon প্রয়োগ এবং এই ব্রাউজারে সংরক্ষণ হয়েছে।");
+  const next = {};
+  const lines = document.getElementById("departmentMappings").value.split(/\r?\n/);
+  lines.forEach(line=>{
+    if(!line.trim()) return;
+    const parts = line.split("|").map(x=>x.trim());
+    const source = parts[0];
+    if(source) next[source] = {name:parts[1] || source, icon:parts[2] || departmentIcon(source)};
+  });
+  Object.keys(departmentMap).forEach(k=>delete departmentMap[k]);
+  Object.assign(departmentMap,next);
+  try{
+    localStorage.setItem("epicPosterDepartmentMap",JSON.stringify(departmentMap));
+    renderDepartments();
+    alert("বিভাগের নাম ও Icon প্রয়োগ এবং এই ব্রাউজারে সংরক্ষণ হয়েছে।");
+  }catch(e){
+    renderDepartments();
+    alert("বিভাগের পরিবর্তন প্রয়োগ হয়েছে, তবে Browser-এ সংরক্ষণ করা যায়নি।");
+  }
 });
 loadDepartmentMappings();
 updateTitle();
@@ -342,6 +383,14 @@ function restorePosterDesign(data){
       el.value = v;
       poster.style.setProperty(el.dataset.property, v + "px");
       el.nextElementSibling.textContent = v + "px";
+      if(el.dataset.property === "--banner-pad-x"){
+        document.getElementById("posterBanner").style.paddingLeft = v + "px";
+        document.getElementById("posterBanner").style.paddingRight = v + "px";
+      }
+      if(el.dataset.property === "--footer-caption-size"){
+        document.getElementById("footerCaption").style.fontSize = v + "px";
+        document.getElementById("appointmentIcon").style.fontSize = `calc(${v}px * 1.2)`;
+      }
     }
   });
   const colorMap = [
@@ -461,6 +510,21 @@ addText = function(){
   selectedElement = el;
 };
 showPosterHistory();
+
+
+// Explicitly sync the current slider values to the rendered elements on first load.
+(function syncSpecialControlsOnLoad(){
+  const bannerX = document.querySelector('[data-property="--banner-pad-x"]');
+  if(bannerX){
+    document.getElementById("posterBanner").style.paddingLeft = bannerX.value + "px";
+    document.getElementById("posterBanner").style.paddingRight = bannerX.value + "px";
+  }
+  const captionSize = document.querySelector('[data-property="--footer-caption-size"]');
+  if(captionSize){
+    document.getElementById("footerCaption").style.fontSize = captionSize.value + "px";
+    document.getElementById("appointmentIcon").style.fontSize = `calc(${captionSize.value}px * 1.2)`;
+  }
+})();
 
 </script>
 </body>
