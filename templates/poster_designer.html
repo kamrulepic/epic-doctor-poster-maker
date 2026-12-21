@@ -34,7 +34,7 @@ button:hover{background:#06686d}
 .poster-header{flex-shrink:0;text-align:center;padding:4.5% 4% 3.2%}
 .poster-title{font-size:var(--title-size);line-height:1.22;font-weight:800;color:#151515;overflow-wrap:anywhere;white-space:pre-line}
 .poster-title .tomorrow{color:#ed252b}
-.poster-banner{background:var(--banner-bg);color:#fff;padding:var(--banner-pad) var(--banner-pad-x, 9px);margin-top:8px;font-size:var(--banner-size);line-height:1.25;font-weight:700}
+.poster-banner{width:calc(100% - (2 * var(--banner-pad-x, 9px)));box-sizing:border-box;margin:8px auto 0;background:var(--banner-bg);color:#fff;padding:var(--banner-pad) 9px;font-size:var(--banner-size);line-height:1.25;font-weight:700;text-align:center}
 .poster-body{flex:1;min-height:0;overflow:hidden;padding:2.5% 2.7% 3%}
 .department-grid{height:100%;display:grid;grid-template-columns:minmax(0,1fr) 38px minmax(0,1fr);gap:8px;align-items:stretch}
 .department-column{min-width:0;display:flex;flex-direction:column;gap:12px;align-items:stretch}
@@ -230,9 +230,6 @@ document.querySelectorAll("[data-property]").forEach(slider=>slider.addEventList
   const value = slider.value + "px";
   poster.style.setProperty(slider.dataset.property, value);
   slider.nextElementSibling.textContent = value;
-  if(slider.dataset.property === "--banner-pad-x"){
-    document.getElementById("posterBanner").style.paddingInline = value;
-  }
   if(slider.dataset.property === "--banner-pad"){
     document.getElementById("posterBanner").style.paddingBlock = value;
   }
@@ -363,9 +360,6 @@ function restorePosterDesign(data){
       el.value = v;
       poster.style.setProperty(el.dataset.property, v + "px");
       el.nextElementSibling.textContent = v + "px";
-      if(el.dataset.property === "--banner-pad-x"){
-        document.getElementById("posterBanner").style.paddingInline = v + "px";
-      }
       if(el.dataset.property === "--banner-pad"){
         document.getElementById("posterBanner").style.paddingBlock = v + "px";
       }
