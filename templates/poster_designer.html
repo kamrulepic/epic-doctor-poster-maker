@@ -537,6 +537,20 @@ async function capturePosterCanvas(){
           clonePoster.style.aspectRatio = "4 / 5";
           clonePoster.style.boxShadow = "none";
           clonePoster.querySelectorAll(".time-edit-hint").forEach(el => el.style.display = "none");
+          // html2canvas can break Bengali glyph shaping with CSS vertical writing-mode.
+          // Render the middle label as normal horizontal Bengali text, then rotate the whole line.
+          const verticalLabel = clonePoster.querySelector("#verticalLabel");
+          if(verticalLabel){
+            verticalLabel.style.writingMode = "horizontal-tb";
+            verticalLabel.style.textOrientation = "mixed";
+            verticalLabel.style.display = "inline-block";
+            verticalLabel.style.width = "max-content";
+            verticalLabel.style.height = "auto";
+            verticalLabel.style.whiteSpace = "nowrap";
+            verticalLabel.style.transform = "rotate(90deg)";
+            verticalLabel.style.transformOrigin = "center center";
+            verticalLabel.style.lineHeight = "1.15";
+          }
         }
       }
     });
