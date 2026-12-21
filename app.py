@@ -210,22 +210,17 @@ def create_app():
                 "message": "Database connection failed. Check server logs."
             }, 500
 
+    
     @app.route("/doctors/add", methods=["GET", "POST"])
     def add_doctor():
         if request.method == "POST":
             doctor = Doctor(
-                doctor_name=request.form.get(
-                    "doctor_name", ""
-                ).strip(),
+                doctor_name=request.form.get("doctor_name", "").strip(),
                 degree=request.form.get("degree", "").strip(),
                 specialist=request.form.get("specialist", "").strip(),
                 designation=request.form.get("designation", "").strip(),
-                hospital_name=request.form.get(
-                    "hospital_name", ""
-                ).strip(),
-                chamber_address=request.form.get(
-                    "chamber_address", ""
-                ).strip(),
+                hospital_name=request.form.get("hospital_name", "").strip(),
+                chamber_address=request.form.get("chamber_address", "").strip(),
                 mobile=request.form.get("mobile", "").strip(),
                 email=request.form.get("email", "").strip()
             )
@@ -236,14 +231,19 @@ def create_app():
             try:
                 db.session.add(doctor)
                 db.session.commit()
-                return "Doctor saved successfully!"
+
+                return redirect(url_for("add_doctor", saved="1"))
 
             except Exception:
                 db.session.rollback()
                 app.logger.exception("Doctor save failed")
                 return "Could not save doctor. Please check server logs.", 500
 
-        return render_template("doctor_add.html")
+        return render_template(
+            "doctor_add.html",
+            saved=request.args.get("saved") == "1"
+        )
+
 
     # DOCTOR LIST
     @app.route("/doctors")
