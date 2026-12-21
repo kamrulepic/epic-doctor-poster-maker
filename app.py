@@ -623,6 +623,7 @@ def create_app():
 
         return redirect(url_for("schedule_list"))
     
+    
     # POSTER DESIGNER
     @app.route("/designer")
     def poster_designer():
@@ -634,11 +635,32 @@ def create_app():
             is_active=True
         ).order_by(Department.department_name).all()
 
+        schedules = ChamberSchedule.query.filter_by(
+            is_active=True
+        ).all()
+
+        schedule_data = {}
+
+        for schedule in schedules:
+            branch = Branch.query.get(schedule.branch_id)
+
+            schedule_data.setdefault(
+                schedule.doctor_id, []
+            ).append({
+                "branch": branch.branch_name if branch else "",
+                "day": schedule.chamber_day,
+                "start": schedule.start_time,
+                "end": schedule.end_time,
+                "contact": schedule.appointment_contact or ""
+            })
+
         return render_template(
             "poster_designer.html",
             doctors=doctors,
-            departments=departments
+            departments=departments,
+            schedule_data=schedule_data
         )
+
     
     return app
 
