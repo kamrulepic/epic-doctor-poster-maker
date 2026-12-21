@@ -419,6 +419,35 @@ button:hover{background:#06686d}
         <label class="property-label">Footer Background</label>
         <input type="color" value="#ffffff" id="footerColor">
 
+        
+        <hr>
+        <h3>Font Size Controls</h3>
+        
+        <label class="property-label">প্রধান শিরোনাম</label>
+        <input type="range" min="16" max="38" value="30"
+               oninput="setFontSize('--title-size',this.value)">
+        
+        <label class="property-label">বিভাগের নাম</label>
+        <input type="range" min="12" max="28" value="21"
+               oninput="setFontSize('--department-size',this.value)">
+        
+        <label class="property-label">ডাক্তারের নাম</label>
+        <input type="range" min="12" max="26" value="19"
+               oninput="setFontSize('--doctor-name-size',this.value)">
+        
+        <label class="property-label">ডিগ্রি ও পরিচিতি</label>
+        <input type="range" min="8" max="18" value="12"
+               oninput="setFontSize('--doctor-detail-size',this.value)">
+        
+        <label class="property-label">চেম্বারের সময়</label>
+        <input type="range" min="9" max="20" value="13"
+               oninput="setFontSize('--doctor-time-size',this.value)">
+        
+        <label class="property-label">Appointment নম্বর</label>
+        <input type="range" min="14" max="32" value="25"
+               oninput="setFontSize('--footer-phone-size',this.value)">
+
+        
         <label class="property-label">Poster Size</label>
         <input value="1080 × 1350 px (4:5)" disabled>
 
