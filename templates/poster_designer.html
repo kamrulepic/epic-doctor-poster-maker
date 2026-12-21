@@ -93,7 +93,7 @@ hr{border:0;border-top:1px solid #e3e8ed;margin:14px 0}
  </div>
  <div class="canvas-area">
   <div class="toolbar">
-   <button onclick="changeTitle()">Edit Title</button><button onclick="changeBanner()">Edit Banner</button><button onclick="addText()">Add Text</button><button onclick="deleteSelected()">Delete Selected</button><button onclick="clearPoster()">Clear Doctors</button><button onclick="window.print()">Print</button>
+   <button onclick="changeTitle()">Edit Title</button><button onclick="changeBanner()">Edit Banner</button><button onclick="addText()">Add Text</button><button onclick="deleteSelected()">Delete Selected</button><button onclick="clearPoster()">Clear Doctors</button><button onclick="downloadPosterPNG()">Download PNG</button><button onclick="downloadPosterJPG()">Download JPG</button><button onclick="downloadPosterPDF()">Download PDF</button><button onclick="window.print()">Print</button>
   </div>
   <div id="poster">
    <div class="poster-header">
@@ -146,6 +146,8 @@ hr{border:0;border-top:1px solid #e3e8ed;margin:14px 0}
   <p id="selectedInfo">কোনো Doctor Select করা হয়নি।</p>
  </div>
 </div>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script>
 const doctorCards=[...document.querySelectorAll(".doctor-card")];
 const leftColumn=document.getElementById("columnLeft"),rightColumn=document.getElementById("columnRight");
@@ -504,6 +506,92 @@ showPosterHistory();
     document.getElementById("appointmentIcon").style.fontSize = `calc(${captionSize.value}px * 1.2)`;
   }
 })();
+
+
+// ===== Export current poster as exact 4:5 PNG / JPG / PDF =====
+async function capturePosterCanvas(){
+  if(typeof html2canvas === "undefined"){
+    throw new Error("ইমেজ Export লাইব্রেরি লোড হয়নি। ইন্টারনেট সংযোগ পরীক্ষা করে পেজ Reload করুন।");
+  }
+  const posterEl = document.getElementById("poster");
+  if(!posterEl) throw new Error("Poster পাওয়া যায়নি।");
+  if(document.fonts && document.fonts.ready) await document.fonts.ready;
+  const oldOutline = selectedElement ? selectedElement.style.outline : "";
+  if(selectedElement) selectedElement.style.outline = "none";
+  try{
+    const canvas = await html2canvas(posterEl, {
+      backgroundColor: getComputedStyle(posterEl).backgroundColor || "#a9efed",
+      scale: 2,
+      width: posterEl.offsetWidth,
+      height: posterEl.offsetHeight,
+      useCORS: true,
+      allowTaint: false,
+      logging: false,
+      imageTimeout: 15000,
+      onclone: clonedDoc => {
+        const clonePoster = clonedDoc.getElementById("poster");
+        if(clonePoster){
+          clonePoster.style.width = posterEl.offsetWidth + "px";
+          clonePoster.style.height = posterEl.offsetHeight + "px";
+          clonePoster.style.maxWidth = "none";
+          clonePoster.style.aspectRatio = "4 / 5";
+          clonePoster.style.boxShadow = "none";
+          clonePoster.querySelectorAll(".time-edit-hint").forEach(el => el.style.display = "none");
+        }
+      }
+    });
+    // Normalize output to the project's standard 1080 x 1350 px canvas.
+    if(canvas.width === 1080 && canvas.height === 1350) return canvas;
+    const finalCanvas = document.createElement("canvas");
+    finalCanvas.width = 1080; finalCanvas.height = 1350;
+    const ctx = finalCanvas.getContext("2d");
+    ctx.imageSmoothingEnabled = true; ctx.imageSmoothingQuality = "high";
+    ctx.drawImage(canvas, 0, 0, 1080, 1350);
+    return finalCanvas;
+  }finally{
+    if(selectedElement) selectedElement.style.outline = oldOutline;
+  }
+}
+function downloadCanvas(canvas, mime, filename, quality){
+  return new Promise((resolve,reject)=>{
+    canvas.toBlob(blob=>{
+      if(!blob){reject(new Error("ইমেজ তৈরি করা যায়নি। আবার চেষ্টা করুন।"));return;}
+      const url=URL.createObjectURL(blob);
+      const a=document.createElement("a");a.href=url;a.download=filename;
+      document.body.appendChild(a);a.click();a.remove();
+      setTimeout(()=>URL.revokeObjectURL(url),1500);
+      resolve();
+    },mime,quality);
+  });
+}
+async function runPosterExport(kind){
+  const buttons=[...document.querySelectorAll('.toolbar button')];
+  const exportButtons=buttons.filter(b=>/Download (PNG|JPG|PDF)/.test(b.textContent));
+  exportButtons.forEach(b=>b.disabled=true);
+  const oldText=exportButtons.map(b=>b.textContent);
+  try{
+    exportButtons.forEach(b=>b.textContent="তৈরি হচ্ছে...");
+    const canvas=await capturePosterCanvas();
+    const stamp=new Date().toISOString().slice(0,10);
+    if(kind==="png") await downloadCanvas(canvas,"image/png",`epic-poster-${stamp}.png`);
+    if(kind==="jpg") await downloadCanvas(canvas,"image/jpeg",`epic-poster-${stamp}.jpg`,0.96);
+    if(kind==="pdf"){
+      if(!window.jspdf || !window.jspdf.jsPDF) throw new Error("PDF Export লাইব্রেরি লোড হয়নি। পেজ Reload করে আবার চেষ্টা করুন।");
+      const {jsPDF}=window.jspdf;
+      const pdf=new jsPDF({orientation:"portrait",unit:"mm",format:[216,270],compress:true});
+      pdf.addImage(canvas.toDataURL("image/jpeg",0.98),"JPEG",0,0,216,270,undefined,"FAST");
+      pdf.save(`epic-poster-${stamp}.pdf`);
+    }
+  }catch(error){
+    console.error("Poster export failed:",error);
+    alert(error.message || "ডাউনলোড করা যায়নি। আবার চেষ্টা করুন।");
+  }finally{
+    exportButtons.forEach((b,i)=>{b.disabled=false;b.textContent=oldText[i];});
+  }
+}
+function downloadPosterPNG(){return runPosterExport("png");}
+function downloadPosterJPG(){return runPosterExport("jpg");}
+function downloadPosterPDF(){return runPosterExport("pdf");}
 
 </script>
 </body>
