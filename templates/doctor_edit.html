@@ -1,143 +1,40 @@
-
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Edit Doctor | Epic Doctor Poster Maker</title>
-
-    <style>
-        * {
-            box-sizing: border-box;
-        }
-
-        body {
-            margin: 0;
-            padding: 25px 15px;
-            background: #f1f5f9;
-            font-family: Arial, sans-serif;
-            color: #1e293b;
-        }
-
-        .container {
-            max-width: 750px;
-            margin: auto;
-            background: white;
-            padding: 30px;
-            border-radius: 12px;
-            box-shadow: 0 5px 25px rgba(0,0,0,.06);
-        }
-
-        h1 {
-            color: #123b68;
-            margin-top: 0;
-        }
-
-        label {
-            display: block;
-            font-weight: bold;
-            margin-bottom: 7px;
-        }
-
-        input, textarea {
-            width: 100%;
-            padding: 12px;
-            border: 1px solid #cbd5e1;
-            border-radius: 7px;
-            font-size: 15px;
-        }
-
-        .field {
-            margin-bottom: 18px;
-        }
-
-        button, .cancel {
-            display: inline-block;
-            padding: 12px 18px;
-            border: none;
-            border-radius: 7px;
-            text-decoration: none;
-            cursor: pointer;
-            font-size: 14px;
-        }
-
-        button {
-            background: #123b68;
-            color: white;
-        }
-
-        .cancel {
-            background: #e2e8f0;
-            color: #1e293b;
-            margin-left: 8px;
-        }
-    </style>
-</head>
-
-<body>
-
-<div class="container">
-
-    <h1>Edit Doctor Information</h1>
-
-    <form method="POST">
-
-        <div class="field">
-            <label>Doctor Name *</label>
-            <input type="text" name="doctor_name"
-                   value="{{ doctor.doctor_name or '' }}" required>
-        </div>
-
-        <div class="field">
-            <label>Degree</label>
-            <input type="text" name="degree"
-                   value="{{ doctor.degree or '' }}">
-        </div>
-
-        <div class="field">
-            <label>Specialist Department</label>
-            <input type="text" name="specialist"
-                   value="{{ doctor.specialist or '' }}">
-        </div>
-
-        <div class="field">
-            <label>Designation</label>
-            <input type="text" name="designation"
-                   value="{{ doctor.designation or '' }}">
-        </div>
-
-        <div class="field">
-            <label>Hospital Name</label>
-            <input type="text" name="hospital_name"
-                   value="{{ doctor.hospital_name or '' }}">
-        </div>
-
-        <div class="field">
-            <label>Chamber Address</label>
-            <textarea name="chamber_address" rows="3">{{ doctor.chamber_address or '' }}</textarea>
-        </div>
-
-        <div class="field">
-            <label>Mobile</label>
-            <input type="text" name="mobile"
-                   value="{{ doctor.mobile or '' }}">
-        </div>
-
-        <div class="field">
-            <label>Email</label>
-            <input type="email" name="email"
-                   value="{{ doctor.email or '' }}">
-        </div>
-
-        <button type="submit">Update Doctor</button>
-
-        <a href="{{ url_for('doctor_list') }}" class="cancel">
-            Cancel
-        </a>
-
-    </form>
-
-</div>
-
-</body>
-</html>
+<meta charset="UTF-8"><meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Edit Doctor Information | Epic Doctor Poster Maker</title>
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--navy:#173b70;--teal:#087f83;--bg:#f3f6fa;--ink:#243447;--muted:#687789}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,'Hind Siliguri',sans-serif}
+.topbar{background:var(--navy);color:#fff;padding:16px 22px;display:flex;justify-content:space-between;align-items:center;gap:12px}
+.brand{font-weight:800}.topbar a{color:#fff;text-decoration:none;font-weight:600}
+.wrap{max-width:850px;margin:34px auto;padding:0 18px}.card{background:#fff;border:1px solid #e2e8f0;border-radius:16px;box-shadow:0 8px 28px #18395f12;overflow:hidden}
+.card-head{padding:25px 28px 18px;border-bottom:1px solid #edf1f5}h1{font-size:27px;margin:0 0 5px;color:var(--navy)}.subtitle{margin:0;color:var(--muted);font-size:14px}
+form{padding:25px 28px 28px}.grid{display:grid;grid-template-columns:1fr 1fr;gap:18px 20px}.field{display:flex;flex-direction:column;gap:7px}.field.full{grid-column:1/-1}
+label{font-size:14px;font-weight:700;color:#34465a}input,textarea{width:100%;border:1px solid #d5dee8;border-radius:9px;padding:12px 13px;font:15px Inter,'Hind Siliguri',sans-serif;color:var(--ink);background:#fff;outline:none;transition:.2s}
+input:focus,textarea:focus{border-color:var(--teal);box-shadow:0 0 0 3px #087f8317}textarea{resize:vertical;min-height:96px;line-height:1.55}
+.hint{font-size:12px;color:#8290a0;margin-top:-2px}.actions{display:flex;gap:12px;align-items:center;margin-top:25px;flex-wrap:wrap}
+button{border:0;border-radius:9px;padding:12px 22px;background:var(--teal);color:#fff;font-size:15px;font-weight:700;cursor:pointer}button:hover{background:#06696d}
+.back{color:var(--navy);text-decoration:none;font-weight:700;padding:10px 4px}
+@media(max-width:620px){.wrap{margin:18px auto;padding:0 12px}.card-head{padding:21px 19px 15px}form{padding:20px 19px 23px}.grid{grid-template-columns:1fr;gap:15px}.field.full{grid-column:auto}.topbar{padding:14px 16px}.brand{font-size:14px}}
+</style></head><body>
+<header class="topbar"><div class="brand">EPIC DOCTOR CHAMBER MANAGEMENT</div><a href="/">← Dashboard</a></header>
+<main class="wrap"><section class="card"><div class="card-head"><h1>Edit Doctor Information</h1><p class="subtitle">Update doctor information below.</p></div>
+<form method="POST" action="{{ url_for('edit_doctor', doctor_id=doctor.id) }}">
+<div class="grid">
+<div class="field full"><label for="doctor_name">Doctor Name *</label><input id="doctor_name" name="doctor_name" value="{{ doctor.doctor_name or '' }}" required></div>
+<div class="field"><label for="degree">Degree</label><input id="degree" name="degree" value="{{ doctor.degree or '' }}"></div>
+<div class="field"><label for="specialist">Specialist Department</label><input id="specialist" name="specialist" value="{{ doctor.specialist or '' }}"></div>
+<div class="field full"><label for="designation">Designation</label><textarea id="designation" name="designation" rows="3" placeholder="Enter designation (2–3 lines or more)">{{ doctor.designation or '' }}</textarea><span class="hint">একাধিক লাইনে Designation লিখতে পারবেন। প্রয়োজন অনুযায়ী ফিল্ডটি বড় হবে।</span></div>
+<div class="field full"><label for="hospital_name">Hospital Name</label><input id="hospital_name" name="hospital_name" value="{{ doctor.hospital_name or '' }}"></div>
+<div class="field full"><label for="chamber_address">Chamber Address</label><textarea id="chamber_address" name="chamber_address" rows="2">{{ doctor.chamber_address or '' }}</textarea></div>
+<div class="field"><label for="mobile">Mobile Number</label><input id="mobile" name="mobile" type="tel" value="{{ doctor.mobile or '' }}"></div>
+<div class="field"><label for="email">Email Address</label><input id="email" name="email" type="email" value="{{ doctor.email or '' }}"></div>
+</div><div class="actions"><button type="submit">Update Doctor</button><a class="back" href="/doctors">Cancel / Doctor List →</a></div>
+</form></section></main>
+<script>
+const designation=document.getElementById('designation');
+function resizeDesignation(){designation.style.height='auto';designation.style.height=Math.max(96,designation.scrollHeight)+'px'}
+designation.addEventListener('input',resizeDesignation);resizeDesignation();
+</script></body></html>
