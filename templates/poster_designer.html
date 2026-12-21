@@ -32,9 +32,9 @@ button:hover{background:#06686d}
 .toolbar{width:100%;display:flex;flex-wrap:wrap;gap:7px;margin-bottom:12px}
 #poster{width:min(100%,540px);aspect-ratio:4/5;position:relative;overflow:hidden;display:flex;flex-direction:column;background:var(--poster-bg);color:#111;box-shadow:0 5px 22px #00000025}
 .poster-header{flex-shrink:0;text-align:center;padding:4.5% 4% 3.2%}
-.poster-title{font-size:var(--title-size);line-height:1.22;font-weight:800;color:#151515;overflow-wrap:anywhere}
+.poster-title{font-size:var(--title-size);line-height:1.22;font-weight:800;color:#151515;overflow-wrap:anywhere;white-space:pre-line}
 .poster-title .tomorrow{color:#ed252b}
-.poster-banner{background:var(--banner-bg);color:#fff;padding:var(--banner-pad) 9px;margin-top:8px;font-size:var(--banner-size);line-height:1.25;font-weight:700}
+.poster-banner{background:var(--banner-bg);color:#fff;padding:var(--banner-pad) var(--banner-pad-x, 9px);margin-top:8px;font-size:var(--banner-size);line-height:1.25;font-weight:700}
 .poster-body{flex:1;min-height:0;overflow:hidden;padding:2.5% 2.7% 3%}
 .department-grid{height:100%;display:grid;grid-template-columns:minmax(0,1fr) 38px minmax(0,1fr);gap:8px;align-items:stretch}
 .department-column{min-width:0;display:flex;flex-direction:column;gap:12px;align-items:stretch}
@@ -55,14 +55,14 @@ button:hover{background:#06686d}
 .poster-footer{flex-shrink:0;min-height:10.5%;background:var(--footer-bg);display:flex;justify-content:space-between;align-items:center;padding:7px 3.5%;gap:8px}
 .footer-logo{font-family:Arial,sans-serif;font-size:var(--footer-logo-size);font-weight:bold;color:#444;white-space:nowrap;letter-spacing:-1px;line-height:1.1;max-width:48%;overflow:hidden}
 .footer-logo .epic-e{color:#e5393f}.footer-logo .epic-green{color:#07834e}
-.footer-logo img{width:var(--footer-logo-size);max-width:100%;height:auto;max-height:85px;object-fit:contain;display:block}\n.footer-contact{text-align:right;font-size:var(--footer-caption-size);font-weight:600;white-space:normal}
+.footer-logo img{width:var(--footer-logo-size);max-width:100%;height:auto;max-height:220px;object-fit:contain;display:block}\n.footer-contact{text-align:right;font-size:var(--footer-caption-size);font-weight:600;white-space:normal}.appointment-caption{display:flex;align-items:center;justify-content:flex-end;gap:5px}.appointment-icon{font-size:1.2em;line-height:1}
 .footer-contact strong{display:block;font-size:var(--footer-phone-size);line-height:1.15}
 .property-label{display:block;margin:11px 0 3px;font-size:13px;font-weight:700}
 .range-row{display:flex;align-items:center;gap:7px}
 .range-row input{width:100%;min-width:0;accent-color:#087f83}
 .range-value{min-width:37px;font-size:12px;text-align:right;color:#52616d}
 .color-control{width:100%;height:35px;margin:4px 0;cursor:pointer}
-#selectedInfo{font-size:12px;color:#687786;margin-top:12px}
+#selectedInfo{font-size:12px;color:#687786;margin-top:12px}.history-item{border:1px solid #dce4eb;border-radius:7px;padding:8px;margin:7px 0;background:#f8fbfc}.history-item strong{display:block}.history-actions{display:flex;gap:5px;margin-top:6px}.history-actions button{font-size:11px;padding:5px 8px}.save-row{display:flex;gap:7px;align-items:center}.save-row>*{min-width:0;flex:1}
 hr{border:0;border-top:1px solid #e3e8ed;margin:14px 0}
 @media(max-width:1050px){.workspace{grid-template-columns:1fr}.canvas-area{order:-1}#poster{width:min(100%,540px)}}
 @media(max-width:560px){.workspace{padding:7px}.department-grid{grid-template-columns:minmax(0,1fr) 28px minmax(0,1fr);gap:5px}.department-card{padding:7px 6px;border-radius:13px}.department-column{gap:8px}.doctor-entry{grid-template-columns:minmax(0,1fr) minmax(48px,auto);gap:4px}.doctor-time{min-width:48px;padding-left:3px}.poster-header{padding-top:4%}}
@@ -107,26 +107,26 @@ hr{border:0;border-top:1px solid #e3e8ed;margin:14px 0}
    </div></div>
    <div class="poster-footer">
     <div class="footer-logo" id="footerLogoText"><span class="epic-e">E</span><span class="epic-green">PIC</span> Health Care</div>
-    <div class="footer-contact"><div id="footerCaption">অ্যাপয়েন্টমেন্টের জন্য কল করুন</div><strong id="footerPhone">যোগাযোগ নম্বর</strong></div>
+    <div class="footer-contact"><div class="appointment-caption"><span class="appointment-icon" id="appointmentIcon">☎</span><span id="footerCaption">অ্যাপয়েন্টমেন্টের জন্য কল করুন</span></div><strong id="footerPhone">যোগাযোগ নম্বর</strong></div>
    </div>
   </div>
  </div>
  <div class="panel">
   <h3>Design Properties</h3>
-  <label class="property-label">Poster Title</label><input id="titleInput" value="এপিক আন্দারকিল্লা শাখায় আগামীকাল শুক্রবার">
+  <label class="property-label">Poster Title (নতুন লাইনের জন্য Enter চাপুন)</label><textarea id="titleInput" rows="3" style="width:100%;padding:8px;border:1px solid #d4dce5;border-radius:6px">এপিক আন্দারকিল্লা শাখায়&#10;আগামীকাল শুক্রবার</textarea>
   <label class="property-label">Banner Text</label><input id="bannerInput" value="যে সকল বিশেষজ্ঞ চিকিৎসকগণ চেম্বার করবেন">
-  <label class="property-label">Banner Background Height / Padding</label><div class="range-row"><input type="range" min="2" max="30" value="7" data-property="--banner-pad"><span class="range-value">7px</span></div>
+  <label class="property-label">Banner Background Height</label><div class="range-row"><input type="range" min="2" max="30" value="7" data-property="--banner-pad"><span class="range-value">7px</span></div><label class="property-label">Banner Left / Right Padding</label><div class="range-row"><input type="range" min="0" max="70" value="9" data-property="--banner-pad-x"><span class="range-value">9px</span></div>
   <label class="property-label">Vertical Text</label><input id="verticalInput" value="শুক্রবার">
   <label class="property-label">শুক্রবার লেখার Font Size</label><div class="range-row"><input type="range" min="18" max="65" value="40" data-property="--vertical-size"><span class="range-value">40px</span></div>
   <label class="property-label">শুক্রবার লেখার রং</label><input class="color-control" type="color" id="verticalColor" value="#087d83">
   <hr><h3>Footer Edit</h3>
   <label class="property-label">Footer Logo Text</label><input id="footerLogoInput" value="EPIC Health Care">
   <label class="property-label">নিজস্ব Logo Upload</label><input id="footerLogoUpload" type="file" accept="image/*">
-  <label class="property-label">Logo Size বড় / ছোট</label><div class="range-row"><input type="range" min="16" max="110" value="31" data-property="--footer-logo-size"><span class="range-value">31px</span></div>
-  <label class="property-label">Appointment লেখা</label><input id="footerCaptionInput" value="অ্যাপয়েন্টমেন্টের জন্য কল করুন">
+  <label class="property-label">Logo Size বড় / ছোট</label><div class="range-row"><input type="range" min="16" max="250" value="31" data-property="--footer-logo-size"><span class="range-value">31px</span></div>
+  <label class="property-label">Appointment Icon</label><input id="appointmentIconInput" value="☎"><label class="property-label">Appointment লেখা</label><input id="footerCaptionInput" value="অ্যাপয়েন্টমেন্টের জন্য কল করুন">
   <label class="property-label">Appointment লেখার Font Size</label><div class="range-row"><input type="range" min="8" max="30" value="12" data-property="--footer-caption-size"><span class="range-value">12px</span></div>
   <label class="property-label">Appointment Number</label><input id="footerPhoneInput" value="যোগাযোগ নম্বর">
-  <hr><h3>Department Edit</h3>
+  <hr><h3>Poster Save / History</h3><label class="property-label">পোস্টারের তারিখ</label><input type="date" id="posterDateInput"><label class="property-label">পোস্টারের নাম</label><input id="savedPosterTitle" placeholder="যেমন: শুক্রবার - আন্দারকিল্লা"><button type="button" id="savePosterButton" style="width:100%">পোস্টার ডাটাবেজে Save করুন</button><p id="savePosterStatus" style="font-size:12px;color:#087d83"></p><label class="property-label">তারিখ অনুযায়ী History</label><input type="date" id="historyDateFilter"><button type="button" id="loadPosterHistory" style="width:100%">History দেখুন</button><div id="posterHistoryList"></div><hr><h3>Department Edit</h3>
   <p style="font-size:12px;color:#687786;margin:0 0 7px">নিচে প্রতিটি বিভাগের জন্য নতুন নাম ও Icon লিখুন। ফরম্যাট: Specialist নাম | পোস্টারে দেখানোর নাম | Icon</p>
   <textarea id="departmentMappings" rows="5" style="width:100%;padding:8px;border:1px solid #d4dce5;border-radius:6px" placeholder="Medicine | মেডিসিন | ✚"></textarea>
   <button type="button" id="applyDepartmentMappings">বিভাগের পরিবর্তন প্রয়োগ ও সংরক্ষণ</button><p style="font-size:11px;color:#687786">মূল Specialist নাম অপরিবর্তিত থাকবে; শুধু পোস্টারের বিভাগীয় নাম ও Icon বদলাবে।
@@ -248,6 +248,220 @@ document.getElementById("applyDepartmentMappings").addEventListener("click",()=>
 });
 loadDepartmentMappings();
 updateTitle();
+
+// ===== Poster save, date history, multiline title and expanded design controls =====
+const posterDateInput = document.getElementById("posterDateInput");
+const savedPosterTitleInput = document.getElementById("savedPosterTitle");
+const savePosterStatus = document.getElementById("savePosterStatus");
+let editingSavedPosterId = null;
+let savedLogoDataUrl = null;
+
+function localISODate(){
+  const d = new Date();
+  return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
+}
+posterDateInput.value = localISODate();
+document.getElementById("historyDateFilter").value = localISODate();
+
+// Override title rendering so Enter/newline is retained in the poster.
+function updateTitle(){
+  const value = document.getElementById("titleInput").value.replace(/\r/g,"").trim();
+  const lines = value.split("\n");
+  const branch = document.getElementById("titleBranch");
+  const tomorrow = document.getElementById("titleTomorrow");
+  branch.textContent = lines.shift() || "";
+  const rest = lines.join("\n");
+  tomorrow.textContent = rest;
+  tomorrow.style.display = rest ? "inline" : "none";
+  tomorrow.style.whiteSpace = "pre-line";
+}
+document.getElementById("appointmentIconInput").addEventListener("input", e => {
+  document.getElementById("appointmentIcon").textContent = e.target.value || "";
+});
+
+function collectPosterDesign(){
+  const css = {};
+  document.querySelectorAll("[data-property]").forEach(el => {
+    css[el.dataset.property] = Number(el.value);
+  });
+  const colors = {
+    background: document.getElementById("backgroundColor").value,
+    banner: document.getElementById("bannerColor").value,
+    footer: document.getElementById("footerColor").value,
+    vertical: document.getElementById("verticalColor").value
+  };
+  return {
+    title: document.getElementById("titleInput").value,
+    banner: document.getElementById("bannerInput").value,
+    vertical: document.getElementById("verticalInput").value,
+    footerLogoText: document.getElementById("footerLogoInput").value,
+    footerCaption: document.getElementById("footerCaptionInput").value,
+    footerPhone: document.getElementById("footerPhoneInput").value,
+    appointmentIcon: document.getElementById("appointmentIconInput").value,
+    logoDataUrl: savedLogoDataUrl,
+    manualPhone,
+    css,
+    colors,
+    doctors: [...placedDoctors.values()],
+    departmentMap,
+    extraTexts: [...document.querySelectorAll(".poster-extra-text")].map(el => el.textContent)
+  };
+}
+
+function restorePosterDesign(data){
+  if(!data || typeof data !== "object") throw new Error("পোস্টারের Design Data পাওয়া যায়নি।");
+  placedDoctors.clear();
+  (data.doctors || []).forEach(d => placedDoctors.set(String(d.id), d));
+  Object.keys(departmentMap).forEach(k => delete departmentMap[k]);
+  Object.assign(departmentMap, data.departmentMap || {});
+  document.getElementById("titleInput").value = data.title || "";
+  document.getElementById("bannerInput").value = data.banner || "";
+  document.getElementById("verticalInput").value = data.vertical || "";
+  document.getElementById("footerLogoInput").value = data.footerLogoText || "";
+  document.getElementById("footerCaptionInput").value = data.footerCaption || "";
+  document.getElementById("footerPhoneInput").value = data.footerPhone || "";
+  document.getElementById("appointmentIconInput").value = data.appointmentIcon || "☎";
+  document.getElementById("posterBanner").textContent = data.banner || "";
+  document.getElementById("verticalLabel").textContent = data.vertical || "";
+  document.getElementById("footerCaption").textContent = data.footerCaption || "";
+  document.getElementById("footerPhone").textContent = data.footerPhone || "";
+  document.getElementById("appointmentIcon").textContent = data.appointmentIcon || "☎";
+  manualPhone = !!data.manualPhone;
+  savedLogoDataUrl = data.logoDataUrl || null;
+  const logo = document.getElementById("footerLogoText");
+  if(savedLogoDataUrl){
+    logo.innerHTML = "";
+    const img = document.createElement("img");
+    img.src = savedLogoDataUrl; img.alt = "Footer Logo"; logo.appendChild(img);
+  }else{
+    logo.textContent = data.footerLogoText || "EPIC Health Care";
+  }
+  document.querySelectorAll("[data-property]").forEach(el => {
+    const v = data.css && data.css[el.dataset.property];
+    if(v !== undefined){
+      el.value = v;
+      poster.style.setProperty(el.dataset.property, v + "px");
+      el.nextElementSibling.textContent = v + "px";
+    }
+  });
+  const colorMap = [
+    ["backgroundColor","background","--poster-bg"],
+    ["bannerColor","banner","--banner-bg"],
+    ["footerColor","footer","--footer-bg"],
+    ["verticalColor","vertical","--vertical-color"]
+  ];
+  colorMap.forEach(([input,key,prop]) => {
+    if(data.colors && data.colors[key]){
+      document.getElementById(input).value = data.colors[key];
+      poster.style.setProperty(prop, data.colors[key]);
+    }
+  });
+  updateTitle();
+  renderDepartments();
+  document.querySelectorAll(".poster-extra-text").forEach(el => el.remove());
+  (data.extraTexts || []).forEach(value => {
+    const el = document.createElement("div");
+    el.className = "poster-extra-text";
+    el.textContent = value;
+    el.style.cssText = "padding:5px;color:#075c6a;font-weight:bold";
+    document.querySelector(".poster-body").appendChild(el);
+  });
+}
+
+async function savePoster(){
+  const posterDate = posterDateInput.value || localISODate();
+  const title = (savedPosterTitleInput.value || document.getElementById("titleInput").value.split("\n")[0] || "Untitled Poster").trim();
+  const payload = {title, poster_date: posterDate, design_data: collectPosterDesign()};
+  const url = editingSavedPosterId ? `/api/posters/${editingSavedPosterId}` : "/api/posters";
+  const method = editingSavedPosterId ? "PUT" : "POST";
+  savePosterStatus.textContent = "সেভ হচ্ছে...";
+  try{
+    const response = await fetch(url, {method, headers:{"Content-Type":"application/json"}, body:JSON.stringify(payload)});
+    const result = await response.json();
+    if(!response.ok || !result.success) throw new Error(result.message || "Save করা যায়নি");
+    editingSavedPosterId = result.poster.id;
+    savePosterStatus.textContent = `সফলভাবে Save হয়েছে। Poster ID: ${result.poster.id}`;
+    await showPosterHistory();
+  }catch(error){
+    savePosterStatus.textContent = "সমস্যা: " + error.message;
+  }
+}
+document.getElementById("savePosterButton").addEventListener("click", savePoster);
+
+async function showPosterHistory(){
+  const list = document.getElementById("posterHistoryList");
+  const filterDate = document.getElementById("historyDateFilter").value;
+  list.textContent = "লোড হচ্ছে...";
+  try{
+    const response = await fetch("/api/posters");
+    const result = await response.json();
+    if(!response.ok || !result.success) throw new Error("History লোড করা যায়নি");
+    const posters = (result.posters || []).filter(p => !filterDate || p.poster_date === filterDate);
+    list.innerHTML = "";
+    if(!posters.length){ list.textContent = "এই তারিখে কোনো Poster পাওয়া যায়নি।"; return; }
+    posters.forEach(p => {
+      const item = document.createElement("div"); item.className = "history-item";
+      const name = document.createElement("strong"); name.textContent = p.title;
+      const dateText = document.createElement("small"); dateText.textContent = p.poster_date;
+      const actions = document.createElement("div"); actions.className = "history-actions";
+      const edit = document.createElement("button"); edit.textContent = "Open / Edit";
+      edit.addEventListener("click", () => loadSavedPoster(p.id));
+      const del = document.createElement("button"); del.textContent = "Delete"; del.style.background = "#b83232";
+      del.addEventListener("click", () => deleteSavedPoster(p.id));
+      actions.append(edit,del); item.append(name,dateText,actions); list.appendChild(item);
+    });
+  }catch(error){ list.textContent = "সমস্যা: " + error.message; }
+}
+async function loadSavedPoster(id){
+  try{
+    const response = await fetch(`/api/posters/${id}`);
+    const result = await response.json();
+    if(!response.ok || !result.success) throw new Error("Poster খোলা যায়নি");
+    const p = result.poster;
+    restorePosterDesign(p.design_data);
+    editingSavedPosterId = p.id;
+    posterDateInput.value = p.poster_date;
+    savedPosterTitleInput.value = p.title;
+    savePosterStatus.textContent = `Poster #${p.id} Edit Mode-এ খোলা হয়েছে। পরিবর্তনের পর Save করলে একই রেকর্ড Update হবে।`;
+    window.scrollTo({top:0,behavior:"smooth"});
+  }catch(error){ alert(error.message); }
+}
+async function deleteSavedPoster(id){
+  if(!confirm("এই Saved Poster স্থায়ীভাবে Delete করবেন?")) return;
+  try{
+    const response = await fetch(`/api/posters/${id}`, {method:"DELETE"});
+    const result = await response.json();
+    if(!response.ok || !result.success) throw new Error("Delete করা যায়নি");
+    if(editingSavedPosterId === id) editingSavedPosterId = null;
+    await showPosterHistory();
+  }catch(error){ alert(error.message); }
+}
+document.getElementById("loadPosterHistory").addEventListener("click", showPosterHistory);
+document.getElementById("historyDateFilter").addEventListener("change", showPosterHistory);
+
+// Preserve uploaded logo data so a saved poster can be reopened later.
+document.getElementById("footerLogoUpload").addEventListener("change", e => {
+  const file = e.target.files && e.target.files[0];
+  if(!file) return;
+  const reader = new FileReader();
+  reader.onload = () => { savedLogoDataUrl = reader.result; };
+  reader.readAsDataURL(file);
+});
+
+// Ensure added free-text objects are included in saved poster snapshots.
+const originalAddText = addText;
+addText = function(){
+  const value = prompt("Text লিখুন:");
+  if(!value) return;
+  const el = document.createElement("div");
+  el.className = "poster-extra-text";
+  el.textContent = value;
+  el.style.cssText = "padding:5px;color:#075c6a;font-weight:bold";
+  document.querySelector(".poster-body").appendChild(el);
+  selectedElement = el;
+};
+showPosterHistory();
+
 </script>
 </body>
 </html>
