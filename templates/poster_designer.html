@@ -274,8 +274,9 @@ button:hover{background:#10666b}
                  data-degree="{{ doctor.degree or '' }}"
                  data-specialist="{{ doctor.specialist or '' }}"
                  data-designation="{{ doctor.designation or '' }}"
-                 data-hospital="{{ doctor.hospital_name or '' }}">
+                 data-hospital="{{ doctor.hospital_name or '' }}"
                  data-schedule="{{ schedule_data.get(doctor.id, [])|tojson|forceescape }}">
+
 
                 <strong>{{ doctor.doctor_name }}</strong>
                 <small>{{ doctor.degree or '' }}</small>
