@@ -457,6 +457,12 @@ button:hover{background:#06686d}
 </div>
 
 <script>
+    
+function setFontSize(property, value){
+    document.getElementById("poster").style
+        .setProperty(property, value + "px");
+}
+
 const doctorCards = [...document.querySelectorAll(".doctor-card")];
 
 const leftColumn = document.getElementById("columnLeft");
