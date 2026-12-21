@@ -1,8 +1,9 @@
 
 import os
-from flask import Flask, render_template, request, redirect, url_for
+from flask import Flask, render_template, request, redirect, url_for, jsonify
 from flask_sqlalchemy import SQLAlchemy
 from sqlalchemy import text
+from datetime import date, datetime
 
 db = SQLAlchemy()
 
@@ -129,6 +130,22 @@ class ChamberSchedule(db.Model):
         db.DateTime,
         server_default=db.func.now()
     )
+
+
+# SAVED POSTER DATABASE MODEL
+class SavedPoster(db.Model):
+    id = db.Column(db.Integer, primary_key=True)
+    title = db.Column(db.String(300), nullable=False, default="Untitled Poster")
+    poster_date = db.Column(db.Date, nullable=False, default=date.today, index=True)
+    design_data = db.Column(db.JSON, nullable=False)
+    created_at = db.Column(db.DateTime, server_default=db.func.now(), nullable=False)
+    updated_at = db.Column(
+        db.DateTime,
+        server_default=db.func.now(),
+        onupdate=db.func.now(),
+        nullable=False
+    )
+
 
 def create_app():
     app = Flask(__name__)
@@ -662,6 +679,119 @@ def create_app():
         )
 
     
+
+    # SAVED POSTERS: save a complete editable design snapshot
+    @app.route("/api/posters", methods=["GET", "POST"])
+    def saved_posters_api():
+        if request.method == "POST":
+            payload = request.get_json(silent=True) or {}
+            design_data = payload.get("design_data")
+
+            if not isinstance(design_data, dict):
+                return jsonify({"success": False, "message": "Invalid poster data."}), 400
+
+            poster_title = str(payload.get("title") or "Untitled Poster").strip()[:300]
+            raw_date = str(payload.get("poster_date") or date.today().isoformat()).strip()
+
+            try:
+                poster_date = date.fromisoformat(raw_date)
+            except ValueError:
+                return jsonify({"success": False, "message": "Invalid poster date."}), 400
+
+            try:
+                poster = SavedPoster(
+                    title=poster_title or "Untitled Poster",
+                    poster_date=poster_date,
+                    design_data=design_data
+                )
+                db.session.add(poster)
+                db.session.commit()
+                return jsonify({
+                    "success": True,
+                    "message": "Poster saved successfully.",
+                    "poster": {
+                        "id": poster.id,
+                        "title": poster.title,
+                        "poster_date": poster.poster_date.isoformat(),
+                        "created_at": poster.created_at.isoformat() if poster.created_at else None
+                    }
+                }), 201
+            except Exception:
+                db.session.rollback()
+                app.logger.exception("Poster save failed")
+                return jsonify({"success": False, "message": "Could not save poster. Please check server logs."}), 500
+
+        posters = SavedPoster.query.order_by(
+            SavedPoster.poster_date.desc(),
+            SavedPoster.created_at.desc(),
+            SavedPoster.id.desc()
+        ).all()
+        return jsonify({
+            "success": True,
+            "posters": [{
+                "id": p.id,
+                "title": p.title,
+                "poster_date": p.poster_date.isoformat(),
+                "created_at": p.created_at.isoformat() if p.created_at else None
+            } for p in posters]
+        })
+
+    # LOAD OR DELETE ONE SAVED POSTER
+    @app.route("/api/posters/<int:poster_id>", methods=["GET", "PUT", "DELETE"])
+    def saved_poster_detail_api(poster_id):
+        poster = db.get_or_404(SavedPoster, poster_id)
+
+        if request.method == "PUT":
+            payload = request.get_json(silent=True) or {}
+            design_data = payload.get("design_data")
+            if not isinstance(design_data, dict):
+                return jsonify({"success": False, "message": "Invalid poster data."}), 400
+            try:
+                poster.title = str(payload.get("title") or poster.title or "Untitled Poster").strip()[:300]
+                poster_date = date.fromisoformat(str(payload.get("poster_date") or poster.poster_date.isoformat()))
+                poster.poster_date = poster_date
+                poster.design_data = design_data
+                poster.updated_at = datetime.utcnow()
+                db.session.commit()
+                return jsonify({
+                    "success": True,
+                    "message": "Poster updated successfully.",
+                    "poster": {
+                        "id": poster.id,
+                        "title": poster.title,
+                        "poster_date": poster.poster_date.isoformat(),
+                        "created_at": poster.created_at.isoformat() if poster.created_at else None
+                    }
+                })
+            except ValueError:
+                db.session.rollback()
+                return jsonify({"success": False, "message": "Invalid poster date."}), 400
+            except Exception:
+                db.session.rollback()
+                app.logger.exception("Poster update failed")
+                return jsonify({"success": False, "message": "Could not update poster."}), 500
+
+        if request.method == "DELETE":
+            try:
+                db.session.delete(poster)
+                db.session.commit()
+                return jsonify({"success": True, "message": "Poster deleted."})
+            except Exception:
+                db.session.rollback()
+                app.logger.exception("Poster delete failed")
+                return jsonify({"success": False, "message": "Could not delete poster."}), 500
+
+        return jsonify({
+            "success": True,
+            "poster": {
+                "id": poster.id,
+                "title": poster.title,
+                "poster_date": poster.poster_date.isoformat(),
+                "design_data": poster.design_data,
+                "created_at": poster.created_at.isoformat() if poster.created_at else None
+            }
+        })
+
     return app
 
 app = create_app()
