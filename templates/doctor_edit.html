@@ -24,7 +24,7 @@ button{border:0;border-radius:9px;padding:12px 22px;background:var(--teal);color
 <form method="POST" action="{{ url_for('edit_doctor', doctor_id=doctor.id) }}">
 <div class="grid">
 <div class="field full"><label for="doctor_name">Doctor Name *</label><input id="doctor_name" name="doctor_name" value="{{ doctor.doctor_name or '' }}" required></div>
-<div class="field"><label for="degree">Degree</label><input id="degree" name="degree" value="{{ doctor.degree or '' }}"></div>
+<div class="field"><label for="degree">Degree</label><textarea id="degree" name="degree" rows="3" placeholder="Enter degree (2–3 lines or more)">{{ doctor.degree or '' }}</textarea><span class="hint">Degree একাধিক লাইনে লিখতে পারবেন। প্রয়োজন অনুযায়ী ফিল্ডটি বড় হবে।</span></div>
 <div class="field"><label for="specialist">Specialist Department</label><input id="specialist" name="specialist" value="{{ doctor.specialist or '' }}"></div>
 <div class="field full"><label for="designation">Designation</label><textarea id="designation" name="designation" rows="3" placeholder="Enter designation (2–3 lines or more)">{{ doctor.designation or '' }}</textarea><span class="hint">একাধিক লাইনে Designation লিখতে পারবেন। প্রয়োজন অনুযায়ী ফিল্ডটি বড় হবে।</span></div>
 <div class="field full"><label for="hospital_name">Hospital Name</label><input id="hospital_name" name="hospital_name" value="{{ doctor.hospital_name or '' }}"></div>
@@ -34,7 +34,6 @@ button{border:0;border-radius:9px;padding:12px 22px;background:var(--teal);color
 </div><div class="actions"><button type="submit">Update Doctor</button><a class="back" href="/doctors">Cancel / Doctor List →</a></div>
 </form></section></main>
 <script>
-const designation=document.getElementById('designation');
-function resizeDesignation(){designation.style.height='auto';designation.style.height=Math.max(96,designation.scrollHeight)+'px'}
-designation.addEventListener('input',resizeDesignation);resizeDesignation();
+function autoGrow(field){field.style.height='auto';field.style.height=Math.max(96,field.scrollHeight)+'px'}
+['degree','designation'].forEach(id=>{const field=document.getElementById(id);field.addEventListener('input',()=>autoGrow(field));autoGrow(field)});
 </script></body></html>
