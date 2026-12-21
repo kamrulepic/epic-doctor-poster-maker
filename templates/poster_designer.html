@@ -198,7 +198,7 @@ function createDoctorEntry(doctor){
   const from=document.createElement("div");from.textContent=formatBanglaTime(sch.start)||sch.start;time.appendChild(from);
   const to=document.createElement("div");to.textContent="থেকে";time.appendChild(to);
   const until=document.createElement("div");until.textContent=formatBanglaTime(sch.end)||sch.end;time.appendChild(until);
- }else{time.textContent="সময় জানতে যোগাযোগ";}
+ }else{time.textContent="যোগাযোগ সাপেক্ষে";}
  const hint=document.createElement("span");hint.className="time-edit-hint";hint.textContent="সময় Edit";time.appendChild(hint);
  time.addEventListener("click",e=>{e.stopPropagation();editDoctorSchedule(doctor);});
  entry.append(info,time);
