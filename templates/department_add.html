@@ -1,102 +1,140 @@
 
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Add Department | Epic Doctor Poster Maker</title>
+{% extends "base.html" %}
 
-    <style>
-        * { box-sizing: border-box; }
+{% block title %}Add Department | Epic Doctor Poster Maker{% endblock %}
 
-        body {
-            margin: 0;
-            padding: 25px 15px;
-            background: #f1f5f9;
-            font-family: Arial, sans-serif;
-            color: #1e293b;
-        }
+{% block content %}
 
-        .container {
-            max-width: 650px;
-            margin: auto;
-            background: white;
-            padding: 30px;
-            border-radius: 12px;
-            box-shadow: 0 5px 25px rgba(0,0,0,.06);
-        }
+<style>
+.container{
+ max-width:650px;
+ margin:35px auto;
+ padding:30px;
+ background:white;
+ border-radius:12px;
+ box-shadow:0 5px 25px rgba(0,0,0,.06);
+}
 
-        h1 { color: #123b68; }
+h1{
+ color:#123b68;
+ margin:0 0 25px;
+}
 
-        label {
-            display: block;
-            font-weight: bold;
-            margin-bottom: 8px;
-        }
+.field{
+ margin-bottom:20px;
+}
 
-        input, textarea {
-            width: 100%;
-            padding: 12px;
-            border: 1px solid #cbd5e1;
-            border-radius: 7px;
-            font-size: 15px;
-        }
+label{
+ display:block;
+ font-weight:bold;
+ margin-bottom:8px;
+ color:#334155;
+}
 
-        .field { margin-bottom: 20px; }
+input,textarea{
+ width:100%;
+ padding:12px;
+ border:1px solid #cbd5e1;
+ border-radius:7px;
+ font-size:15px;
+ font-family:inherit;
+ color:#1e293b;
+}
 
-        button, .back {
-            display: inline-block;
-            padding: 12px 18px;
-            border: none;
-            border-radius: 7px;
-            cursor: pointer;
-            text-decoration: none;
-            font-size: 14px;
-        }
+input:focus,textarea:focus{
+ outline:none;
+ border-color:#087f83;
+ box-shadow:0 0 0 3px #087f8317;
+}
 
-        button {
-            background: #123b68;
-            color: white;
-        }
+textarea{
+ resize:vertical;
+ line-height:1.5;
+}
 
-        .back {
-            background: #e2e8f0;
-            color: #1e293b;
-            margin-left: 8px;
-        }
-    </style>
-</head>
+.actions{
+ display:flex;
+ gap:10px;
+ align-items:center;
+ flex-wrap:wrap;
+}
 
-<body>
+button,.back{
+ display:inline-block;
+ padding:12px 18px;
+ border:none;
+ border-radius:7px;
+ cursor:pointer;
+ text-decoration:none;
+ font-size:14px;
+ font-weight:600;
+}
 
-<div class="container">
+button{
+ background:#123b68;
+ color:white;
+}
 
-    <h1>Add New Department</h1>
+button:hover{
+ background:#087f83;
+}
 
-    <form method="POST">
+.back{
+ background:#e2e8f0;
+ color:#1e293b;
+}
 
-        <div class="field">
-            <label>Department Name *</label>
-            <input type="text"
-                   name="department_name"
-                   placeholder="e.g. Cardiology"
-                   required>
-        </div>
+.back:hover{
+ background:#cbd5e1;
+}
 
-        <div class="field">
-            <label>Description</label>
-            <textarea name="description"
-                      rows="4"
-                      placeholder="Department description"></textarea>
-        </div>
+@media(max-width:600px){
+ .container{
+  margin:20px 12px;
+  padding:22px 18px;
+ }
 
-        <button type="submit">Save Department</button>
+ h1{
+  font-size:23px;
+ }
+}
+</style>
 
-        <a href="/departments" class="back">Cancel</a>
+<main class="container">
 
-    </form>
+ <h1>Add New Department</h1>
 
-</div>
+ <form method="POST">
 
-</body>
-</html>
+  <div class="field">
+   <label for="department_name">Department Name *</label>
+
+   <input
+    type="text"
+    id="department_name"
+    name="department_name"
+    placeholder="e.g. Cardiology"
+    required>
+  </div>
+
+  <div class="field">
+   <label for="description">Description</label>
+
+   <textarea
+    id="description"
+    name="description"
+    rows="4"
+    placeholder="Department description"></textarea>
+  </div>
+
+  <div class="actions">
+   <button type="submit">Save Department</button>
+
+   <a href="/departments" class="back">Cancel</a>
+  </div>
+
+ </form>
+
+</main>
+
+{% endblock %}
