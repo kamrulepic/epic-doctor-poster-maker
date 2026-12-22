@@ -1,1 +1,144 @@
 
+<!DOCTYPE html>
+<html lang="bn">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{% block title %}Epic Doctor Chamber Poster Maker{% endblock %}</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+<style>
+:root{
+ --navy:#173b70;
+ --teal:#087f83;
+ --bg:#f2f6fa;
+ --ink:#243447;
+}
+*{box-sizing:border-box}
+body{
+ margin:0;
+ background:var(--bg);
+ color:var(--ink);
+ font-family:'Hind Siliguri',sans-serif;
+}
+.navbar{
+ background:var(--navy);
+ color:#fff;
+ box-shadow:0 3px 14px #102c501c;
+}
+.nav-inner{
+ max-width:1200px;
+ margin:auto;
+ padding:0 20px;
+ min-height:68px;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:18px;
+}
+.brand{
+ font-size:20px;
+ font-weight:800;
+ letter-spacing:.2px;
+ color:#fff;
+ text-decoration:none;
+ white-space:nowrap;
+}
+.nav-links{
+ display:flex;
+ align-items:center;
+ gap:4px;
+ flex-wrap:wrap;
+}
+.nav-links a{
+ color:#fff;
+ text-decoration:none;
+ padding:10px 11px;
+ border-radius:7px;
+ font-size:15px;
+ font-weight:600;
+}
+.nav-links a:hover{background:#ffffff20}
+.menu-toggle{
+ display:none;
+ background:#ffffff18;
+ border:1px solid #ffffff55;
+ color:#fff;
+ font-size:23px;
+ padding:4px 12px;
+ border-radius:7px;
+ cursor:pointer;
+}
+@media(max-width:900px){
+ .nav-inner{
+  flex-wrap:wrap;
+  padding-top:12px;
+  padding-bottom:12px;
+ }
+ .menu-toggle{display:block}
+ .nav-links{
+  display:none;
+  width:100%;
+  flex-direction:column;
+  align-items:stretch;
+  padding:5px 0 8px;
+ }
+ .nav-links.open{display:flex}
+ .nav-links a{padding:10px 12px}
+}
+@media(max-width:560px){
+ .brand{font-size:17px}
+}
+</style>
+
+{% block head %}{% endblock %}
+</head>
+
+<body>
+
+<header class="navbar">
+ <div class="nav-inner">
+
+  <a class="brand" href="/">EPIC DOCTOR CHAMBER POSTER MAKER</a>
+
+  <button class="menu-toggle"
+   id="menuToggle"
+   aria-label="মেনু খুলুন"
+   aria-expanded="false">☰</button>
+
+  <nav class="nav-links" id="navLinks">
+   <a href="/">হোম</a>
+   <a href="/doctors">ডাক্তার তালিকা</a>
+   <a href="/doctors/add">নতুন ডাক্তার</a>
+   <a href="/departments">বিভাগ</a>
+   <a href="/departments/add">বিভাগ যোগ</a>
+   <a href="/branches">শাখা</a>
+   <a href="/branches/add">শাখা যোগ</a>
+   <a href="/schedules">চেম্বার শিডিউল</a>
+   <a href="/schedules/add">শিডিউল যোগ</a>
+   <a href="/designer">Poster Designer</a>
+  </nav>
+
+ </div>
+</header>
+
+{% block content %}{% endblock %}
+
+<script>
+const menuToggle=document.getElementById('menuToggle');
+const navLinks=document.getElementById('navLinks');
+
+if(menuToggle && navLinks){
+ menuToggle.addEventListener('click',()=>{
+  const open=navLinks.classList.toggle('open');
+  menuToggle.setAttribute('aria-expanded',String(open));
+  menuToggle.textContent=open?'✕':'☰';
+ });
+}
+</script>
+
+{% block scripts %}{% endblock %}
+
+</body>
+</html>
