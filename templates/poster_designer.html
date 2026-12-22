@@ -230,7 +230,7 @@ function formatBanglaTime(value){
  const m=String(value).match(/^(\d{1,2}):(\d{2})$/);if(!m)return value;
  const h=Number(m[1]),min=m[2],period=h<4||h>=20?"রাত":h<12?"সকাল":h<16?"দুপুর":"বিকাল";
  const h12=h%12||12,digits="০১২৩৪৫৬৭৮৯",bn=n=>String(n).replace(/\d/g,d=>digits[d]);
- return ${period} ${bn(String(h12).padStart(2,"0"))}:${bn(min)}টা;
+ return `${period} ${bn(String(h12).padStart(2,"0"))}:${bn(min)}টা`;
 }
 function editDoctorSchedule(doctor){
  const old=(doctor.schedule&&doctor.schedule[0])||{};
@@ -301,7 +301,7 @@ document.querySelectorAll("[data-property]").forEach(slider=>slider.addEventList
   }
   if(slider.dataset.property === "--footer-caption-size"){
     document.getElementById("footerCaption").style.fontSize = value;
-    document.getElementById("appointmentIcon").style.fontSize = calc(${value} * 1.2);
+    document.getElementById("appointmentIcon").style.fontSize = `calc(${value} * 1.2)`;
   }
 }));
 document.getElementById("backgroundColor").addEventListener("input",e=>poster.style.setProperty("--poster-bg",e.target.value));
@@ -342,7 +342,7 @@ let savedLogoDataUrl = null;
 
 function localISODate(){
   const d = new Date();
-  return ${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")};
+  return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
 }
 posterDateInput.value = localISODate();
 document.getElementById("historyDateFilter").value = localISODate();
@@ -431,7 +431,7 @@ function restorePosterDesign(data){
       }
       if(el.dataset.property === "--footer-caption-size"){
         document.getElementById("footerCaption").style.fontSize = v + "px";
-        document.getElementById("appointmentIcon").style.fontSize = calc(${v}px * 1.2);
+        document.getElementById("appointmentIcon").style.fontSize = `calc(${v}px * 1.2)`;
       }
     }
   });
@@ -463,7 +463,7 @@ async function savePoster(){
   const posterDate = posterDateInput.value || localISODate();
   const title = (savedPosterTitleInput.value || document.getElementById("titleInput").value.split("\n")[0] || "Untitled Poster").trim();
   const payload = {title, poster_date: posterDate, design_data: collectPosterDesign()};
-  const url = editingSavedPosterId ? /api/posters/${editingSavedPosterId} : "/api/posters";
+  const url = editingSavedPosterId ? `/api/posters/${editingSavedPosterId}` : "/api/posters";
   const method = editingSavedPosterId ? "PUT" : "POST";
   savePosterStatus.textContent = "সেভ হচ্ছে...";
   try{
@@ -471,7 +471,7 @@ async function savePoster(){
     const result = await response.json();
     if(!response.ok || !result.success) throw new Error(result.message || "Save করা যায়নি");
     editingSavedPosterId = result.poster.id;
-    savePosterStatus.textContent = সফলভাবে Save হয়েছে। Poster ID: ${result.poster.id};
+    savePosterStatus.textContent = `সফলভাবে Save হয়েছে। Poster ID: ${result.poster.id}`;
     await showPosterHistory();
   }catch(error){
     savePosterStatus.textContent = "সমস্যা: " + error.message;
@@ -505,7 +505,7 @@ async function showPosterHistory(){
 }
 async function loadSavedPoster(id){
   try{
-    const response = await fetch(/api/posters/${id});
+    const response = await fetch(`/api/posters/${id}`);
     const result = await response.json();
     if(!response.ok || !result.success) throw new Error("Poster খোলা যায়নি");
     const p = result.poster;
@@ -513,14 +513,14 @@ async function loadSavedPoster(id){
     editingSavedPosterId = p.id;
     posterDateInput.value = p.poster_date;
     savedPosterTitleInput.value = p.title;
-    savePosterStatus.textContent = Poster #${p.id} Edit Mode-এ খোলা হয়েছে। পরিবর্তনের পর Save করলে একই রেকর্ড Update হবে।;
+    savePosterStatus.textContent = `Poster #${p.id} Edit Mode-এ খোলা হয়েছে। পরিবর্তনের পর Save করলে একই রেকর্ড Update হবে।`;
     window.scrollTo({top:0,behavior:"smooth"});
   }catch(error){ alert(error.message); }
 }
 async function deleteSavedPoster(id){
   if(!confirm("এই Saved Poster স্থায়ীভাবে Delete করবেন?")) return;
   try{
-    const response = await fetch(/api/posters/${id}, {method:"DELETE"});
+    const response = await fetch(`/api/posters/${id}`, {method:"DELETE"});
     const result = await response.json();
     if(!response.ok || !result.success) throw new Error("Delete করা যায়নি");
     if(editingSavedPosterId === id) editingSavedPosterId = null;
@@ -567,7 +567,7 @@ showPosterHistory();
   const captionSize = document.querySelector('[data-property="--footer-caption-size"]');
   if(captionSize){
     document.getElementById("footerCaption").style.fontSize = captionSize.value + "px";
-    document.getElementById("appointmentIcon").style.fontSize = calc(${captionSize.value}px * 1.2);
+    document.getElementById("appointmentIcon").style.fontSize = `calc(${captionSize.value}px * 1.2)`;
   }
 })();
 
@@ -651,14 +651,14 @@ async function runPosterExport(kind){
     exportButtons.forEach(b=>b.textContent="তৈরি হচ্ছে...");
     const canvas=await capturePosterCanvas();
     const stamp=new Date().toISOString().slice(0,10);
-    if(kind==="png") await downloadCanvas(canvas,"image/png",epic-poster-${stamp}.png);
-    if(kind==="jpg") await downloadCanvas(canvas,"image/jpeg",epic-poster-${stamp}.jpg,0.96);
+    if(kind==="png") await downloadCanvas(canvas,"image/png",`epic-poster-${stamp}.png`);
+    if(kind==="jpg") await downloadCanvas(canvas,"image/jpeg",`epic-poster-${stamp}.jpg`,0.96);
     if(kind==="pdf"){
       if(!window.jspdf || !window.jspdf.jsPDF) throw new Error("PDF Export লাইব্রেরি লোড হয়নি। পেজ Reload করে আবার চেষ্টা করুন।");
       const {jsPDF}=window.jspdf;
       const pdf=new jsPDF({orientation:"portrait",unit:"mm",format:[216,270],compress:true});
       pdf.addImage(canvas.toDataURL("image/jpeg",0.98),"JPEG",0,0,216,270,undefined,"FAST");
-      pdf.save(epic-poster-${stamp}.pdf);
+      pdf.save(`epic-poster-${stamp}.pdf`);
     }
   }catch(error){
     console.error("Poster export failed:",error);
