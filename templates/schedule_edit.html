@@ -1,106 +1,156 @@
 
-<!DOCTYPE html>
-<html lang="bn">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Edit Chamber Schedule</title>
-    <style>
-        body {
-            font-family: Arial, sans-serif;
-            background: #f3f5f9;
-            padding: 20px;
-        }
-        .container {
-            max-width: 600px;
-            margin: auto;
-            background: white;
-            padding: 25px;
-            border-radius: 12px;
-        }
-        h2 { color: #173b70; }
-        label {
-            display: block;
-            margin-top: 15px;
-            font-weight: bold;
-        }
-        input, select, textarea {
-            width: 100%;
-            padding: 11px;
-            margin-top: 6px;
-            border: 1px solid #ccc;
-            border-radius: 6px;
-            box-sizing: border-box;
-        }
-        button {
-            margin-top: 20px;
-            padding: 12px 22px;
-            background: #1769aa;
-            color: white;
-            border: 0;
-            border-radius: 6px;
-            cursor: pointer;
-        }
-        a { color: #1769aa; }
-    </style>
-</head>
-<body>
-<div class="container">
+{% extends "base.html" %}
 
-    <h2>Edit Chamber Schedule</h2>
+{% block title %}Edit Chamber Schedule | Epic Doctor Poster Maker{% endblock %}
 
-    <form method="POST">
+{% block content %}
 
-        <label>Doctor</label>
-        <select name="doctor_id" required>
-            {% for doctor in doctors %}
-            <option value="{{ doctor.id }}"
-                {% if doctor.id == schedule.doctor_id %}selected{% endif %}>
-                {{ doctor.doctor_name }}
-            </option>
-            {% endfor %}
-        </select>
+<style>
+.container{
+ max-width:600px;
+ margin:30px auto;
+ background:white;
+ padding:25px;
+ border-radius:12px;
+ box-shadow:0 5px 25px rgba(0,0,0,.06);
+}
 
-        <label>Branch</label>
-        <select name="branch_id" required>
-            {% for branch in branches %}
-            <option value="{{ branch.id }}"
-                {% if branch.id == schedule.branch_id %}selected{% endif %}>
-                {{ branch.branch_name }}
-            </option>
-            {% endfor %}
-        </select>
+h2{
+ color:#173b70;
+ margin-top:0;
+}
 
-        <label>Chamber Day</label>
-        <select name="chamber_day" required>
-            {% for day in ['Saturday', 'Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'] %}
-            <option value="{{ day }}"
-                {% if day == schedule.chamber_day %}selected{% endif %}>
-                {{ day }}
-            </option>
-            {% endfor %}
-        </select>
+label{
+ display:block;
+ margin-top:15px;
+ font-weight:bold;
+ color:#243447;
+}
 
-        <label>Start Time</label>
-        <input type="time" name="start_time"
-               value="{{ schedule.start_time }}" required>
+input,select,textarea{
+ width:100%;
+ padding:11px;
+ margin-top:6px;
+ border:1px solid #ccc;
+ border-radius:6px;
+ box-sizing:border-box;
+ font-family:inherit;
+ font-size:15px;
+}
 
-        <label>End Time</label>
-        <input type="time" name="end_time"
-               value="{{ schedule.end_time }}" required>
+input:focus,select:focus,textarea:focus{
+ outline:none;
+ border-color:#1769aa;
+ box-shadow:0 0 0 2px #1769aa20;
+}
 
-        <label>Appointment Contact</label>
-        <input type="text" name="appointment_contact"
-               value="{{ schedule.appointment_contact or '' }}">
+button{
+ margin-top:20px;
+ padding:12px 22px;
+ background:#1769aa;
+ color:white;
+ border:0;
+ border-radius:6px;
+ cursor:pointer;
+ font-size:15px;
+ font-weight:600;
+}
 
-        <label>Notes</label>
-        <textarea name="notes" rows="3">{{ schedule.notes or '' }}</textarea>
+button:hover{
+ background:#087f83;
+}
 
-        <button type="submit">Update Schedule</button>
-    </form>
+.back-link{
+ display:inline-block;
+ margin-top:18px;
+ color:#1769aa;
+ text-decoration:none;
+}
 
-    <p><a href="/schedules">← Schedule List</a></p>
+@media(max-width:650px){
+ .container{
+  margin:15px 10px;
+  padding:20px;
+ }
+ h2{
+  font-size:22px;
+ }
+}
+</style>
 
-</div>
-</body>
-</html>
+<main class="container">
+
+ <h2>Edit Chamber Schedule</h2>
+
+ <form method="POST">
+
+  <label>Doctor</label>
+  <select name="doctor_id" required>
+
+   {% for doctor in doctors %}
+   <option value="{{ doctor.id }}"
+    {% if doctor.id == schedule.doctor_id %}selected{% endif %}>
+    {{ doctor.doctor_name }}
+   </option>
+   {% endfor %}
+
+  </select>
+
+  <label>Branch</label>
+  <select name="branch_id" required>
+
+   {% for branch in branches %}
+   <option value="{{ branch.id }}"
+    {% if branch.id == schedule.branch_id %}selected{% endif %}>
+    {{ branch.branch_name }}
+   </option>
+   {% endfor %}
+
+  </select>
+
+  <label>Chamber Day</label>
+  <select name="chamber_day" required>
+
+   {% for day in ['Saturday', 'Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday'] %}
+   <option value="{{ day }}"
+    {% if day == schedule.chamber_day %}selected{% endif %}>
+    {{ day }}
+   </option>
+   {% endfor %}
+
+  </select>
+
+  <label>Start Time</label>
+  <input
+   type="time"
+   name="start_time"
+   value="{{ schedule.start_time }}"
+   required>
+
+  <label>End Time</label>
+  <input
+   type="time"
+   name="end_time"
+   value="{{ schedule.end_time }}"
+   required>
+
+  <label>Appointment Contact</label>
+  <input
+   type="text"
+   name="appointment_contact"
+   value="{{ schedule.appointment_contact or '' }}">
+
+  <label>Notes</label>
+  <textarea name="notes" rows="3">{{ schedule.notes or '' }}</textarea>
+
+  <button type="submit">Update Schedule</button>
+
+ </form>
+
+ <p>
+  <a href="/schedules" class="back-link">← Schedule List</a>
+ </p>
+
+</main>
+
+{% endblock %}
