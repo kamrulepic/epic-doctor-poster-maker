@@ -37,7 +37,7 @@
 body{margin:0;font-family:'Hind Siliguri',sans-serif;background:#edf1f5;color:#263746}
 .topbar{background:#173b70;color:#fff;padding:12px 18px;display:flex;justify-content:space-between;align-items:center}
 .topbar a{color:#fff;text-decoration:none}
-.workspace{display:grid;grid-template-columns:245px minmax(400px,1fr) 250px;gap:14px;padding:14px}
+.workspace{display:grid;grid-template-columns:245px minmax(400px,1fr) 340px;gap:14px;padding:14px}
 .panel{background:#fff;border-radius:11px;padding:14px;box-shadow:0 2px 10px #00000010;min-width:0}
 .panel h3{margin:0 0 12px;color:#173b70}
 input,select,button{font-family:inherit}
@@ -129,6 +129,57 @@ hr{border:0;border-top:1px solid #e3e8ed;margin:14px 0}
  .canvas-area{display:block;overflow:visible}
  #poster{width:1080px;height:1350px;max-width:none;aspect-ratio:auto;box-shadow:none;print-color-adjust:exact;-webkit-print-color-adjust:exact}
 }
+
+/* Improved Font Size Controls Layout */
+.font-size-section{
+  margin-top:18px;
+  padding-top:14px;
+  border-top:2px solid #dce8eb;
+}
+
+.font-size-section h3{
+  background:#eaf7f6;
+  padding:10px;
+  border-radius:7px;
+  margin-bottom:12px;
+}
+
+.font-size-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:8px 14px;
+}
+
+.font-size-item{
+  min-width:0;
+  padding:7px;
+  background:#f7fafb;
+  border:1px solid #e3eaed;
+  border-radius:7px;
+}
+
+.font-size-item .property-label{
+  margin:0 0 5px;
+  font-size:12px;
+}
+
+.font-size-item .range-row{
+  gap:5px;
+}
+
+.font-size-item .range-value{
+  min-width:34px;
+}
+
+@media(max-width:560px){
+  .workspace{
+    grid-template-columns:1fr;
+  }
+  .font-size-grid{
+    grid-template-columns:1fr 1fr;
+  }
+}
+  
 </style>
 {% endblock %}
 
