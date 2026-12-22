@@ -129,64 +129,6 @@ hr{border:0;border-top:1px solid #e3e8ed;margin:14px 0}
  .canvas-area{display:block;overflow:visible}
  #poster{width:1080px;height:1350px;max-width:none;aspect-ratio:auto;box-shadow:none;print-color-adjust:exact;-webkit-print-color-adjust:exact}
 }
-
-
-/* Right Design Sidebar - Two Column Layout */
-.workspace > .panel:last-child {
-  width: 100%;
-  display: grid;
-  grid-template-columns: repeat(2, minmax(0, 1fr));
-  gap: 0 14px;
-  align-content: start;
-}
-
-/* Main heading across both columns */
-.workspace > .panel:last-child > h3:first-child {
-  grid-column: 1 / -1;
-}
-
-/* Font Size Controls in separate column */
-.workspace > .panel:last-child .font-size-section {
-  grid-column: 2;
-  grid-row: 2 / span 20;
-  margin-top: 0;
-  padding-top: 12px;
-  border-top: 2px solid #dce8eb;
-}
-
-/* Font size controls in two columns */
-.workspace > .panel:last-child .font-size-grid {
-  display: grid;
-  grid-template-columns: 1fr;
-  gap: 8px;
-}
-
-/* Other settings */
-.workspace > .panel:last-child > hr,
-.workspace > .panel:last-child > label,
-.workspace > .panel:last-child > input,
-.workspace > .panel:last-child > textarea,
-.workspace > .panel:last-child > .range-row,
-.workspace > .panel:last-child > p,
-.workspace > .panel:last-child > button,
-.workspace > .panel:last-child > div:not(.font-size-section) {
-  min-width: 0;
-}
-
-/* Mobile layout */
-@media(max-width:1050px) {
-  .workspace > .panel:last-child {
-    display: block;
-  }
-  .workspace > .panel:last-child .font-size-section {
-    margin-top: 18px;
-  }
-  .workspace > .panel:last-child .font-size-grid {
-    grid-template-columns: 1fr 1fr;
-  }
-}
-
-  
 </style>
 {% endblock %}
 
