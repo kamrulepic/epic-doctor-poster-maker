@@ -54,6 +54,41 @@ button:hover{background:#06686d}
 .footer-logo img{width:var(--footer-logo-size);max-width:100%;height:auto;max-height:220px;object-fit:contain;display:block}
 .footer-contact{text-align:right;font-size:var(--footer-caption-size);font-weight:600;white-space:normal}.appointment-caption{display:flex;align-items:center;justify-content:flex-end;gap:5px}.appointment-icon{font-size:1.2em;line-height:1}
 .footer-contact strong{display:block;font-size:var(--footer-phone-size);line-height:1.15}
+
+/* Automatic compact layouts for posters containing many doctors. */
+#poster.density-compact .poster-header{padding:2.8% 3% 2%}
+#poster.density-compact .poster-banner{margin-top:5px}
+#poster.density-compact .poster-body{padding:1.4% 1.8% 1.5%}
+#poster.density-compact .department-grid{gap:5px}
+#poster.density-compact .department-column{gap:5px}
+#poster.density-compact .department-card{padding:6px 5px;border-radius:11px}
+#poster.density-compact .department-heading{font-size:max(10px,calc(var(--department-size) * .72));gap:3px;padding-bottom:3px;margin-bottom:3px;line-height:1.12}
+#poster.density-compact .doctor-entry{grid-template-columns:minmax(0,1fr) minmax(58px,30%);gap:4px;padding:4px 1px}
+#poster.density-compact .doctor-name{font-size:max(10px,calc(var(--doctor-name-size) * .72));line-height:1.08;margin-bottom:1px}
+#poster.density-compact .doctor-degree{font-size:max(7px,calc(var(--doctor-degree-size) * .72));line-height:1.08}
+#poster.density-compact .doctor-specialist{font-size:max(7px,calc(var(--doctor-specialist-size) * .72));line-height:1.08}
+#poster.density-compact .doctor-college{font-size:max(7px,calc(var(--doctor-college-size) * .72));line-height:1.08}
+#poster.density-compact .doctor-time{font-size:max(8px,calc(var(--doctor-time-size) * .62));padding-left:3px;line-height:1.1}
+#poster.density-compact .doctor-time .time-day{font-size:.72em}
+#poster.density-compact .time-edit-hint{font-size:7px}
+#poster.density-ultra .poster-header{padding:2% 2.5% 1.5%}
+#poster.density-ultra .poster-title{font-size:max(13px,calc(var(--title-size) * .78));line-height:1.08}
+#poster.density-ultra .poster-banner{margin-top:3px;padding-block:3px;font-size:max(10px,calc(var(--banner-size) * .72));line-height:1.1}
+#poster.density-ultra .poster-body{padding:1% 1.2% 1%}
+#poster.density-ultra .department-grid{grid-template-columns:minmax(0,1fr) 25px minmax(0,1fr);gap:3px}
+#poster.density-ultra .department-column{gap:3px}
+#poster.density-ultra .department-card{padding:4px 3px;border-radius:8px}
+#poster.density-ultra .department-heading{font-size:max(8px,calc(var(--department-size) * .58));gap:2px;padding-bottom:2px;margin-bottom:2px;line-height:1.04}
+#poster.density-ultra .department-icon{font-size:1em}
+#poster.density-ultra .doctor-entry{grid-template-columns:minmax(0,1fr) minmax(48px,28%);gap:2px;padding:2px 0}
+#poster.density-ultra .doctor-name{font-size:max(8px,calc(var(--doctor-name-size) * .56));line-height:1.02;margin-bottom:0}
+#poster.density-ultra .doctor-degree{font-size:max(6px,calc(var(--doctor-degree-size) * .56));line-height:1.02}
+#poster.density-ultra .doctor-specialist{font-size:max(6px,calc(var(--doctor-specialist-size) * .56));line-height:1.02}
+#poster.density-ultra .doctor-college{font-size:max(6px,calc(var(--doctor-college-size) * .56));line-height:1.02}
+#poster.density-ultra .doctor-time{font-size:max(7px,calc(var(--doctor-time-size) * .44));padding-left:2px;line-height:1.03}
+#poster.density-ultra .doctor-time .time-day{font-size:.68em}
+#poster.density-ultra .time-edit-hint{font-size:6px}
+#poster.density-ultra .vertical-label{font-size:max(16px,calc(var(--vertical-size) * .7))}
 .property-label{display:block;margin:11px 0 3px;font-size:13px;font-weight:700}
 .range-row{display:flex;align-items:center;gap:7px}
 .range-row input{width:100%;min-width:0;accent-color:#087f83}
@@ -131,11 +166,11 @@ hr{border:0;border-top:1px solid #e3e8ed;margin:14px 0}
   <label class="property-label">প্রধান শিরোনাম</label><div class="range-row"><input type="range" min="12" max="42" value="30" data-property="--title-size"><span class="range-value">30px</span></div>
   <label class="property-label">ব্যানার লেখা</label><div class="range-row"><input type="range" min="10" max="34" value="24" data-property="--banner-size"><span class="range-value">24px</span></div>
   <label class="property-label">বিভাগের নাম</label><div class="range-row"><input type="range" min="10" max="32" value="21" data-property="--department-size"><span class="range-value">21px</span></div>
-  <label class="property-label">ডাক্তারের নাম</label><div class="range-row"><input type="range" min="14" max="38" value="25" data-property="--doctor-name-size"><span class="range-value">25px</span></div>
-  <label class="property-label">ডিগ্রি</label><div class="range-row"><input type="range" min="9" max="26" value="17" data-property="--doctor-degree-size"><span class="range-value">17px</span></div>
-  <label class="property-label">বিশেষজ্ঞ (Bold)</label><div class="range-row"><input type="range" min="9" max="28" value="18" data-property="--doctor-specialist-size"><span class="range-value">18px</span></div>
-  <label class="property-label">কলেজ / হাসপাতাল</label><div class="range-row"><input type="range" min="9" max="26" value="17" data-property="--doctor-college-size"><span class="range-value">17px</span></div>
-  <label class="property-label">চেম্বারের সময়</label><div class="range-row"><input type="range" min="10" max="32" value="23" data-property="--doctor-time-size"><span class="range-value">23px</span></div>
+  <label class="property-label">ডাক্তারের নাম</label><div class="range-row"><input type="range" min="8" max="38" value="25" data-property="--doctor-name-size"><span class="range-value">25px</span></div>
+  <label class="property-label">ডিগ্রি</label><div class="range-row"><input type="range" min="6" max="26" value="17" data-property="--doctor-degree-size"><span class="range-value">17px</span></div>
+  <label class="property-label">বিশেষজ্ঞ (Bold)</label><div class="range-row"><input type="range" min="6" max="28" value="18" data-property="--doctor-specialist-size"><span class="range-value">18px</span></div>
+  <label class="property-label">কলেজ / হাসপাতাল</label><div class="range-row"><input type="range" min="6" max="26" value="17" data-property="--doctor-college-size"><span class="range-value">17px</span></div>
+  <label class="property-label">চেম্বারের সময়</label><div class="range-row"><input type="range" min="7" max="32" value="23" data-property="--doctor-time-size"><span class="range-value">23px</span></div>
   <label class="property-label">Appointment নম্বর</label><div class="range-row"><input type="range" min="10" max="38" value="25" data-property="--footer-phone-size"><span class="range-value">25px</span></div>
   <hr><h3>Color Settings</h3>
   <label class="property-label">Background Color</label><input class="color-control" type="color" id="backgroundColor" value="#a9efed">
@@ -208,13 +243,18 @@ function createDoctorEntry(doctor){
 }
 function renderDepartments(){
  leftColumn.innerHTML="";rightColumn.innerHTML="";const groups={};
+ const doctorCount=placedDoctors.size;
+ poster.classList.remove("density-compact","density-ultra");
+ if(doctorCount>=10) poster.classList.add("density-ultra");
+ else if(doctorCount>=7) poster.classList.add("density-compact");
  placedDoctors.forEach(d=>{const key=d.specialist||"অন্যান্য";(groups[key]??=[]).push(d);});
  // Keep department cards grouped and balance the two columns by current estimated height.
  const columns=[{el:leftColumn,height:0},{el:rightColumn,height:0}];
  Object.entries(groups).forEach(([department,doctors])=>{
   const card=createDepartment(department);doctors.forEach(d=>card.appendChild(createDoctorEntry(d)));
   const target=columns[0].height<=columns[1].height?columns[0]:columns[1];target.el.appendChild(card);
-  target.height+=42+doctors.reduce((sum,d)=>sum+Math.max(52,30+(d.degree?d.degree.length/34*12:0)+(d.designation?12:0)+(d.hospital?12:0)),0);
+  const compactFactor=doctorCount>=10?0.52:doctorCount>=7?0.72:1;
+  target.height+=(doctorCount>=10?24:doctorCount>=7?30:42)+doctors.reduce((sum,d)=>sum+Math.max(doctorCount>=10?27:doctorCount>=7?38:52,(30+(d.degree?d.degree.length/34*12:0)+(d.designation?12:0)+(d.hospital?12:0))*compactFactor),0);
  });
  updateFooter();
 }
