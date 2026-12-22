@@ -4,6 +4,29 @@
 
 {% block head %}
 <style>
+/* Li Ador Noirrit font files for Poster Title and Banner */
+@font-face{
+  font-family:'Li Ador Noirrit';
+  src:url('/static/fonts/li-ador-noirrit-regular.ttf') format('truetype');
+  font-style:normal;
+  font-weight:400;
+  font-display:swap;
+}
+@font-face{
+  font-family:'Li Ador Noirrit';
+  src:url('/static/fonts/li-ador-noirrit-semibold.ttf') format('truetype');
+  font-style:normal;
+  font-weight:600;
+  font-display:swap;
+}
+@font-face{
+  font-family:'Li Ador Noirrit';
+  src:url('/static/fonts/li-ador-noirrit-bold.ttf') format('truetype');
+  font-style:normal;
+  font-weight:700 900;
+  font-display:swap;
+}
+
 :root{
  --title-size:30px;--banner-size:24px;--banner-pad:7px;--department-size:21px;
  --doctor-name-size:25px;--doctor-degree-size:17px;--doctor-specialist-size:18px;--doctor-college-size:17px;--doctor-time-size:23px;--footer-caption-size:12px;
@@ -28,9 +51,9 @@ button:hover{background:#06686d}
 .toolbar{width:100%;display:flex;flex-wrap:wrap;gap:7px;margin-bottom:12px}
 #poster{width:min(100%,540px);aspect-ratio:4/5;position:relative;overflow:hidden;display:flex;flex-direction:column;background:var(--poster-bg);color:#111;box-shadow:0 5px 22px #00000025}
 .poster-header{flex-shrink:0;text-align:center;padding:4.5% 4% 3.2%}
-.poster-title{font-size:var(--title-size);line-height:1.22;font-weight:800;color:#151515;overflow-wrap:anywhere;white-space:pre-line}
+.poster-title{font-family:'Li Ador Noirrit','Hind Siliguri',sans-serif;font-size:var(--title-size);line-height:1.22;font-weight:800;color:#151515;overflow-wrap:anywhere;white-space:pre-line}
 .poster-title .tomorrow{color:#ed252b}
-.poster-banner{width:calc(100% - (2 * var(--banner-pad-x, 9px)));box-sizing:border-box;margin:8px auto 0;background:var(--banner-bg);color:#fff;padding:var(--banner-pad) 9px;font-size:var(--banner-size);line-height:1.25;font-weight:700;text-align:center}
+.poster-banner{font-family:'Li Ador Noirrit','Hind Siliguri',sans-serif;width:calc(100% - (2 * var(--banner-pad-x, 9px)));box-sizing:border-box;margin:8px auto 0;background:var(--banner-bg);color:#fff;padding:var(--banner-pad) 9px;font-size:var(--banner-size);line-height:1.25;font-weight:700;text-align:center}
 .poster-body{flex:1;min-height:0;overflow:hidden;padding:2.5% 2.7% 3%}
 .department-grid{height:100%;display:grid;grid-template-columns:minmax(0,1fr) 38px minmax(0,1fr);gap:8px;align-items:stretch}
 .department-column{min-width:0;display:flex;flex-direction:column;gap:12px;align-items:stretch}
