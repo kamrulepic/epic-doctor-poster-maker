@@ -99,17 +99,6 @@ hr{border:0;border-top:1px solid #e3e8ed;margin:14px 0}
 {% block content %}
 <div class="workspace">
  <div class="panel">
-  <hr><h3>Font Size Controls</h3>
-  <label class="property-label">প্রধান শিরোনাম</label><div class="range-row"><input type="range" min="12" max="42" value="30" data-property="--title-size"><span class="range-value">30px</span></div>
-  <label class="property-label">ব্যানার লেখা</label><div class="range-row"><input type="range" min="10" max="34" value="24" data-property="--banner-size"><span class="range-value">24px</span></div>
-  <label class="property-label">বিভাগের নাম</label><div class="range-row"><input type="range" min="10" max="32" value="21" data-property="--department-size"><span class="range-value">21px</span></div>
-  <label class="property-label">ডাক্তারের নাম</label><div class="range-row"><input type="range" min="8" max="38" value="25" data-property="--doctor-name-size"><span class="range-value">25px</span></div>
-  <label class="property-label">ডিগ্রি</label><div class="range-row"><input type="range" min="6" max="26" value="17" data-property="--doctor-degree-size"><span class="range-value">17px</span></div>
-  <label class="property-label">বিশেষজ্ঞ (Bold)</label><div class="range-row"><input type="range" min="6" max="28" value="18" data-property="--doctor-specialist-size"><span class="range-value">18px</span></div>
-  <label class="property-label">কলেজ / হাসপাতাল</label><div class="range-row"><input type="range" min="6" max="26" value="17" data-property="--doctor-college-size"><span class="range-value">17px</span></div>
-  <label class="property-label">চেম্বারের সময়</label><div class="range-row"><input type="range" min="7" max="32" value="23" data-property="--doctor-time-size"><span class="range-value">23px</span></div>
-  <label class="property-label">Appointment নম্বর</label><div class="range-row"><input type="range" min="10" max="38" value="25" data-property="--footer-phone-size"><span class="range-value">25px</span></div>
-  <hr>
   <h3>Doctor Library</h3>
   <input id="doctorSearch" placeholder="Search Doctor...">
   <select id="departmentFilter"><option value="">All Departments</option>{% for department in departments %}<option value="{{ department.department_name|lower }}">{{ department.department_name }}</option>{% endfor %}</select>
@@ -143,6 +132,17 @@ hr{border:0;border-top:1px solid #e3e8ed;margin:14px 0}
  </div>
  <div class="panel">
   <h3>Design Properties</h3>
+  <hr><h3>Font Size Controls</h3>
+  <label class="property-label">প্রধান শিরোনাম</label><div class="range-row"><input type="range" min="12" max="42" value="30" data-property="--title-size"><span class="range-value">30px</span></div>
+  <label class="property-label">ব্যানার লেখা</label><div class="range-row"><input type="range" min="10" max="34" value="24" data-property="--banner-size"><span class="range-value">24px</span></div>
+  <label class="property-label">বিভাগের নাম</label><div class="range-row"><input type="range" min="10" max="32" value="21" data-property="--department-size"><span class="range-value">21px</span></div>
+  <label class="property-label">ডাক্তারের নাম</label><div class="range-row"><input type="range" min="8" max="38" value="25" data-property="--doctor-name-size"><span class="range-value">25px</span></div>
+  <label class="property-label">ডিগ্রি</label><div class="range-row"><input type="range" min="6" max="26" value="17" data-property="--doctor-degree-size"><span class="range-value">17px</span></div>
+  <label class="property-label">বিশেষজ্ঞ (Bold)</label><div class="range-row"><input type="range" min="6" max="28" value="18" data-property="--doctor-specialist-size"><span class="range-value">18px</span></div>
+  <label class="property-label">কলেজ / হাসপাতাল</label><div class="range-row"><input type="range" min="6" max="26" value="17" data-property="--doctor-college-size"><span class="range-value">17px</span></div>
+  <label class="property-label">চেম্বারের সময়</label><div class="range-row"><input type="range" min="7" max="32" value="23" data-property="--doctor-time-size"><span class="range-value">23px</span></div>
+  <label class="property-label">Appointment নম্বর</label><div class="range-row"><input type="range" min="10" max="38" value="25" data-property="--footer-phone-size"><span class="range-value">25px</span></div>
+  <hr>
   <label class="property-label">Poster Title (নতুন লাইনের জন্য Enter চাপুন)</label><textarea id="titleInput" rows="3" style="width:100%;padding:8px;border:1px solid #d4dce5;border-radius:6px">এপিক আন্দারকিল্লা শাখায়&#10;আগামীকাল শুক্রবার</textarea>
   <label class="property-label">Banner Text</label><input id="bannerInput" value="যে সকল বিশেষজ্ঞ চিকিৎসকগণ চেম্বার করবেন">
   <label class="property-label">Banner Background Height</label><div class="range-row"><input type="range" min="2" max="30" value="7" data-property="--banner-pad"><span class="range-value">7px</span></div><label class="property-label">Banner Left / Right Padding</label><div class="range-row"><input type="range" min="0" max="70" value="9" data-property="--banner-pad-x"><span class="range-value">9px</span></div>
