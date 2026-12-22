@@ -1,141 +1,182 @@
 
-<!DOCTYPE html>
-<html lang="en">
-<head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Department List | Epic Doctor Poster Maker</title>
+{% extends "base.html" %}
 
-    <style>
-        * { box-sizing: border-box; }
+{% block title %}Department List | Epic Doctor Poster Maker{% endblock %}
 
-        body {
-            margin: 0;
-            padding: 25px 15px;
-            background: #f1f5f9;
-            font-family: Arial, sans-serif;
-            color: #1e293b;
-        }
+{% block content %}
 
-        .container {
-            max-width: 950px;
-            margin: auto;
-            background: white;
-            padding: 25px;
-            border-radius: 12px;
-            box-shadow: 0 5px 25px rgba(0,0,0,.06);
-        }
+<style>
+.container{
+ max-width:950px;
+ margin:30px auto;
+ padding:25px;
+ background:white;
+ border-radius:12px;
+ box-shadow:0 5px 25px rgba(0,0,0,.06);
+}
 
-        .header {
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            gap: 15px;
-            flex-wrap: wrap;
-            margin-bottom: 25px;
-        }
+.header{
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ gap:15px;
+ flex-wrap:wrap;
+ margin-bottom:25px;
+}
 
-        h1 { color: #123b68; margin: 0; }
+h1{
+ color:#123b68;
+ margin:0;
+}
 
-        .add-btn {
-            background: #123b68;
-            color: white;
-            padding: 12px 18px;
-            text-decoration: none;
-            border-radius: 7px;
-        }
+.add-btn{
+ background:#123b68;
+ color:white;
+ padding:12px 18px;
+ text-decoration:none;
+ border-radius:7px;
+}
 
-        table {
-            width: 100%;
-            border-collapse: collapse;
-        }
+.add-btn:hover{
+ background:#087f83;
+}
 
-        th, td {
-            padding: 14px 12px;
-            text-align: left;
-            border-bottom: 1px solid #e2e8f0;
-            font-size: 14px;
-        }
+.table-wrap{
+ width:100%;
+ overflow-x:auto;
+}
 
-        th {
-            background: #f8fafc;
-            color: #475569;
-        }
+table{
+ width:100%;
+ border-collapse:collapse;
+ min-width:550px;
+}
 
-        .empty {
-            text-align: center;
-            padding: 40px;
-            color: #64748b;
-        }
+th,td{
+ padding:14px 12px;
+ text-align:left;
+ border-bottom:1px solid #e2e8f0;
+ font-size:14px;
+}
 
-        .back {
-            display: inline-block;
-            margin-top: 20px;
-            color: #2563eb;
-            text-decoration: none;
-        }
+th{
+ background:#f8fafc;
+ color:#475569;
+}
 
-        @media(max-width: 600px) {
-            .container { padding: 15px; }
-        }
-    </style>
-</head>
+tr:hover{
+ background:#f8fafc;
+}
 
-<body>
+.empty{
+ text-align:center;
+ padding:40px;
+ color:#64748b;
+}
 
-<div class="container">
+.status-active{
+ color:#15803d;
+ font-weight:bold;
+}
 
-    <div class="header">
-        <h1>Department Master List</h1>
+.status-inactive{
+ color:#dc2626;
+ font-weight:bold;
+}
 
-        <a href="/departments/add" class="add-btn">
-            + Add New Department
-        </a>
-    </div>
+.back{
+ display:inline-block;
+ margin-top:20px;
+ color:#2563eb;
+ text-decoration:none;
+}
 
-    <table>
-        <thead>
-            <tr>
-                <th>SL</th>
-                <th>Department Name</th>
-                <th>Description</th>
-                <th>Status</th>
-            </tr>
-        </thead>
+.back:hover{
+ text-decoration:underline;
+}
 
-        <tbody>
+@media(max-width:600px){
+ .container{
+  padding:15px;
+  margin:15px 10px;
+ }
 
-            {% for department in departments %}
+ .header{
+  align-items:flex-start;
+  flex-direction:column;
+ }
 
-            <tr>
-                <td>{{ loop.index }}</td>
-                <td><strong>{{ department.department_name }}</strong></td>
-                <td>{{ department.description or '-' }}</td>
-                <td>
-                    {% if department.is_active %}
-                        <span style="color:#15803d;font-weight:bold;">Active</span>
-                    {% else %}
-                        <span style="color:#dc2626;">Inactive</span>
-                    {% endif %}
-                </td>
-            </tr>
+ h1{
+  font-size:23px;
+ }
+}
+</style>
 
-            {% else %}
+<main class="container">
 
-            <tr>
-                <td colspan="4" class="empty">
-                    No departments found.
-                </td>
-            </tr>
+ <div class="header">
 
-            {% endfor %}
+  <h1>Department Master List</h1>
 
-        </tbody>
-    </table>
+  <a href="/departments/add" class="add-btn">
+   + Add New Department
+  </a>
 
-    <a href="/" class="back">← Back to Dashboard</a>
+ </div>
 
-</div>
+ <div class="table-wrap">
 
-</body>
-</html>
+  <table>
+
+   <thead>
+    <tr>
+     <th>SL</th>
+     <th>Department Name</th>
+     <th>Description</th>
+     <th>Status</th>
+    </tr>
+   </thead>
+
+   <tbody>
+
+    {% for department in departments %}
+
+    <tr>
+     <td>{{ loop.index }}</td>
+
+     <td>
+      <strong>{{ department.department_name }}</strong>
+     </td>
+
+     <td>{{ department.description or '-' }}</td>
+
+     <td>
+      {% if department.is_active %}
+       <span class="status-active">Active</span>
+      {% else %}
+       <span class="status-inactive">Inactive</span>
+      {% endif %}
+     </td>
+    </tr>
+
+    {% else %}
+
+    <tr>
+     <td colspan="4" class="empty">
+      No departments found.
+     </td>
+    </tr>
+
+    {% endfor %}
+
+   </tbody>
+
+  </table>
+
+ </div>
+
+ <a href="/" class="back">← Back to Dashboard</a>
+
+</main>
+
+{% endblock %}
