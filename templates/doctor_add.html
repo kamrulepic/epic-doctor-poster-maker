@@ -1,17 +1,14 @@
-<!DOCTYPE html>
-<html lang="en">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Add New Doctor | Epic Doctor Poster Maker</title>
-<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+
+{% extends "base.html" %}
+
+{% block title %}Add New Doctor | Epic Doctor Poster Maker{% endblock %}
+
+{% block content %}
+
 <style>
 :root{--navy:#173b70;--teal:#087f83;--bg:#f3f6fa;--ink:#243447;--muted:#687789}
 *{box-sizing:border-box}
 body{margin:0;background:var(--bg);color:var(--ink);font-family:Inter,'Hind Siliguri',sans-serif}
-.topbar{background:var(--navy);color:#fff;padding:16px 22px;display:flex;justify-content:space-between;align-items:center;gap:12px}
-.brand{font-weight:800;letter-spacing:.2px}
-.topbar a{color:#fff;text-decoration:none;font-weight:600}
 .wrap{max-width:850px;margin:34px auto;padding:0 18px}
 .card{background:#fff;border:1px solid #e2e8f0;border-radius:16px;box-shadow:0 8px 28px #18395f12;overflow:hidden}
 .card-head{padding:25px 28px 18px;border-bottom:1px solid #edf1f5}
@@ -33,81 +30,103 @@ textarea{resize:vertical;min-height:88px;line-height:1.55}
 button{border:0;border-radius:9px;padding:12px 22px;background:var(--teal);color:#fff;font-size:15px;font-weight:700;cursor:pointer}
 button:hover{background:#06696d}
 .back{color:var(--navy);text-decoration:none;font-weight:700;padding:10px 4px}
-@media(max-width:620px){.wrap{margin:18px auto;padding:0 12px}.card-head{padding:21px 19px 15px}form{padding:20px 19px 23px}.grid{grid-template-columns:1fr;gap:15px}.field.full{grid-column:auto}.success{margin:16px 19px 0}.topbar{padding:14px 16px}.brand{font-size:14px}}
+@media(max-width:620px){.wrap{margin:18px auto;padding:0 12px}.card-head{padding:21px 19px 15px}form{padding:20px 19px 23px}.grid{grid-template-columns:1fr;gap:15px}.field.full{grid-column:auto}.success{margin:16px 19px 0}}
 </style>
-</head>
-<body>
-<header class="topbar">
- <div class="brand">EPIC DOCTOR CHAMBER MANAGEMENT</div>
- <a href="/">← Dashboard</a>
-</header>
+
 <main class="wrap">
  <section class="card">
+
   <div class="card-head">
    <h1>Add New Doctor</h1>
    <p class="subtitle">Enter doctor information below.</p>
   </div>
+
   {% if saved %}
   <div class="success" id="successMessage" role="status">
    <span class="check">✓</span>
    <span>Doctor saved successfully!</span>
   </div>
   {% endif %}
+
   <form method="POST" action="{{ url_for('add_doctor') }}">
+
    <div class="grid">
+
     <div class="field full">
      <label for="doctor_name">Doctor Name *</label>
      <input id="doctor_name" name="doctor_name" type="text" placeholder="Enter doctor name" required autofocus>
     </div>
+
     <div class="field">
      <label for="degree">Degree</label>
      <textarea id="degree" name="degree" rows="3" placeholder="Enter degree (2–3 lines or more)"></textarea>
      <span class="hint">Degree একাধিক লাইনে লিখতে পারবেন। প্রয়োজন অনুযায়ী ফিল্ডটি বড় হবে।</span>
     </div>
+
     <div class="field">
      <label for="specialist">Specialist Department</label>
      <input id="specialist" name="specialist" type="text" placeholder="Medicine, Cardiology">
     </div>
+
     <div class="field full">
      <label for="designation">Designation</label>
      <textarea id="designation" name="designation" rows="3" placeholder="Enter designation (you can write 2–3 lines)"></textarea>
      <span class="hint">একাধিক লাইন লিখতে পারবেন। প্রয়োজন অনুযায়ী ফিল্ডটি বড় হবে।</span>
     </div>
+
     <div class="field full">
      <label for="hospital_name">Hospital Name</label>
      <input id="hospital_name" name="hospital_name" type="text" placeholder="Enter hospital or medical college name">
     </div>
+
     <div class="field full">
      <label for="chamber_address">Chamber Address</label>
      <textarea id="chamber_address" name="chamber_address" rows="2" placeholder="Enter chamber address"></textarea>
     </div>
+
     <div class="field">
      <label for="mobile">Mobile Number</label>
      <input id="mobile" name="mobile" type="tel" placeholder="01XXXXXXXXX">
     </div>
+
     <div class="field">
      <label for="email">Email Address</label>
      <input id="email" name="email" type="email" placeholder="doctor@example.com">
     </div>
+
    </div>
+
    <div class="actions">
     <button type="submit">Save Doctor</button>
     <a class="back" href="/doctors">View Doctor List →</a>
    </div>
+
   </form>
  </section>
 </main>
+
 <script>
-function autoGrow(field){field.style.height='auto';field.style.height=Math.max(88,field.scrollHeight)+'px'}
+function autoGrow(field){
+ field.style.height='auto';
+ field.style.height=Math.max(88,field.scrollHeight)+'px';
+}
+
 ['degree','designation'].forEach(id=>{
  const field=document.getElementById(id);
  field.addEventListener('input',()=>autoGrow(field));
  autoGrow(field);
 });
+
 const success=document.getElementById('successMessage');
+
 if(success){
- setTimeout(()=>{success.style.transition='opacity .35s, transform .35s';success.style.opacity='0';success.style.transform='translateY(-6px)';setTimeout(()=>success.remove(),400)},4500);
+ setTimeout(()=>{
+  success.style.transition='opacity .35s, transform .35s';
+  success.style.opacity='0';
+  success.style.transform='translateY(-6px)';
+  setTimeout(()=>success.remove(),400);
+ },4500);
 }
 </script>
-</body>
-</html>
+
+{% endblock %}
