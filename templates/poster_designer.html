@@ -1,12 +1,8 @@
-<!DOCTYPE html>
-<html lang="bn">
-<head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Epic Poster Designer</title>
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Hind+Siliguri:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+{% extends "base.html" %}
+
+{% block title %}Epic Poster Designer{% endblock %}
+
+{% block head %}
 <style>
 :root{
  --title-size:30px;--banner-size:24px;--banner-pad:7px;--department-size:21px;
@@ -55,7 +51,8 @@ button:hover{background:#06686d}
 .poster-footer{flex-shrink:0;min-height:10.5%;background:var(--footer-bg);display:flex;justify-content:space-between;align-items:center;padding:7px 3.5%;gap:8px}
 .footer-logo{font-family:Arial,sans-serif;font-size:var(--footer-logo-size);font-weight:bold;color:#444;white-space:nowrap;letter-spacing:-1px;line-height:1.1;max-width:48%;overflow:hidden}
 .footer-logo .epic-e{color:#e5393f}.footer-logo .epic-green{color:#07834e}
-.footer-logo img{width:var(--footer-logo-size);max-width:100%;height:auto;max-height:220px;object-fit:contain;display:block}\n.footer-contact{text-align:right;font-size:var(--footer-caption-size);font-weight:600;white-space:normal}.appointment-caption{display:flex;align-items:center;justify-content:flex-end;gap:5px}.appointment-icon{font-size:1.2em;line-height:1}
+.footer-logo img{width:var(--footer-logo-size);max-width:100%;height:auto;max-height:220px;object-fit:contain;display:block}
+.footer-contact{text-align:right;font-size:var(--footer-caption-size);font-weight:600;white-space:normal}.appointment-caption{display:flex;align-items:center;justify-content:flex-end;gap:5px}.appointment-icon{font-size:1.2em;line-height:1}
 .footer-contact strong{display:block;font-size:var(--footer-phone-size);line-height:1.15}
 .property-label{display:block;margin:11px 0 3px;font-size:13px;font-weight:700}
 .range-row{display:flex;align-items:center;gap:7px}
@@ -75,8 +72,9 @@ hr{border:0;border-top:1px solid #e3e8ed;margin:14px 0}
  #poster{width:1080px;height:1350px;max-width:none;aspect-ratio:auto;box-shadow:none;print-color-adjust:exact;-webkit-print-color-adjust:exact}
 }
 </style>
-</head>
-<body>
+{% endblock %}
+
+{% block content %}
 <div class="topbar"><strong>EPIC POSTER DESIGNER</strong><a href="/">← Dashboard</a></div>
 <div class="workspace">
  <div class="panel">
@@ -146,6 +144,9 @@ hr{border:0;border-top:1px solid #e3e8ed;margin:14px 0}
   <p id="selectedInfo">কোনো Doctor Select করা হয়নি।</p>
  </div>
 </div>
+{% endblock %}
+
+{% block scripts %}
 <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
 <script>
@@ -608,5 +609,4 @@ function downloadPosterJPG(){return runPosterExport("jpg");}
 function downloadPosterPDF(){return runPosterExport("pdf");}
 
 </script>
-</body>
-</html>
+{% endblock %}
