@@ -61,7 +61,7 @@ button:hover{background:#06686d}
 .vertical-label{writing-mode:vertical-rl;transform:rotate(180deg);color:var(--vertical-color);opacity:.88;font-size:var(--vertical-size);font-weight:800;white-space:nowrap;letter-spacing:1px}
 .department-card{background:#fff;border-radius:18px;padding:10px 9px;box-shadow:0 3px 8px #0000000c;min-width:0;break-inside:avoid}
 .department-heading{display:flex;align-items:center;gap:6px;padding-bottom:5px;border-bottom:1px solid #238d99;margin-bottom:5px;font-size:var(--department-size);font-weight:700;color:#111;line-height:1.25;overflow-wrap:anywhere}
-.department-icon{font-size:1.25em;flex-shrink:0;color:#111}
+.department-icon{font-size:1.25em;flex-shrink:0;color:#111;display:inline-flex;align-items:center;justify-content:center;width:1.35em;height:1.35em}.department-icon svg{width:100%;height:100%;display:block;fill:none;stroke:currentColor;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .doctor-entry{display:grid;grid-template-columns:minmax(0,1fr) minmax(85px,34%);gap:8px;padding:8px 1px;border-bottom:1px solid #72aeb0;cursor:pointer;min-width:0}
 .doctor-entry:last-child{border-bottom:0}
 .doctor-info{min-width:0}
@@ -214,20 +214,71 @@ hr{border:0;border-top:1px solid #e3e8ed;margin:14px 0}
 const doctorCards=[...document.querySelectorAll(".doctor-card")];
 const leftColumn=document.getElementById("columnLeft"),rightColumn=document.getElementById("columnRight");
 const placedDoctors=new Map();let selectedElement=null;const departmentMap={};
-const departmentIcons=[["হৃদরোগ","♡"],["কার্ডিও","♡"],["নাক","♧"],["কান","♧"],["গলা","♧"],["অর্থোপেডিক","♧"],["হাড়","♧"],["প্রসূতি","♙"],["স্ত্রী","♙"],["ডায়াবেটিস","♧"],["চর্ম","♧"],["চক্ষু","◉"],["মেডিসিন","✚"],["শিশু","♧"],["সার্জারি","✚"]];
+const departmentIcons=[
+ ["হৃদরোগ",'M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z'],
+ ["কার্ডিও",'M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1.1-1.1a5.5 5.5 0 0 0-7.8 7.8l1.1 1.1L12 21l7.8-7.5 1.1-1.1a5.5 5.5 0 0 0-.1-7.8Z'],
+ ["নিউরো",'M12 3a3 3 0 0 0-5.8 1.1A3.5 3.5 0 0 0 4 10a3.5 3.5 0 0 0 1 6.5A3.5 3.5 0 0 0 9 20h3V3Zm0 0a3 3 0 0 1 5.8 1.1A3.5 3.5 0 0 1 20 10a3.5 3.5 0 0 1-1 6.5A3.5 3.5 0 0 1 15 20h-3'],
+ ["মস্তিষ্ক",'M12 3a3 3 0 0 0-5.8 1.1A3.5 3.5 0 0 0 4 10a3.5 3.5 0 0 0 1 6.5A3.5 3.5 0 0 0 9 20h3V3Zm0 0a3 3 0 0 1 5.8 1.1A3.5 3.5 0 0 1 20 10a3.5 3.5 0 0 1-1 6.5A3.5 3.5 0 0 1 15 20h-3'],
+ ["শিশু",'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm-7 9a7 7 0 0 1 14 0M5 8H2m20 0h-3'],
+ ["পেডিয়াট্রিক",'M12 12a4 4 0 1 0 0-8 4 4 0 0 0 0 8Zm-7 9a7 7 0 0 1 14 0'],
+ ["অর্থোপেডিক",'M7 3a3 3 0 0 0-4 4l4 4-1 2 5 5 2-1 4 4a3 3 0 0 0 4-4l-4-4 1-2-5-5-2 1-4-4Z'],
+ ["হাড়",'M7 3a3 3 0 0 0-4 4l4 4-1 2 5 5 2-1 4 4a3 3 0 0 0 4-4l-4-4 1-2-5-5-2 1-4-4Z'],
+ ["ডায়াবেটিস",'M8 3h8v4H8zM10 7v5l-3 5a3 3 0 0 0 3 4h4a3 3 0 0 0 3-4l-3-5V7M9 16h6'],
+ ["হরমোন",'M8 3h8v4H8zM10 7v5l-3 5a3 3 0 0 0 3 4h4a3 3 0 0 0 3-4l-3-5V7'],
+ ["চক্ষু",'M2 12s3.5-6 10-6 10 6 10 6-3.5 6-10 6-10-6-10-6Zm10-3a3 3 0 1 0 0 6 3 3 0 0 0 0-6Z'],
+ ["চর্ম",'M12 3a9 9 0 1 0 0 18 9 9 0 0 0 0-18Zm-3 6h.01M15 9h.01M8 14c2 3 6 3 8 0'],
+ ["প্রসূতি",'M12 3a4 4 0 1 0 0 8 4 4 0 0 0 0-8Zm-6 18a6 6 0 0 1 12 0M12 11v7m-3-3h6'],
+ ["স্ত্রী",'M12 3a4 4 0 1 0 0 8 4 4 0 0 0 0-8Zm0 8v10m-4-4h8'],
+ ["সার্জারি",'M4 20 17 7m-2-2 4 4M3 21l4-1-3-3-1 4Zm12-16 2-2 5 5-2 2'],
+ ["মেডিসিন",'M7 4a4 4 0 0 0-4 4v8a4 4 0 0 0 4 4h10a4 4 0 0 0 4-4V8a4 4 0 0 0-4-4H7Zm-4 8h18'],
+ ["নাক কান গলা",'M12 3c-3 0-5 2-5 5v3a5 5 0 0 0 10 0V8c0-3-2-5-5-5Zm-5 9-2 3m12-3 2 3'],
+ ["কান",'M12 3a7 7 0 0 0-7 7v3a3 3 0 0 0 6 0v-1a2 2 0 0 1 2-2 3 3 0 0 0 0-6'],
+ ["দাঁত",'M7 3c-3 0-4 2-4 5 0 5 3 13 5 13 2 0 2-6 4-6s2 6 4 6 5-8 5-13c0-3-1-5-4-5-2 0-3 1-5 1S9 3 7 3Z'],
+ ["কিডনি",'M9 4C4 2 2 7 3 12c1 5 5 8 8 5V8c0-2-1-3-2-4Zm6 0c5-2 7 3 6 8-1 5-5 8-8 5V8c0-2 1-3 2-4Z'],
+ ["গ্যাস্ট্রো",'M12 3v6c0 2-2 2-3 2-2 0-3 2-3 4 0 4 3 6 6 6s6-2 6-6V9c0-2-1-3-3-3h-3'],
+ ["ফুসফুস",'M12 3v8m0 0c-3-5-6-4-7 1l-2 7c3 3 7 1 9-3m0-5c3-5 6-4 7 1l2 7c-3 3-7 1-9-3'],
+ ["বক্ষ",'M12 3v8m0 0c-3-5-6-4-7 1l-2 7c3 3 7 1 9-3m0-5c3-5 6-4 7 1l2 7c-3 3-7 1-9-3']
+];
 function getDoctorData(card){let schedule=[];try{schedule=JSON.parse(card.dataset.schedule||"[]")}catch(e){}return{id:String(card.dataset.id),name:card.dataset.name,degree:card.dataset.degree,specialist:card.dataset.specialist||"অন্যান্য",designation:card.dataset.designation,hospital:card.dataset.hospital,schedule};}
-function departmentIcon(name){const found=departmentIcons.find(item=>name.includes(item[0]));return found?found[1]:"✚";}
+// নতুন Department-এর নাম দেখে স্বয়ংক্রিয়ভাবে প্রাসঙ্গিক medical icon নির্বাচন
+const departmentIconAliases=[
+ {keys:["হৃদরোগ","কার্ডিও","কার্ডিয়াক","হার্ট","heart","cardio"],icon:0},
+ {keys:["নিউরো","মস্তিষ্ক","স্নায়ু","ব্রেইন","brain","neuro"],icon:2},
+ {keys:["শিশু","পেডিয়াট্রিক","নবজাতক","নিওনেট","baby","child","paediatric","pediatric"],icon:4},
+ {keys:["অর্থোপেডিক","হাড়","জয়েন্ট","অস্থি","মাস্কুলো","orthopedic","orthopaedic","bone"],icon:6},
+ {keys:["ডায়াবেটিস","হরমোন","এন্ডোক্রাইন","থাইরয়েড","diabetes","endocrine","hormone","thyroid"],icon:8},
+ {keys:["চক্ষু","চোখ","আই","অপথাল","ophthalm","eye"],icon:10},
+ {keys:["চর্ম","ত্বক","স্কিন","ডার্মাট","skin","dermat"],icon:11},
+ {keys:["প্রসূতি","স্ত্রী","গাইনি","গাইনী","মাতৃ","অবস","গাইনোকলজি","মহিলা","গর্ভ","gyne","gynae","obstet","women"],icon:12},
+ {keys:["সার্জারি","সার্জন","অপারেশন","শল্য","surgery","surgeon"],icon:14},
+ {keys:["মেডিসিন","মেডিসিন","জেনারেল ফিজিশিয়ান","ইন্টারনাল","general medicine","internal medicine","medicine","physician"],icon:15},
+ {keys:["নাক কান গলা","নাক-কান-গলা","ইএনটি","কান","নাক","গলা","ent","oto","ear","nose","throat"],icon:16},
+ {keys:["দাঁত","ডেন্টাল","দন্ত","ডেন্টিস্ট","tooth","dental","dentist"],icon:18},
+ {keys:["কিডনি","নেফ্রো","মূত্র","ইউরোলজি","প্রস্রাব","kidney","nephro","urolog"],icon:19},
+ {keys:["গ্যাস্ট্রো","পাকস্থলী","লিভার","পরিপাক","হজম","হেপাটো","gastro","hepato","liver","digestive"],icon:20},
+ {keys:["ফুসফুস","বক্ষ","শ্বাস","রেসপিরেটরি","চেস্ট","ব্রংকো","pulmonary","respiratory","chest","lung"],icon:21}
+];
+function departmentIcon(name){
+ const normalized=String(name||"").toLocaleLowerCase().replace(/[–—_]/g,"-").trim();
+ let match=null;
+ for(const group of departmentIconAliases){
+  if(group.keys.some(keyword=>normalized.includes(keyword.toLocaleLowerCase()))){match=departmentIcons[group.icon];break;}
+ }
+ // পরিচিত বিভাগের নাম না মিললেও একটি পরিচ্ছন্ন medical cross icon দেখাবে
+ const path=match?match[1]:"M10 2h4v7h7v4h-7v9h-4v-9H3V9h7z";
+ return `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="${path}"/></svg>`;
+}
 function editDepartmentTitle(sourceName){
  const current=getDepartmentDisplay(sourceName);
  const nextName=prompt("পোস্টারে বিভাগের যে নাম দেখাতে চান তা লিখুন:",current.name||sourceName);
  if(nextName===null)return;
- const nextIcon=prompt("বিভাগের Icon / চিহ্ন লিখুন (যেমন ✚, ♡, ◉):",current.icon||departmentIcon(sourceName));
+ const nextIcon=prompt("নিজস্ব Icon / চিহ্ন দিতে চাইলে লিখুন। স্বয়ংক্রিয় বিভাগের Icon রাখতে ফাঁকা রাখুন:","");
  if(nextIcon===null)return;
  departmentMap[sourceName]={name:nextName.trim()||sourceName,icon:nextIcon.trim()||departmentIcon(sourceName)};
  try{localStorage.setItem("epicPosterDepartmentMap",JSON.stringify(departmentMap));}catch(e){console.warn("Department mapping could not be saved",e);}
  renderDepartments();
 }
-function createDepartment(name){const display=getDepartmentDisplay(name);const shownName=display.name||name;const card=document.createElement("div");card.className="department-card";const heading=document.createElement("div");heading.className="department-heading";heading.style.cursor="pointer";heading.title="বিভাগের নাম ও Icon পরিবর্তন করতে ক্লিক করুন";const icon=document.createElement("span");icon.className="department-icon";icon.textContent=display.icon||departmentIcon(name);const title=document.createElement("span");title.textContent=shownName;heading.append(icon,title);heading.addEventListener("click",e=>{e.stopPropagation();editDepartmentTitle(name);});card.appendChild(heading);return card;}
+function createDepartment(name){const display=getDepartmentDisplay(name);const shownName=display.name||name;const card=document.createElement("div");card.className="department-card";const heading=document.createElement("div");heading.className="department-heading";heading.style.cursor="pointer";heading.title="বিভাগের নাম ও Icon পরিবর্তন করতে ক্লিক করুন";const icon=document.createElement("span");icon.className="department-icon";const iconValue=display.icon||departmentIcon(name);if(String(iconValue).trim().startsWith("<svg")){icon.innerHTML=iconValue;}else{icon.textContent=iconValue;}const title=document.createElement("span");title.textContent=shownName;heading.append(icon,title);heading.addEventListener("click",e=>{e.stopPropagation();editDepartmentTitle(name);});card.appendChild(heading);return card;}
 function formatBanglaTime(value){
  if(!value)return "";
  const m=String(value).match(/^(\d{1,2}):(\d{2})$/);if(!m)return value;
@@ -333,6 +384,16 @@ function getDepartmentDisplay(name){
 try{
   Object.assign(departmentMap, JSON.parse(localStorage.getItem("epicPosterDepartmentMap") || "{}"));
 }catch(e){ console.warn("Saved department titles could not be loaded",e); }
+// পুরোনো স্বয়ংক্রিয় চিহ্নগুলোকে নতুন বিভাগভিত্তিক SVG আইকনে আপডেট
+try{
+ const legacyIcons=["♡","♧","♙","◉","✚"];
+ Object.keys(departmentMap).forEach(key=>{
+  if(departmentMap[key] && (legacyIcons.includes(departmentMap[key].icon) || !departmentMap[key].icon)){
+   departmentMap[key].icon=departmentIcon(key);
+  }
+ });
+ localStorage.setItem("epicPosterDepartmentMap",JSON.stringify(departmentMap));
+}catch(e){console.warn("Department icon update skipped",e);}
 
 updateTitle();
 
