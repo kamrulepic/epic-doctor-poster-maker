@@ -239,20 +239,7 @@ const departmentIcons=[
  ["ফুসফুস",'M12 3v8m0 0c-3-5-6-4-7 1l-2 7c3 3 7 1 9-3m0-5c3-5 6-4 7 1l2 7c-3 3-7 1-9-3'],
  ["বক্ষ",'M12 3v8m0 0c-3-5-6-4-7 1l-2 7c3 3 7 1 9-3m0-5c3-5 6-4 7 1l2 7c-3 3-7 1-9-3']
 ];
-function getDoctorData(card){
- let schedule=[];try{schedule=JSON.parse(card.dataset.schedule||"[]")}catch(e){}
- const name=String(card.dataset.name||"");
- // পোস্টারে দেখানো ডাঃ পার্থ ভট্টাচার্যের সময় ৬:০০টা–৭:৩০টা
- if(name.includes("পার্থ") && schedule.length){
-  schedule=schedule.map(item=>{
-   const start=String(item.start||"").trim();
-   const end=String(item.end||"").trim();
-   if(start==="18:00" && end==="19:00") return {...item,end:"19:30"};
-   return item;
-  });
- }
- return{id:String(card.dataset.id),name,degree:card.dataset.degree,specialist:card.dataset.specialist||"অন্যান্য",designation:card.dataset.designation,hospital:card.dataset.hospital,schedule};
-}
+function getDoctorData(card){let schedule=[];try{schedule=JSON.parse(card.dataset.schedule||"[]")}catch(e){}return{id:String(card.dataset.id),name:card.dataset.name,degree:card.dataset.degree,specialist:card.dataset.specialist||"অন্যান্য",designation:card.dataset.designation,hospital:card.dataset.hospital,schedule};}
 // নতুন Department-এর নাম দেখে স্বয়ংক্রিয়ভাবে প্রাসঙ্গিক medical icon নির্বাচন
 const departmentIconAliases=[
  {keys:["হৃদরোগ","কার্ডিও","কার্ডিয়াক","হার্ট","heart","cardio"],icon:0},
@@ -295,7 +282,7 @@ function createDepartment(name){const display=getDepartmentDisplay(name);const s
 function formatBanglaTime(value){
  if(!value)return "";
  const m=String(value).match(/^(\d{1,2}):(\d{2})$/);if(!m)return value;
- const h=Number(m[1]),min=m[2],period=h<4||h>=20?"রাত":h<12?"সকাল":h<16?"দুপুর":h<20?"সন্ধ্যা":"রাত";
+ const h=Number(m[1]),min=m[2],period=h<4||h>=20?"রাত":h<12?"সকাল":h<16?"দুপুর":"বিকাল";
  const h12=h%12||12,digits="০১২৩৪৫৬৭৮৯",bn=n=>String(n).replace(/\d/g,d=>digits[d]);
  return `${period} ${bn(String(h12).padStart(2,"0"))}:${bn(min)}টা`;
 }
@@ -311,7 +298,7 @@ function editDoctorSchedule(doctor){
 function createDoctorEntry(doctor){
  const entry=document.createElement("div");entry.className="doctor-entry";entry.dataset.id=doctor.id;
  const info=document.createElement("div");info.className="doctor-info";
- const name=document.createElement("div");name.className="doctor-name";name.textContent="ডাঃ "+String(doctor.name||"").replace(/^(?:\s*ডাঃ\s*)+/u,"").trim();info.appendChild(name);
+ const name=document.createElement("div");name.className="doctor-name";name.textContent="ডাঃ "+doctor.name;info.appendChild(name);
  if(doctor.degree){const degree=document.createElement("div");degree.className="doctor-degree";degree.textContent=doctor.degree;info.appendChild(degree);}
  const specialistText=doctor.designation||doctor.specialist;
  if(specialistText){const specialist=document.createElement("div");specialist.className="doctor-specialist";specialist.textContent=specialistText;info.appendChild(specialist);}
@@ -416,13 +403,17 @@ const savedPosterTitleInput = document.getElementById("savedPosterTitle");
 const savePosterStatus = document.getElementById("savePosterStatus");
 let editingSavedPosterId = null;
 let savedLogoDataUrl = null;
+let autoSaveTimer = null;
+let autoSaveInProgress = false;
+let autoSavePending = false;
+let isRestoringPoster = false;
 
 function localISODate(){
   const d = new Date();
   return `${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,"0")}-${String(d.getDate()).padStart(2,"0")}`;
 }
 posterDateInput.value = localISODate();
-document.getElementById("historyDateFilter").value = localISODate();
+document.getElementById("historyDateFilter").value = "";
 
 // Override title rendering so Enter/newline is retained in the poster.
 function updateTitle(){
@@ -471,6 +462,7 @@ function collectPosterDesign(){
 
 function restorePosterDesign(data){
   if(!data || typeof data !== "object") throw new Error("পোস্টারের Design Data পাওয়া যায়নি।");
+  isRestoringPoster = true;
   placedDoctors.clear();
   (data.doctors || []).forEach(d => placedDoctors.set(String(d.id), d));
   Object.keys(departmentMap).forEach(k => delete departmentMap[k]);
@@ -534,27 +526,59 @@ function restorePosterDesign(data){
     el.style.cssText = "padding:5px;color:#075c6a;font-weight:bold";
     document.querySelector(".poster-body").appendChild(el);
   });
+  isRestoringPoster = false;
 }
 
-async function savePoster(){
+function schedulePosterAutoSave(){
+  if(isRestoringPoster) return;
+  clearTimeout(autoSaveTimer);
+  savePosterStatus.textContent = "পরিবর্তন হয়েছে — স্বয়ংক্রিয়ভাবে সেভ হবে...";
+  autoSaveTimer = setTimeout(() => savePoster(true), 1200);
+}
+
+async function savePoster(isAutoSave = false){
+  if(isRestoringPoster) return;
+  if(autoSaveInProgress){
+    if(isAutoSave) autoSavePending = true;
+    return;
+  }
+  autoSaveInProgress = true;
   const posterDate = posterDateInput.value || localISODate();
   const title = (savedPosterTitleInput.value || document.getElementById("titleInput").value.split("\n")[0] || "Untitled Poster").trim();
   const payload = {title, poster_date: posterDate, design_data: collectPosterDesign()};
   const url = editingSavedPosterId ? `/api/posters/${editingSavedPosterId}` : "/api/posters";
   const method = editingSavedPosterId ? "PUT" : "POST";
-  savePosterStatus.textContent = "সেভ হচ্ছে...";
+  savePosterStatus.textContent = isAutoSave ? "স্বয়ংক্রিয়ভাবে সেভ হচ্ছে..." : "সেভ হচ্ছে...";
   try{
     const response = await fetch(url, {method, headers:{"Content-Type":"application/json"}, body:JSON.stringify(payload)});
     const result = await response.json();
     if(!response.ok || !result.success) throw new Error(result.message || "Save করা যায়নি");
     editingSavedPosterId = result.poster.id;
-    savePosterStatus.textContent = `সফলভাবে Save হয়েছে। Poster ID: ${result.poster.id}`;
-    await showPosterHistory();
+    savePosterStatus.textContent = `সফলভাবে সেভ হয়েছে। Poster ID: ${result.poster.id}`;
+    if(!isAutoSave || method === "POST") await showPosterHistory();
   }catch(error){
-    savePosterStatus.textContent = "সমস্যা: " + error.message;
+    savePosterStatus.textContent = "সেভ করতে সমস্যা: " + error.message;
+  }finally{
+    autoSaveInProgress = false;
+    if(autoSavePending){
+      autoSavePending = false;
+      schedulePosterAutoSave();
+    }
   }
 }
-document.getElementById("savePosterButton").addEventListener("click", savePoster);
+document.getElementById("savePosterButton").addEventListener("click", () => savePoster(false));
+
+// Auto-save changes made to poster controls and the poster canvas.
+document.querySelectorAll(".workspace input, .workspace textarea, .workspace select").forEach(control => {
+  if(control.id === "historyDateFilter") return;
+  control.addEventListener("input", schedulePosterAutoSave);
+  control.addEventListener("change", schedulePosterAutoSave);
+});
+const posterAutoSaveObserver = new MutationObserver(() => schedulePosterAutoSave());
+posterAutoSaveObserver.observe(document.getElementById("poster"), {
+  subtree:true, childList:true, characterData:true, attributes:true
+});
+showPosterHistory();
 
 async function showPosterHistory(){
   const list = document.getElementById("posterHistoryList");
