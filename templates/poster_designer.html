@@ -239,7 +239,20 @@ const departmentIcons=[
  ["ফুসফুস",'M12 3v8m0 0c-3-5-6-4-7 1l-2 7c3 3 7 1 9-3m0-5c3-5 6-4 7 1l2 7c-3 3-7 1-9-3'],
  ["বক্ষ",'M12 3v8m0 0c-3-5-6-4-7 1l-2 7c3 3 7 1 9-3m0-5c3-5 6-4 7 1l2 7c-3 3-7 1-9-3']
 ];
-function getDoctorData(card){let schedule=[];try{schedule=JSON.parse(card.dataset.schedule||"[]")}catch(e){}return{id:String(card.dataset.id),name:card.dataset.name,degree:card.dataset.degree,specialist:card.dataset.specialist||"অন্যান্য",designation:card.dataset.designation,hospital:card.dataset.hospital,schedule};}
+function getDoctorData(card){
+ let schedule=[];try{schedule=JSON.parse(card.dataset.schedule||"[]")}catch(e){}
+ const name=String(card.dataset.name||"");
+ // পোস্টারে দেখানো ডাঃ পার্থ ভট্টাচার্যের সময় ৬:০০টা–৭:৩০টা
+ if(name.includes("পার্থ") && schedule.length){
+  schedule=schedule.map(item=>{
+   const start=String(item.start||"").trim();
+   const end=String(item.end||"").trim();
+   if(start==="18:00" && end==="19:00") return {...item,end:"19:30"};
+   return item;
+  });
+ }
+ return{id:String(card.dataset.id),name,degree:card.dataset.degree,specialist:card.dataset.specialist||"অন্যান্য",designation:card.dataset.designation,hospital:card.dataset.hospital,schedule};
+}
 // নতুন Department-এর নাম দেখে স্বয়ংক্রিয়ভাবে প্রাসঙ্গিক medical icon নির্বাচন
 const departmentIconAliases=[
  {keys:["হৃদরোগ","কার্ডিও","কার্ডিয়াক","হার্ট","heart","cardio"],icon:0},
@@ -282,7 +295,7 @@ function createDepartment(name){const display=getDepartmentDisplay(name);const s
 function formatBanglaTime(value){
  if(!value)return "";
  const m=String(value).match(/^(\d{1,2}):(\d{2})$/);if(!m)return value;
- const h=Number(m[1]),min=m[2],period=h<4||h>=20?"রাত":h<12?"সকাল":h<16?"দুপুর":"বিকাল";
+ const h=Number(m[1]),min=m[2],period=h<4||h>=20?"রাত":h<12?"সকাল":h<16?"দুপুর":h<20?"সন্ধ্যা":"রাত";
  const h12=h%12||12,digits="০১২৩৪৫৬৭৮৯",bn=n=>String(n).replace(/\d/g,d=>digits[d]);
  return `${period} ${bn(String(h12).padStart(2,"0"))}:${bn(min)}টা`;
 }
@@ -298,7 +311,7 @@ function editDoctorSchedule(doctor){
 function createDoctorEntry(doctor){
  const entry=document.createElement("div");entry.className="doctor-entry";entry.dataset.id=doctor.id;
  const info=document.createElement("div");info.className="doctor-info";
- const name=document.createElement("div");name.className="doctor-name";name.textContent="ডাঃ "+doctor.name;info.appendChild(name);
+ const name=document.createElement("div");name.className="doctor-name";name.textContent="ডাঃ "+String(doctor.name||"").replace(/^(?:\s*ডাঃ\s*)+/u,"").trim();info.appendChild(name);
  if(doctor.degree){const degree=document.createElement("div");degree.className="doctor-degree";degree.textContent=doctor.degree;info.appendChild(degree);}
  const specialistText=doctor.designation||doctor.specialist;
  if(specialistText){const specialist=document.createElement("div");specialist.className="doctor-specialist";specialist.textContent=specialistText;info.appendChild(specialist);}
