@@ -282,7 +282,7 @@ function createDepartment(name){const display=getDepartmentDisplay(name);const s
 function formatBanglaTime(value){
  if(!value)return "";
  const m=String(value).match(/^(\d{1,2}):(\d{2})$/);if(!m)return value;
- const h=Number(m[1]),min=m[2],period=h<4||h>=20?"রাত":h<12?"সকাল":h<16?"দুপুর":"বিকাল";
+ const h=Number(m[1]),min=m[2],period=h<4||h>=20?"রাত":h<12?"সকাল":h<16?"দুপুর":h<18?"বিকাল":"সন্ধ্যা";
  const h12=h%12||12,digits="০১২৩৪৫৬৭৮৯",bn=n=>String(n).replace(/\d/g,d=>digits[d]);
  return `${period} ${bn(String(h12).padStart(2,"0"))}:${bn(min)}টা`;
 }
@@ -296,9 +296,9 @@ function editDoctorSchedule(doctor){
  renderDepartments();
 }
 function cleanDoctorName(rawName){
- // ডাটাবেজে নামের শুরুতে ডাঃ/ডা. আগে থেকেই থাকলে সেটি বাদ দিয়ে একবারই দেখাবে।
+ // ডাটাবেজের নামের শুরুতে থাকা ডাঃ/ডা./ডা:/ডাক্তার এক বা একাধিকবার থাকলে বাদ দেবে।
  let clean=String(rawName||"").trim();
- clean=clean.replace(/^(?:(?:ডাঃ|ডা\\s*[.:]|ডাক্তার)\\s*)+/u,"").trim();
+ clean=clean.replace(/^(?:(?:ডাঃ|ডা[.:]?|ডাক্তার)\s*)+/u,"").trim();
  return clean;
 }
 function createDoctorEntry(doctor){
