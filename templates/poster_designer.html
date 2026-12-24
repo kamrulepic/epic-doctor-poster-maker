@@ -295,10 +295,16 @@ function editDoctorSchedule(doctor){
  doctor.schedule=[{...old,branch,day,start,end,contact:old.contact||""}];
  renderDepartments();
 }
+function cleanDoctorName(rawName){
+ // ডাটাবেজে নামের শুরুতে ডাঃ/ডা. আগে থেকেই থাকলে সেটি বাদ দিয়ে একবারই দেখাবে।
+ let clean=String(rawName||"").trim();
+ clean=clean.replace(/^(?:(?:ডাঃ|ডা\\s*[.:]|ডাক্তার)\\s*)+/u,"").trim();
+ return clean;
+}
 function createDoctorEntry(doctor){
  const entry=document.createElement("div");entry.className="doctor-entry";entry.dataset.id=doctor.id;
  const info=document.createElement("div");info.className="doctor-info";
- const name=document.createElement("div");name.className="doctor-name";name.textContent="ডাঃ "+doctor.name;info.appendChild(name);
+ const name=document.createElement("div");name.className="doctor-name";name.textContent="ডাঃ "+cleanDoctorName(doctor.name);info.appendChild(name);
  if(doctor.degree){const degree=document.createElement("div");degree.className="doctor-degree";degree.textContent=doctor.degree;info.appendChild(degree);}
  const specialistText=doctor.designation||doctor.specialist;
  if(specialistText){const specialist=document.createElement("div");specialist.className="doctor-specialist";specialist.textContent=specialistText;info.appendChild(specialist);}
